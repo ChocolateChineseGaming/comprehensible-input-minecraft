@@ -3,32 +3,15 @@
 	"id": "comprehensible-input",
 	"version": "${version}",
 	"name": "Comprehensible Input",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
+	"description": "Mandarin captions for everyday actions in Minecraft.",
 	"license": "CC0-1.0",
 	"icon": "assets/comprehensible-input/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
-		"main": [
-			"com.plortinus.comprehensibleinput.ComprehensibleInput"
-		],
 		"client": [
 			"com.plortinus.comprehensibleinput.client.ComprehensibleInputClient"
 		]
 	},
-	"mixins": [
-		"comprehensible-input.mixins.json",
-		{
-			"config": "comprehensible-input.client.mixins.json",
-			"environment": "client"
-		}
-	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4",

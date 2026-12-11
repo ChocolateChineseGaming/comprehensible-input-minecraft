@@ -1,0 +1,10 @@
+{
+  "key.comprehensible-input.voice": "选择普通话声音",
+  "comprehensible-input.title": "普通话声音",
+  "comprehensible-input.preview": "试听",
+  "comprehensible-input.unsaved": "无法保存，选择仅在本次游戏中生效。",
+  "comprehensible-input.loading": "正在读取系统声音…",
+  "comprehensible-input.refresh": "刷新声音列表",
+  "comprehensible-input.preparing": "正在生成语音…",
+  "comprehensible-input.failed": "无法生成语音，请刷新或选择其他声音。"
+}

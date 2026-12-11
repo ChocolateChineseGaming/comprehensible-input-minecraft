@@ -1,0 +1,10 @@
+{
+  "key.comprehensible-input.voice": "Choose Mandarin voice",
+  "comprehensible-input.title": "Mandarin voice",
+  "comprehensible-input.preview": "Preview",
+  "comprehensible-input.unsaved": "Couldn’t save. Using this voice for this session.",
+  "comprehensible-input.loading": "Finding system voices…",
+  "comprehensible-input.refresh": "Refresh voices",
+  "comprehensible-input.preparing": "Preparing voice…",
+  "comprehensible-input.failed": "Voice unavailable. Refresh or choose another."
+}

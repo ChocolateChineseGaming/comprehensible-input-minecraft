@@ -1,0 +1,14 @@
+{
+  "system_voice": {
+    "sounds": [{ "name": "fabric-sound-api-v1:empty", "stream": true }]
+  },
+  "chopping": {
+    "sounds": [{ "name": "comprehensible-input:chopping", "preload": true }]
+  },
+  "chopping_binbin": {
+    "sounds": [{ "name": "comprehensible-input:chopping_binbin", "preload": true }]
+  },
+  "chopping_tingting": {
+    "sounds": [{ "name": "comprehensible-input:chopping_tingting", "preload": true }]
+  }
+}
