@@ -1,5 +1,6 @@
 package com.plortinus.comprehensibleinput.client;
 
+import com.plortinus.comprehensibleinput.PackagedSpeech;
 import net.fabricmc.fabric.api.client.sound.v1.FabricSoundInstance;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -15,9 +16,9 @@ import java.util.concurrent.CompletableFuture;
 final class SpeechSound extends SimpleSoundInstance implements FabricSoundInstance {
 	private final byte[] pcm;
 
-	SpeechSound(Voice voice, byte[] pcm) {
+	SpeechSound(Voice voice, String sentenceId, byte[] pcm) {
 		super(Identifier.fromNamespaceAndPath("comprehensible-input",
-						voice.bundledSound() == null ? "system_voice" : voice.bundledSound()),
+						voice.bundledSuffix() == null ? "system_voice" : PackagedSpeech.soundId(sentenceId, voice.bundledSuffix())),
 				SoundSource.VOICE, 1, 1, SoundInstance.createUnseededRandom(), false, 0,
 				Attenuation.NONE, 0, 0, 0, true);
 		this.pcm = pcm;

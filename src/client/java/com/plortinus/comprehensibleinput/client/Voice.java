@@ -1,5 +1,7 @@
 package com.plortinus.comprehensibleinput.client;
 
+import com.plortinus.comprehensibleinput.PackagedSpeech;
+import com.plortinus.comprehensibleinput.SentenceLibrary.Sentence;
 import com.plortinus.comprehensibleinput.SystemVoices;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
@@ -11,21 +13,29 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-record Voice(String name, String bundledSound) {
+record Voice(String name, String bundledSuffix) {
 	private static final Logger LOGGER = LoggerFactory.getLogger(Voice.class);
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("comprehensible-input-voice.txt");
-	static final List<Voice> FALLBACK = List.of(new Voice("Yun (Premium)", "chopping"),
-			new Voice("Binbin (Enhanced)", "chopping_binbin"), new Voice("Tingting", "chopping_tingting"));
+	static final List<Voice> FALLBACK = List.of(new Voice("Yun (Premium)", ""),
+			new Voice("Binbin (Enhanced)", "_binbin"), new Voice("Tingting", "_tingting"));
 
 	static CompletableFuture<List<Voice>> discover() {
 		return CompletableFuture.supplyAsync(() -> {
 			try {
-				return SystemVoices.installed().stream().map(name -> new Voice(name, null)).toList();
+				// Reuse existing recordings for matching voices instead of spawning a process per sentence.
+				return SystemVoices.installed().stream().map(name -> FALLBACK.stream()
+						.filter(v -> v.name.equals(name)).findFirst().orElseGet(() -> new Voice(name, null))).toList();
 			} catch (Exception e) {
 				LOGGER.warn("Could not list system voices", e);
 				return List.<Voice>of();
 			}
 		});
+	}
+
+	Voice forLine(Sentence line) {
+		String asset = PackagedSpeech.recording(name, line.chinese());
+		if (asset != null) return new Voice(name, asset);
+		return line.action().generated ? new Voice(name, null) : this;
 	}
 
 	static Voice load(List<Voice> voices) {

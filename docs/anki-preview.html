@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandarin • Anki design preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131d20;color:#eff4ef;font:16px/1.5 system-ui,sans-serif}main{max-width:970px;margin:6vh auto;padding:0 22px}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.muted,footer{color:#afc3c4;font-size:14px}h1{font-size:clamp(24px,4vw,36px);margin:7px 0 0;letter-spacing:-.03em}h2{font-size:16px;margin:0}section{display:grid;grid-template-columns: minmax(240px, 2fr) 3fr;gap:18px;margin:26px 0 14px}
+article,aside{background:#1d2b30;border:1px solid #35464a;padding:20px;border-radius:16px}button{cursor:pointer;font:inherit;font-weight:550;border:1px solid #496066;padding:10px 15px;border-radius:9px;color:inherit;background:#25383e}button:focus-visible,button:hover{outline:2px solid #9de3d3}button:disabled{opacity:.6;cursor:default;outline:none}
+#phrases button{display:flex;flex-direction:column;text-align:left;width:100%;margin-top:11px;font-size:20px}#phrases [aria-pressed=true]{background:#244440;border-color:#86d3ba}#phrases small{font-weight:400;font-size:13px}.gold,rt{color:#ffda8b}.green{color:#9de3c3}#save{background:#a4e5c4;color:#142922;border:none}
+#card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#111b20;border-radius:12px;min-height:255px;padding:18px 4px;margin:14px 0}#hanzi{font-size:clamp(28px,5vw,39px);line-height:1.55}ruby{margin:0 .09em}rt{font:500 17px system-ui}#english{margin:8px 0 14px;font-size:18px}#status{min-height:25px;font-size:14px;margin-top:12px}footer{padding:10px 0}input{accent-color:#91dec0}#queue{font-size:14px;color:#ffda8b} @media(max-width:720px){section{grid-template-columns:1fr}main{margin:20px auto}aside,article{padding:14px}#phrases{display:grid;grid-template-columns:1fr 1fr;gap:5px}#phrases button{font-size:17px;padding:8px}#phrases small{font-size:12px}#card{min-height:210px}}
+</style>
+<main>
+<header><div><small class="green">ESC　/　MANDARIN　/　ANKI</small><h1>Save a sentence</h1></div><button id="connection"></button></header>
+<p class="muted">Interactive preview only. Nothing is sent to Anki. Reload to reset.</p>
+<section>
+<aside><div class="row"><h2>Recent sentences</h2><small>Chopping</small></div><div id="phrases"></div></aside>
+<article>
+<div class="row"><h2 id="side"></h2><label><input id="listen" type="checkbox"> Listening first</label></div>
+<div id="card"><div id="hanzi" lang="zh-Hans"></div><div id="english"></div><button id="play">▶　Play Mandarin</button></div>
+<div class="row"><button id="flip"></button><button id="save"></button></div>
+<div id="status" role="status" class="green"></div>
+</article>
+</section>
+<footer><span>Deck　Minecraft::Mandarin</span><span id="queue"></span><button id="retry">Retry pending</button></footer>
+<p class="muted">Try switching Anki offline, saving a sentence, then reconnecting. The preview uses the bundled Yun recordings.</p>
+</main>
+<script>
+const lines=[["axe_log_0", "我在用斧头砍原木。", "Wǒ zài yòng fǔ tou kǎn yuán mù", "I'm chopping a log with an axe."], ["axe_log_1", "我正在用斧头砍原木。", "Wǒ zhèng zài yòng fǔ tou kǎn yuán mù", "I'm chopping a log with an axe."], ["axe_log_2", "我正用斧头砍原木。", "Wǒ zhèng yòng fǔ tou kǎn yuán mù", "I'm chopping a log with an axe."], ["axe_log_3", "我在用斧头砍原木呢。", "Wǒ zài yòng fǔ tou kǎn yuán mù ne", "I'm chopping a log with an axe."]];
+const el=id=>document.getElementById(id), saved=new Set(), pending=new Set(), audio=new Audio();
+let index=0, back=false, online=true;
+const source=id=>'../src/main/resources/assets/comprehensible-input/sounds/'+id+'.ogg';
+function render(message=''){
+ const [id,zh,py,en]=lines[index];
+ el('connection').textContent=online?'● Anki online':'○ Anki offline';
+ el('connection').className=online?'green':'gold';
+ el('side').textContent=back?'Answer':'Question';
+ el('hanzi').innerHTML=back?py.split(' ').map((s,i)=>'<ruby>'+zh[i]+'<rt>'+s+'</rt></ruby>').join('')+'。':el('listen').checked?'':zh;
+ el('english').textContent=back?en:el('listen').checked?'What did you hear?':'';
+ el('flip').textContent=back?'Show question':'Show answer';
+ el('status').textContent=message;
+ el('save').disabled=saved.has(id)||pending.has(id);
+ el('save').textContent=saved.has(id)?'Already in Anki':pending.has(id)?'Pending':online?'Add to Anki':'Save for later';
+ el('queue').textContent=pending.size+' pending';
+ el('retry').disabled=!online||!pending.size;
+ [...el('phrases').children].forEach((btn,i)=>{
+  const key=lines[i][0];btn.setAttribute('aria-pressed',String(i===index));
+  btn.lastChild.textContent=saved.has(key)?'✓ In Anki':pending.has(key)?'Pending':i===0?'Most recent':'Available';
+ });
+}
+lines.forEach(([id,zh],i)=>{
+ const btn=document.createElement('button');btn.textContent=zh;btn.append(document.createElement('small'));
+ btn.onclick=()=>{audio.pause();index=i;back=false;render()};el('phrases').append(btn);
+});
+el('connection').onclick=()=>{online=!online;render(online?'Connected to the demo profile.':'New saves will wait here.')};
+el('listen').onchange=()=>{back=false;render()};
+el('play').onclick=()=>{audio.src=source(lines[index][0]);audio.play().catch(()=>{el('status').textContent='Audio unavailable. Open the preview in a browser with the bundled recordings.'})};
+el('flip').onclick=()=>{back=!back;render()};
+el('save').onclick=()=>{(online?saved:pending).add(lines[index][0]);render(online?'Added one note to Minecraft::Mandarin.':'Saved locally. Reconnect and retry.')};
+el('retry').onclick=()=>{let n=pending.size;pending.forEach(id=>saved.add(id));pending.clear();render('Added '+n+' pending '+(n===1?'note.':'notes.'))};
+render();
+</script>
+</html>

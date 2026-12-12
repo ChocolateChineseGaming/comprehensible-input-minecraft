@@ -1,0 +1,49 @@
+{
+  "exact": {
+    "个": "apple golden_apple enchanted_golden_apple potato baked_potato poisonous_potato chest trapped_chest ender_chest barrel crafting_table pumpkin carved_pumpkin melon egg bucket bowl cauldron compass clock glass_bottle honey_bottle bookshelf shulker_box turtle_helmet snowball chorus_fruit pumpkin_pie cake flower_pot beetroot",
+    "颗": "diamond emerald ender_pearl",
+    "根": "carrot golden_carrot stick bone bamboo sugar_cane fishing_rod bamboo_sapling",
+    "支": "torch",
+    "块": "cookie bread coal charcoal beef cooked_beef porkchop cooked_porkchop mutton cooked_mutton ice stone cobblestone dirt obsidian deepslate cobbled_deepslate granite diorite andesite clay",
+    "本": "book",
+    "张": "paper map",
+    "幅": "painting",
+    "条": "cod cooked_cod salmon cooked_salmon tropical_fish pufferfish",
+    "瓶": "potion splash_potion lingering_potion",
+    "辆": "minecart",
+    "把": "brush shears",
+    "碗": "beetroot_soup mushroom_stew rabbit_stew suspicious_stew",
+    "座": "furnace blast_furnace",
+    "片": "dried_kelp"
+  },
+  "suffix": {
+    "个": "_shulker_box _egg _bucket",
+    "块": "_log _wood _planks _ore _ingot _wool",
+    "粒": "_nugget _seeds",
+    "棵": "_sapling",
+    "艘": "_boat",
+    "辆": "_minecart",
+    "张": "_bed _map",
+    "把": "_sword _pickaxe _axe _hoe _shovel",
+    "扇": "_door",
+    "双": "_boots",
+    "顶": "_helmet",
+    "本": "_book",
+    "支": "_torch",
+    "件": "_chestplate"
+  },
+  "item": {
+    "块": "chicken cooked_chicken rabbit cooked_rabbit",
+    "片": "melon_slice"
+  },
+  "block": {
+    "": "turtle_egg"
+  },
+  "entity": {
+    "只": "rabbit chicken cat wolf parrot fox bee bat frog turtle sheep panda goat squid dolphin polar_bear armadillo ocelot spider cave_spider glow_squid",
+    "头": "cow pig donkey mooshroom",
+    "匹": "horse skeleton_horse zombie_horse",
+    "峰": "camel",
+    "位": "villager wandering_trader player"
+  }
+}

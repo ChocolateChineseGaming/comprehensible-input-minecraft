@@ -87,3 +87,32 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+// Keep graphical tests opt-in so normal builds work without a display.
+if (providers.gradleProperty("clientTests").isPresent()) {
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = "comprehensible-input-test"
+			enableGameTests = false
+			enableClientGameTests = true
+			clearRunDirectory = false
+		}
+	}
+	if (providers.gradleProperty("offlineTest").isPresent()) {
+		tasks.named("processGametestResources") {
+			from(zipTree(file("build/libs/comprehensible-input-${project.version}-offline.jar"))) {
+				include "assets/comprehensible-input/offline.json", "assets/comprehensible-input/sounds/pack_*.ogg",
+						"assets/comprehensible-input/sounds.json"
+			}
+		}
+	}
+}
+
+// Generate a manifest for tools/package_offline.py. Local synthesis is explicitly opt-in.
+tasks.register("voiceManifest", JavaExec) {
+	dependsOn testClasses, jar
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = "com.plortinus.comprehensibleinput.VoicePackTool"
+	if (providers.gradleProperty("prepareVoices").isPresent()) args "prepare"
+}

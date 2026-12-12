@@ -1,0 +1,692 @@
+﻿View,Category,Action or field,Status,Code reference,Evidence or limit
+Gameplay,Blocks and tools,Apply glow ink,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Blow a horn,Automatic,HORN,Goat horn use animation.
+Gameplay,Blocks and tools,Blow out a candle,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Break a block in progress,Partial,BREAK_BLOCK,Requires sustained attack and matched crosshair. Instant breaks can be silent.
+Gameplay,Blocks and tools,Brush a block,Automatic,BRUSH,Use animation only. No artifact claim.
+Gameplay,Blocks and tools,Brush out an artifact,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Cancel breaking,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Chop a log with an axe,Automatic,CHOPPING,10 log IDs and 7 axe IDs. Continuous action only.
+Gameplay,Blocks and tools,Clip leaves,Partial,CLIPPING,14 leaf IDs. Fast breaks can report the attempt.
+Gameplay,Blocks and tools,Collect a creature in a bucket,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Collect experience,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Dig loose blocks,Automatic,DIG_DIRT DIG_SAND SHOVELING,5 core groups. Shovel wording recognizes 11 blocks.
+Gameplay,Blocks and tools,Dye a block,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Empty a bucket,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Extinguish fire,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Fill a bucket,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Fill a cauldron,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Finish breaking a block,Missing,,InteractionMixin runs at destroyBlock HEAD. A pickup does not prove which block yielded the item.
+Gameplay,Blocks and tools,Light a candle,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Light a fire,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Look through a spyglass,Automatic,SPY,Active use.
+Gameplay,Blocks and tools,Make a dirt path,Local only,MAKE_PATH,Shovel and changed block.
+Gameplay,Blocks and tools,Mine stone or ores,Automatic,MINE_STONE MINE_IRON PICKAXE_MINING,13 core mining groups. Tool wording recognizes 28 block IDs.
+Gameplay,Blocks and tools,Place a block,Partial,PLACE,Integrated server only. Requires BlockItem.placeBlock and matching world state. Special placements may bypass it. Singleplayer only.
+Gameplay,Blocks and tools,Place a painting or frame,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Remove wax,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Rotate a framed item,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Scoop powder snow,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Scrape oxidation,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Strip bark,Local only,STRIP_LOG,Matching log or wood changes to stripped form.
+Gameplay,Blocks and tools,Till soil into farmland,Local only,TILL,Hoe and changed block. Other hoe transformations excluded.
+Gameplay,Blocks and tools,Use a cauldron,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Use a sponge to absorb water,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Wash dyed items,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Wax copper,Missing,,No dedicated reading found.
+Gameplay,Blocks and tools,Write or edit a sign,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Attack a frostbite with an empty hand,Missing,,Frostbite is absent from the 35 ATTACK targets. A listed held item can still trigger STRIKE.
+Gameplay,Combat and equipment,Attack a living target,Partial,STRIKE ATTACK,23 held items take priority. Otherwise 35 target IDs. No hit confirmation.
+Gameplay,Combat and equipment,Block damage,Local only,SHIELD_BLOCK,Positive blocked damage required.
+Gameplay,Combat and equipment,Break a tool,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Confirm a hit,Missing,,"InteractionMixin runs on an attack request, before the result is known."
+Gameplay,Combat and equipment,Critical hit,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Deal damage,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Defeat a mob,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Defeat a player,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Draw a bow,Automatic,DRAW_BOW,Active use.
+Gameplay,Combat and equipment,Equip offhand,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Fire a crossbow,Local only,SHOOT_CROSSBOW,Projectile spawn. Does not guess ammunition.
+Gameplay,Combat and equipment,Gain the Raid Omen effect,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Hit a target block,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Load a crossbow,Automatic,LOAD_CROSSBOW,Active loading animation.
+Gameplay,Combat and equipment,Projectile lands,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Raise a shield,Automatic,GUARD,Shield must enter blocking state. Either hand.
+Gameplay,Combat and equipment,Raise a trident,Automatic,RAISE_TRIDENT,Active use only.
+Gameplay,Combat and equipment,Remove armor,Missing,,GearDetector.changedArmor skips empty slots. Breakage and deliberate removal need different evidence.
+Gameplay,Combat and equipment,Resist or absorb damage,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Riptide movement,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Shoot a bow,Local only,SHOOT_BOW,Projectile spawn. No hit inferred.
+Gameplay,Combat and equipment,Special spear attack,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Sweeping hit,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Swing at air,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Take damage,Missing,,A low-health reading describes a state. No damage event reading.
+Gameplay,Combat and equipment,Throw a potion,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Throw a snowball or egg,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Throw a trident,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Use a totem,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Use a wind charge,Missing,,No dedicated reading found.
+Gameplay,Combat and equipment,Wear a helmet,Automatic,WEAR_HEAD,"8 IDs. Reports a newly observed state, including turtle shell."
+Gameplay,Combat and equipment,Wear body armor or elytra,Automatic,WEAR_ARMOR,"22 IDs. Initial load, durability and removals are silent. When several slots change in one tick only the last matching slot is retained."
+Gameplay,Exploration and progression,Activate a conduit,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Activate an End portal,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Avoid a vibration,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Bind a compass to a lodestone,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Break a bee nest,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Build a beacon,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Capture a dragon breath cloud,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Change a map scale,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Charge a respawn anchor,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Complete a trial,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Copy a map,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Create a map,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Discover a structure,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Earn an advancement,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Enter a biome,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Enter a portal,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Equip an armor stand,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Launch a firework rocket,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Lock a map,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Place an armor stand,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Place an end crystal,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Set a waypoint with a banner,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Start a raid,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Summon a boss,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Summon a golem,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Throw an ender pearl,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Throw an eye of ender,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Travel between dimensions,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Update a map,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Use a bottle of enchanting,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Use a sculk sensor,Missing,,No dedicated reading found.
+Gameplay,Exploration and progression,Win a raid,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Attach a chest to a mount,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Attach a lead,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Barter,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Breed animals,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Brush an armadillo,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Cast a fishing line,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Catch a fish,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Collect honey,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Collect honeycomb,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Collect stew from a mooshroom,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Complete a trade,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Cure a zombie villager,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Cut a pumpkin,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Dye wool on a sheep,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Equip wolf armor,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Feed an animal,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Fertilize with bone meal,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Give an item to an allay,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Harvest a mature crop,Missing,,Generic breaking and pickup cannot establish crop maturity.
+Gameplay,Farming and animals,Make a pet sit or stand,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Milk an animal,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Name a mob,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Pick berries,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Plant seeds or seedlings,Partial,PLACE,Some block-based planting can produce generic placement. No dedicated planting verb. Singleplayer only.
+Gameplay,Farming and animals,Pot a plant,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Reel in a line,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Release an animal from a bucket,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Remove a lead,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Remove wolf armor,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Repair wolf armor,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Shear a mooshroom,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Shear a sheep,Local only,SHEAR_SHEEP,Successful player shearing branch. Other shearable entities excluded.
+Gameplay,Farming and animals,Talk to a villager,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Tame an animal,Missing,,No dedicated reading found.
+Gameplay,Farming and animals,Tie a lead to a fence,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Burn,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Die,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Drink,Partial,DRINK DRINK_WATER DRINK_POTION DRINK_HONEY DRINK_MILK,Recognized drinks and potion contents during use. No completion event.
+Gameplay,Food and survival,Drown,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Eat a slice of cake,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Eat held food,Partial,EAT EAT_APPLE,12 core groups plus recognized food templates. Requires active use.
+Gameplay,Food and survival,Enter water,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Finish drinking,Missing,,EatingMixin checks the EAT animation only.
+Gameplay,Food and survival,Finish eating,Partial,FINISH_EATING,Completion hook for EAT animation and recognized food.
+Gameplay,Food and survival,Freeze,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Gain a level,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Gain or lose an effect,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Heal,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Leave water,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Lose hunger,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Respawn,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Run out of air,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Set respawn point,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Sleep in a bed,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Sleep in a straw bed,Missing,,No dedicated reading found.
+Gameplay,Food and survival,Wake up,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Close inventory,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Close storage,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Collect all matching items,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Drag items,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Drop from an inventory screen,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Drop selected stack or one item,Local only,DROP,ServerPlayer.drop(boolean) and resulting item entity.
+Gameplay,Inventory and crafting,Learn a recipe,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Merge stacks,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Move a stack,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,"Open a standard, trapped or ender chest, barrel or shulker box",Local only,OPEN,"Integrated server only. Chest, trapped chest, ender chest, barrel and shulker boxes with menu change."
+Gameplay,Inventory and crafting,Open a copper chest,Missing,,All eight variants are in objects.json. Vocabulary.supports rejects OPEN for all eight.
+Gameplay,Inventory and crafting,Open player inventory,Missing,,Reading the count of an item is available on request. Opening the inventory is silent.
+Gameplay,Inventory and crafting,Open recipe book,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Pick block,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Pick up a dropped item,Automatic,PICKUP,Local player pickup packet and known item. Does not identify its source.
+Gameplay,Inventory and crafting,Put an item into a hopper,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Put an item into storage,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Quick move,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Remove from a bundle,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Repeat a recipe,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Retrieve output from a hopper,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Save or load a Creative hotbar,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Select a hotbar slot,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Split a stack,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Store in a bundle,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Swap hands,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Swap items with a powered shelf,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Take a crafting result,Local only,CRAFT,ResultSlot.onTake. No guarantee for other result slots or every quick move.
+Gameplay,Inventory and crafting,Take an item out of storage,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Use a shelf,Missing,,No dedicated reading found.
+Gameplay,Inventory and crafting,Use an automatic crafter,Missing,,No dedicated reading found.
+Gameplay,Movement,Boost in flight,Missing,,No dedicated reading found.
+Gameplay,Movement,Bounce,Missing,,No dedicated reading found.
+Gameplay,Movement,Climb up a ladder,Automatic,CLIMB_LADDER,5 ticks of upward motion in a ladder block.
+Gameplay,Movement,Climb vines or scaffolding,Missing,,No dedicated reading found.
+Gameplay,Movement,Crawl,Missing,,No dedicated reading found.
+Gameplay,Movement,Descend a ladder,Missing,,No dedicated reading found.
+Gameplay,Movement,Dive,Missing,,No dedicated reading found.
+Gameplay,Movement,Fall,Missing,,No dedicated reading found.
+Gameplay,Movement,Float,Missing,,No dedicated reading found.
+Gameplay,Movement,Fly in Creative,Missing,,No dedicated reading found.
+Gameplay,Movement,Glide with elytra,Missing,,No dedicated reading found.
+Gameplay,Movement,Jump,Missing,,No dedicated reading found.
+Gameplay,Movement,Land,Missing,,No dedicated reading found.
+Gameplay,Movement,Move backwards,Missing,,No dedicated reading found.
+Gameplay,Movement,Slide on honey,Missing,,No dedicated reading found.
+Gameplay,Movement,Slide on ice,Missing,,No dedicated reading found.
+Gameplay,Movement,Sneak or crouch,Missing,,No dedicated reading found.
+Gameplay,Movement,Sprint,Automatic,SPRINT,20 ticks of grounded sprinting with displacement.
+Gameplay,Movement,Strafe,Missing,,No dedicated reading found.
+Gameplay,Movement,Surface,Missing,,No dedicated reading found.
+Gameplay,Movement,Swim,Automatic,SWIM,10 ticks of swimming in water with displacement.
+Gameplay,Movement,Teleport,Missing,,No dedicated reading found.
+Gameplay,Movement,Wade,Missing,,No dedicated reading found.
+Gameplay,Movement,Walk,Missing,,No dedicated reading found.
+Observations,Requested observations,Check health,Auto + manual,HEALTH_LOW,Bands without absorption. Some transitions automatic.
+Observations,Requested observations,Check hunger,Auto + manual,FOOD_LOW,Bands without saturation. Some transitions automatic.
+Observations,Requested observations,Check local weather,Auto + manual,WEATHER_RAIN,"Outside at player column in Overworld, manual and optional changes."
+Observations,Requested observations,Count held item type,Manual,HAVE,Inventory count for the selected type.
+Observations,Requested observations,Identify crosshair target,Manual,LOOK,"Block, dropped item or entity under crosshair."
+Observations,Requested observations,Identify held item,Manual,HOLD,Main hand only.
+Observations,Requested observations,Read day period,Auto + manual,TIME_MORNING,"Seven periods, manual and optional change announcements."
+Observations,Requested observations,Read exact time,Manual,CLOCK,Overworld clock to the minute.
+Gameplay,Stations and processing,Add fuel,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Apply armor trim,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Brew potions,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Collect smelted output,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Combine or repair at an anvil,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Configure a beacon,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Cook on a campfire,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Cut stone,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Disenchant,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Enchant an item,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Extract bone meal,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Inspect a dispenser,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Inspect a dropper,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Inspect a hopper,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Open a brewing stand,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Open crafting table,Missing,,ResultSlot.onTake observes the crafting result later.
+Gameplay,Stations and processing,Open furnace,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Read at a lectern,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Rename an item,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Start smelting,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Take cooked food from a campfire,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Upgrade gear,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Use a blast furnace,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Use a cartography table,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Use a composter,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Use a grindstone,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Use a smoker,Missing,,No dedicated reading found.
+Gameplay,Stations and processing,Weave a banner,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Activate a copper bulb,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Activate a tripwire,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Adjust a repeater,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Arrange discs in a jukebox playlist chest,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Close a door,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Decorate a pot,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Eject a music disc,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Insert a music disc,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Insert into a decorated pot,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Open a door,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Open a vault,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Open or close a fence gate,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Open or close a trapdoor,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Play a note block,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Press a button,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Prime TNT,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Read a book,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Ring a bell,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Ring a bell using a projectile,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Step on a pressure plate,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Stop a record,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Store a book on a chiseled bookshelf,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Take a book from a chiseled bookshelf,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Toggle a comparator,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Toggle a daylight detector,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Toggle a lever,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Trigger an explosion,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Tune a note block,Missing,,No dedicated reading found.
+Gameplay,Structures and devices,Write or sign a book,Missing,,No dedicated reading found.
+Gameplay,Transport,Boost a pig or strider,Missing,,No dedicated reading found.
+Gameplay,Transport,Dash on a camel,Missing,,No dedicated reading found.
+Gameplay,Transport,Dismount,Missing,,No dedicated reading found.
+Gameplay,Transport,Equip a mount,Missing,,No dedicated reading found.
+Gameplay,Transport,Jump with a mount,Missing,,No dedicated reading found.
+Gameplay,Transport,Mount,Missing,,No dedicated reading found.
+Gameplay,Transport,Open a vehicle inventory,Missing,,No dedicated reading found.
+Gameplay,Transport,Place a boat,Missing,,No dedicated reading found.
+Gameplay,Transport,Place a minecart,Missing,,No dedicated reading found.
+Gameplay,Transport,Ride a bamboo raft or chest raft,Missing,,Raft and ChestRaft are distinct from Boat and ChestBoat in 26.4.
+Gameplay,Transport,Ride a donkey or mule,Missing,,No dedicated reading found.
+Gameplay,Transport,Ride a happy ghast,Missing,,No dedicated reading found.
+Gameplay,Transport,Ride a moving camel,Automatic,RIDE_CAMEL,"Camel class, including CamelHusk. No dash reading."
+Gameplay,Transport,Ride a moving horse,Automatic,RIDE_HORSE,Horse class only. Requires 8 ticks of horizontal movement.
+Gameplay,Transport,Ride a nautilus,Missing,,No dedicated reading found.
+Gameplay,Transport,Ride a pig,Missing,,No dedicated reading found.
+Gameplay,Transport,Ride a skeleton or zombie horse,Missing,,No dedicated reading found.
+Gameplay,Transport,Ride a strider,Missing,,No dedicated reading found.
+Gameplay,Transport,Ride a zombie nautilus,Missing,,No dedicated reading found.
+Gameplay,Transport,Ride in a moving boat,Automatic,RIDE_BOAT,Boat and chest boat. Passenger movement only.
+Gameplay,Transport,Ride in a moving minecart,Automatic,RIDE_MINECART,Moving AbstractMinecart passenger.
+Gameplay,Transport,Saddle an animal,Missing,,No dedicated reading found.
+Gameplay,Transport,Steer or paddle,Missing,,No dedicated reading found.
+Mod labels,Core,CHOPPING,Automatic,ActionDetector.java,我在用斧头砍原木。 I'm chopping a log with an axe. · 10 IDs
+Mod labels,Core,CLIMB_LADDER,Automatic,ActionDetector.java,我在往上爬梯子。 I'm climbing up a ladder.
+Mod labels,Core,DIG_CLAY,Automatic,ActionDetector.java,我在挖黏土。 I'm digging up clay. · 1 IDs
+Mod labels,Core,DIG_DIRT,Automatic,ActionDetector.java,我在挖土。 I'm digging up dirt. · 1 IDs
+Mod labels,Core,DIG_GRAVEL,Automatic,ActionDetector.java,我在挖沙砾。 I'm digging up gravel. · 1 IDs
+Mod labels,Core,DIG_SAND,Automatic,ActionDetector.java,我在挖沙子。 I'm digging up sand. · 1 IDs
+Mod labels,Core,DIG_SNOW,Automatic,ActionDetector.java,我在挖雪。 I'm digging up snow. · 2 IDs
+Mod labels,Core,DRINK_HONEY,Automatic,ActionDetector.java,我在喝蜂蜜。 I'm drinking honey. · 1 IDs
+Mod labels,Core,DRINK_MILK,Automatic,ActionDetector.java,我在喝牛奶。 I'm drinking milk. · 1 IDs
+Mod labels,Core,DRINK_POTION,Automatic,ActionDetector.java,我在喝药水。 I'm drinking a potion. · 1 IDs
+Mod labels,Core,DRINK_WATER,Automatic,ActionDetector.java,我在喝水。 I'm drinking water. · 1 IDs
+Mod labels,Core,EAT_APPLE,Automatic,ActionDetector.java,我在吃苹果。 I'm eating an apple. · 1 IDs
+Mod labels,Core,EAT_BAKED_POTATO,Automatic,ActionDetector.java,我在吃烤土豆。 I'm eating a baked potato. · 1 IDs
+Mod labels,Core,EAT_BEEF,Automatic,ActionDetector.java,我在吃牛排。 I'm eating steak. · 1 IDs
+Mod labels,Core,EAT_BERRIES,Automatic,ActionDetector.java,我在吃甜浆果。 I'm eating sweet berries. · 1 IDs
+Mod labels,Core,EAT_BREAD,Automatic,ActionDetector.java,我在吃面包。 I'm eating bread. · 1 IDs
+Mod labels,Core,EAT_CARROT,Automatic,ActionDetector.java,我在吃胡萝卜。 I'm eating a carrot. · 1 IDs
+Mod labels,Core,EAT_CHICKEN,Automatic,ActionDetector.java,我在吃熟鸡肉。 I'm eating cooked chicken. · 1 IDs
+Mod labels,Core,EAT_COOKIE,Automatic,ActionDetector.java,我在吃饼干。 I'm eating a cookie. · 1 IDs
+Mod labels,Core,EAT_FISH,Automatic,ActionDetector.java,我在吃熟鱼。 I'm eating cooked fish. · 2 IDs
+Mod labels,Core,EAT_GOLDEN_APPLE,Automatic,ActionDetector.java,我在吃金苹果。 I'm eating a golden apple. · 1 IDs
+Mod labels,Core,EAT_MELON,Automatic,ActionDetector.java,我在吃西瓜。 I'm eating watermelon. · 1 IDs
+Mod labels,Core,EAT_POTATO,Automatic,ActionDetector.java,我在吃土豆。 I'm eating a potato. · 1 IDs
+Mod labels,Core,MINE_COAL,Automatic,ActionDetector.java,我在挖煤矿。 I'm mining coal ore. · 2 IDs
+Mod labels,Core,MINE_COBBLESTONE,Automatic,ActionDetector.java,我在挖圆石。 I'm mining cobblestone. · 1 IDs
+Mod labels,Core,MINE_COPPER,Automatic,ActionDetector.java,我在挖铜矿。 I'm mining copper ore. · 2 IDs
+Mod labels,Core,MINE_DEEPSLATE,Automatic,ActionDetector.java,我在挖深板岩。 I'm mining deepslate. · 1 IDs
+Mod labels,Core,MINE_DIAMOND,Automatic,ActionDetector.java,我在挖钻石矿。 I'm mining diamond ore. · 2 IDs
+Mod labels,Core,MINE_EMERALD,Automatic,ActionDetector.java,我在挖绿宝石矿。 I'm mining emerald ore. · 2 IDs
+Mod labels,Core,MINE_GOLD,Automatic,ActionDetector.java,我在挖金矿。 I'm mining gold ore. · 3 IDs
+Mod labels,Core,MINE_IRON,Automatic,ActionDetector.java,我在挖铁矿。 I'm mining iron ore. · 2 IDs
+Mod labels,Core,MINE_LAPIS,Automatic,ActionDetector.java,我在挖青金石矿。 I'm mining lapis lazuli ore. · 2 IDs
+Mod labels,Core,MINE_OBSIDIAN,Automatic,ActionDetector.java,我在挖黑曜石。 I'm mining obsidian. · 1 IDs
+Mod labels,Core,MINE_QUARTZ,Automatic,ActionDetector.java,我在挖下界石英矿。 I'm mining nether quartz ore. · 1 IDs
+Mod labels,Core,MINE_REDSTONE,Automatic,ActionDetector.java,我在挖红石矿。 I'm mining redstone ore. · 2 IDs
+Mod labels,Core,MINE_STONE,Automatic,ActionDetector.java,我在挖石头。 I'm mining stone. · 1 IDs
+Mod labels,Core,RIDE_BOAT,Automatic,ActionDetector.java,我在坐船。 I'm riding in a boat.
+Mod labels,Core,RIDE_CAMEL,Automatic,ActionDetector.java,我在骑骆驼。 I'm riding a camel.
+Mod labels,Core,RIDE_HORSE,Automatic,ActionDetector.java,我在骑马。 I'm riding a horse.
+Mod labels,Core,RIDE_MINECART,Automatic,ActionDetector.java,我在坐矿车。 I'm riding in a minecart.
+Mod labels,Core,SPRINT,Automatic,ActionDetector.java,我在奔跑。 I'm running.
+Mod labels,Core,SWIM,Automatic,ActionDetector.java,我在游泳。 I'm swimming.
+Mod labels,Gear,ATTACK,Automatic,InteractionMixin.java,我向{object}发起了攻击。 I launched an attack on {object}. · 35 IDs · cow pig chicken sheep horse wolf cat rabbit villager zombie skeleton spider creeper enderman bee iron_golem bat salmon cod player drowned husk witch slime pillager cave_spider phantom blaze ghast zombified_piglin piglin magma_cube warden wither ender_dragon
+Mod labels,Gear,BRUSH,Automatic,GearDetector.java,我在用刷子刷方块。 I'm brushing a block. · 1 IDs · brush
+Mod labels,Gear,CLIPPING,Automatic,GearDetector.java,我在用剪刀剪{object}。 I'm trimming {object} with shears. · 14 IDs · acacia_leaves azalea_leaves birch_leaves cherry_leaves dark_oak_leaves flowering_azalea_leaves jungle_leaves mangrove_leaves oak_leaves orange_poplar_leaves pale_oak_leaves red_poplar_leaves spruce_leaves yellow_poplar_leaves
+Mod labels,Gear,DRAW_BOW,Automatic,GearDetector.java,我在拉弓。 I'm drawing my bow. · 1 IDs · bow
+Mod labels,Gear,GUARD,Automatic,GearDetector.java,我正举着盾牌。 I'm holding up my shield. · 1 IDs · shield
+Mod labels,Gear,HORN,Automatic,GearDetector.java,我在吹山羊角。 I'm blowing a goat horn. · 1 IDs · goat_horn
+Mod labels,Gear,LOAD_CROSSBOW,Automatic,GearDetector.java,我在给弩上弦。 I'm cocking my crossbow. · 1 IDs · crossbow
+Mod labels,Gear,MAKE_PATH,Local only,ToolUseMixin.java,我用锹铲出了一段土径。 I made a path block with a shovel. · 7 IDs · copper_shovel diamond_shovel golden_shovel iron_shovel netherite_shovel stone_shovel wooden_shovel
+Mod labels,Gear,PICKAXE_MINING,Automatic,GearDetector.java,我在用镐挖{object}。 I'm mining {object} with a pickaxe. · 28 IDs · stone cobblestone obsidian deepslate coal_ore deepslate_coal_ore iron_ore deepslate_iron_ore gold_ore deepslate_gold_ore nether_gold_ore copper_ore deepslate_copper_ore diamond_ore deepslate_diamond_ore redstone_ore deepslate_redstone_ore emerald_ore deepslate_emerald_ore lapis_ore deepslate_lapis_ore nether_quartz_ore granite andesite diorite cobbled_deepslate netherrack sandstone
+Mod labels,Gear,RAISE_TRIDENT,Automatic,GearDetector.java,我举起了三叉戟。 I raised my trident. · 1 IDs · trident
+Mod labels,Gear,SHEAR_SHEEP,Local only,ShearingMixin.java,我用剪刀剪了羊毛。 I sheared a sheep with shears. · 1 IDs · shears
+Mod labels,Gear,SHIELD_BLOCK,Local only,ShieldMixin.java,我用盾牌挡住了伤害。 I blocked damage with my shield. · 1 IDs · shield
+Mod labels,Gear,SHOOT_BOW,Local only,RangedMixin.java,我用弓射出了一支箭。 I shot an arrow with my bow. · 1 IDs · bow
+Mod labels,Gear,SHOOT_CROSSBOW,Local only,RangedMixin.java,我用弩射击了。 I fired my crossbow. · 1 IDs · crossbow
+Mod labels,Gear,SHOVELING,Automatic,GearDetector.java,我在用锹挖{object}。 I'm digging {object} with a shovel. · 11 IDs · dirt gravel clay sand snow snow_block grass_block coarse_dirt soul_sand soul_soil mud
+Mod labels,Gear,SPY,Automatic,GearDetector.java,我在用望远镜观察。 I'm looking through a spyglass. · 1 IDs · spyglass
+Mod labels,Gear,STRIKE,Automatic,InteractionMixin.java,我用{object}发起了攻击。 I attacked with {object}. · 23 IDs · copper_axe copper_spear copper_sword diamond_axe diamond_spear diamond_sword golden_axe golden_spear golden_sword iron_axe iron_spear iron_sword netherite_axe netherite_spear netherite_sword stone_axe stone_spear stone_sword wooden_axe wooden_spear wooden_sword mace trident
+Mod labels,Gear,STRIP_LOG,Local only,ToolUseMixin.java,我用斧头剥掉了树皮。 I stripped off the bark with an axe. · 7 IDs · copper_axe diamond_axe golden_axe iron_axe netherite_axe stone_axe wooden_axe
+Mod labels,Gear,TILL,Local only,ToolUseMixin.java,我用锄头耕了地。 I tilled the soil with a hoe. · 7 IDs · copper_hoe diamond_hoe golden_hoe iron_hoe netherite_hoe stone_hoe wooden_hoe
+Mod labels,Gear,WEAR_ARMOR,Automatic,GearDetector.java,我穿着{object}。 I'm wearing {object}. · 22 IDs · chainmail_boots chainmail_chestplate chainmail_leggings copper_boots copper_chestplate copper_leggings diamond_boots diamond_chestplate diamond_leggings golden_boots golden_chestplate golden_leggings iron_boots iron_chestplate iron_leggings leather_boots leather_chestplate leather_leggings netherite_boots netherite_chestplate netherite_leggings elytra
+Mod labels,Gear,WEAR_HEAD,Automatic,GearDetector.java,我戴着{object}。 I'm wearing {object}. · 8 IDs · chainmail_helmet copper_helmet diamond_helmet golden_helmet iron_helmet leather_helmet netherite_helmet turtle_helmet
+Mod labels,Observations,CLOCK,Manual,EnvironmentNarrator.java,Environment.clock() generates one sentence per minute.
+Mod labels,Observations,FOOD_EMPTY,Auto + manual,EnvironmentNarrator.java,我的饥饿值是零。 My food level is zero.
+Mod labels,Observations,FOOD_FULL,Auto + manual,EnvironmentNarrator.java,我的饥饿值是满的。 My food bar is full.
+Mod labels,Observations,FOOD_LOW,Auto + manual,EnvironmentNarrator.java,我的饥饿值很低。 My food bar is low.
+Mod labels,Observations,FOOD_PARTIAL,Manual,EnvironmentNarrator.java,我的饥饿值没满。 My food bar is below full.
+Mod labels,Observations,HAVE,Manual,MandarinScreen.java,我有{object}。 I have {object}.
+Mod labels,Observations,HEALTH_FULL,Auto + manual,EnvironmentNarrator.java,我的生命值是满的。 My health is full.
+Mod labels,Observations,HEALTH_LOW,Auto + manual,EnvironmentNarrator.java,我的生命值很低。 My health is low.
+Mod labels,Observations,HEALTH_PARTIAL,Manual,EnvironmentNarrator.java,我的生命值没满。 My health is below full.
+Mod labels,Observations,HOLD,Manual,MandarinScreen.java,我拿着{object}。 I'm holding {object}.
+Mod labels,Observations,LOOK,Manual,MandarinScreen.java,我的准星对着{object}。 My crosshair is on {object}.
+Mod labels,Observations,TIME_AFTERNOON,Auto + manual,EnvironmentNarrator.java,现在是下午。 It's afternoon.
+Mod labels,Observations,TIME_EARLY,Auto + manual,EnvironmentNarrator.java,现在是凌晨。 It's the early hours of the morning.
+Mod labels,Observations,TIME_EVENING,Auto + manual,EnvironmentNarrator.java,现在是傍晚。 It's early evening.
+Mod labels,Observations,TIME_FORENOON,Auto + manual,EnvironmentNarrator.java,现在是上午。 It's morning.
+Mod labels,Observations,TIME_MORNING,Auto + manual,EnvironmentNarrator.java,现在是早上。 It's early morning.
+Mod labels,Observations,TIME_NIGHT,Auto + manual,EnvironmentNarrator.java,现在是晚上。 It's night.
+Mod labels,Observations,TIME_NOON,Auto + manual,EnvironmentNarrator.java,现在是中午。 It's midday.
+Mod labels,Observations,WEATHER_DRY,Auto + manual,EnvironmentNarrator.java,这里没下雨也没下雪。 It's neither raining nor snowing here.
+Mod labels,Observations,WEATHER_RAIN,Auto + manual,EnvironmentNarrator.java,这里在下雨。 It's raining here.
+Mod labels,Observations,WEATHER_SNOW,Auto + manual,EnvironmentNarrator.java,这里在下雪。 It's snowing here.
+Mod labels,Observations,WEATHER_STORM,Auto + manual,EnvironmentNarrator.java,这里正在下雷雨。 There's a thunderstorm here.
+Mod labels,Templates,BREAK_BLOCK,Automatic,ComprehensibleInputClient.java,我在破坏{object}。 I'm breaking {object}.
+Mod labels,Templates,CRAFT,Local only,CraftMixin.java,我做出了{object}。 I made {object}.
+Mod labels,Templates,DRINK,Automatic,ComprehensibleInputClient.java,我在喝{object}。 I'm drinking {object}.
+Mod labels,Templates,DROP,Local only,DropMixin.java,我扔出了{object}。 I dropped {object}.
+Mod labels,Templates,EAT,Automatic,ComprehensibleInputClient.java,我在吃{object}。 I'm eating {object}.
+Mod labels,Templates,FINISH_EATING,Automatic,EatingMixin.java,我吃完了{object}。 I finished eating {object}.
+Mod labels,Templates,OPEN,Local only,OpenMixin.java,我打开了{object}。 I opened {object}.
+Mod labels,Templates,PICKUP,Automatic,PickupMixin.java,我捡到了{object}。 I picked up {object}.
+Mod labels,Templates,PLACE,Local only,PlaceMixin.java,我放下了{object}。 I put down {object}.
+Game fields,ContainerInput,CLONE,Missing,,No distinct reading for this event.
+Game fields,ContainerInput,PICKUP,Missing,,This means a container click. Ground pickup uses PickupMixin.
+Game fields,ContainerInput,PICKUP_ALL,Missing,,No distinct reading for this event.
+Game fields,ContainerInput,QUICK_CRAFT,Missing,,No distinct reading for this event.
+Game fields,ContainerInput,QUICK_MOVE,Missing,,No distinct reading for this event.
+Game fields,ContainerInput,SWAP,Missing,,No distinct reading for this event.
+Game fields,ContainerInput,THROW,Missing,,ContainerInput.THROW is separate from the selected-item drop hook.
+Game fields,CriteriaTriggers,ALLAY_DROP_ITEM_ON_BLOCK,Excluded,,"Ambient, automated or entity-level signal without a distinct player verb."
+Game fields,CriteriaTriggers,ANY_BLOCK_USE,Partial,ToolUseMixin,Selected transformations and placements only.
+Game fields,CriteriaTriggers,AVOID_VIBRATION,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,BEE_NEST_DESTROYED,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,BRED_ANIMALS,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,BREWED_POTION,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,CHANGED_DIMENSION,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,CHANNELED_LIGHTNING,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,CONSTRUCT_BEACON,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,CONSUME_ITEM,Partial,FINISH_EATING,Recognized food with EAT animation only.
+Game fields,CriteriaTriggers,CRAFTER_RECIPE_CRAFTED,Excluded,,"Ambient, automated or entity-level signal without a distinct player verb."
+Game fields,CriteriaTriggers,CURED_ZOMBIE_VILLAGER,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,DEFAULT_BLOCK_USE,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,EFFECTS_CHANGED,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,ENCHANTED_ITEM,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,ENTER_BLOCK,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,ENTITY_HURT_PLAYER,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,ENTITY_KILLED_PLAYER,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,FALL_AFTER_EXPLOSION,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,FALL_FROM_HEIGHT,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,FILLED_BUCKET,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,FISHING_ROD_HOOKED,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,GENERATE_LOOT,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,HONEY_BLOCK_SLIDE,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,IMPOSSIBLE,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,CriteriaTriggers,INVENTORY_CHANGED,Partial,PICKUP / CRAFT / DROP,Selected causes only. No generic change narration.
+Game fields,CriteriaTriggers,ITEM_DURABILITY_CHANGED,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,ITEM_USED_ON_BLOCK,Partial,ToolUseMixin,Selected transformations and placements only.
+Game fields,CriteriaTriggers,KILLED_BY_ARROW,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,KILL_MOB_NEAR_SCULK_CATALYST,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,LEVITATION,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,LIGHTNING_STRIKE,Excluded,,"Ambient, automated or entity-level signal without a distinct player verb."
+Game fields,CriteriaTriggers,LOCATION,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,NETHER_TRAVEL,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,PLACED_BLOCK,Partial,PLACE,Integrated server and supported BlockItem placement only.
+Game fields,CriteriaTriggers,PLAYER_HURT_ENTITY,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,PLAYER_INTERACTED_WITH_ENTITY,Partial,ShearingMixin,Sheep shearing only. No general interaction reading.
+Game fields,CriteriaTriggers,PLAYER_KILLED_ENTITY,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,PLAYER_SHEARED_EQUIPMENT,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,RAID_OMEN,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,RAID_WIN,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,RECIPE_CRAFTED,Partial,CRAFT,Integrated server crafting result slot only.
+Game fields,CriteriaTriggers,RECIPE_UNLOCKED,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,RIDE_ENTITY_IN_LAVA_TRIGGER,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,SHOT_CROSSBOW,Local only,SHOOT_CROSSBOW,Projectile spawn.
+Game fields,CriteriaTriggers,SLEPT_IN_BED,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,SPEAR_MOBS_TRIGGER,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,START_RIDING_TRIGGER,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,SUMMONED_ENTITY,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,TAME_ANIMAL,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,TARGET_BLOCK_HIT,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,THROWN_ITEM_PICKED_UP_BY_ENTITY,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,THROWN_ITEM_PICKED_UP_BY_PLAYER,Partial,PICKUP,Pickup only. The mod does not track the thrower.
+Game fields,CriteriaTriggers,TICK,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,CriteriaTriggers,TRADE,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,USED_ENDER_EYE,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,USED_TOTEM,Missing,,No distinct reading for this event.
+Game fields,CriteriaTriggers,USING_ITEM,Partial,GearDetector + ActionDetector,Selected use animations and interactions only.
+Game fields,GameEvent,BLOCK_ACTIVATE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,BLOCK_ATTACH,Missing,,No distinct reading for this event.
+Game fields,GameEvent,BLOCK_CHANGE,Partial,ToolUseMixin,Selected transformations and placements only.
+Game fields,GameEvent,BLOCK_CLOSE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,BLOCK_DEACTIVATE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,BLOCK_DESTROY,Partial,BREAK_BLOCK,Ongoing attempt. No confirmed completion.
+Game fields,GameEvent,BLOCK_DETACH,Missing,,No distinct reading for this event.
+Game fields,GameEvent,BLOCK_OPEN,Missing,,No distinct reading for this event.
+Game fields,GameEvent,BLOCK_PLACE,Partial,PLACE,Integrated server and supported BlockItem placement only.
+Game fields,GameEvent,BOUNCE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,CONTAINER_CLOSE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,CONTAINER_OPEN,Partial,OPEN,Only listed storage menus on the integrated server.
+Game fields,GameEvent,DRINK,Partial,DRINK,Active consumption. Event timing and completion differ.
+Game fields,GameEvent,EAT,Partial,EAT,Active consumption. Event timing and completion differ.
+Game fields,GameEvent,ELYTRA_GLIDE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,ENTITY_ACTION,Excluded,,"Ambient, automated or entity-level signal without a distinct player verb."
+Game fields,GameEvent,ENTITY_DAMAGE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,ENTITY_DIE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,ENTITY_DISMOUNT,Missing,,No distinct reading for this event.
+Game fields,GameEvent,ENTITY_INTERACT,Partial,ShearingMixin,Sheep shearing only. No general interaction reading.
+Game fields,GameEvent,ENTITY_MOUNT,Missing,,No distinct reading for this event.
+Game fields,GameEvent,ENTITY_PLACE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,EQUIP,Partial,WEAR_HEAD / WEAR_ARMOR,Newly worn supported pieces only.
+Game fields,GameEvent,EXPLODE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,FLAP,Excluded,,"Ambient, automated or entity-level signal without a distinct player verb."
+Game fields,GameEvent,FLUID_PICKUP,Missing,,No distinct reading for this event.
+Game fields,GameEvent,FLUID_PLACE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,HIT_GROUND,Missing,,No distinct reading for this event.
+Game fields,GameEvent,INSTRUMENT_PLAY,Partial,HORN,Goat horn use.
+Game fields,GameEvent,ITEM_INTERACT_FINISH,Partial,FINISH_EATING,Recognized food with EAT animation only.
+Game fields,GameEvent,ITEM_INTERACT_START,Partial,GearDetector + ActionDetector,Selected use animations and interactions only.
+Game fields,GameEvent,JUKEBOX_PLAY,Missing,,No distinct reading for this event.
+Game fields,GameEvent,JUKEBOX_STOP_PLAY,Missing,,No distinct reading for this event.
+Game fields,GameEvent,LIGHTNING_STRIKE,Excluded,,"Ambient, automated or entity-level signal without a distinct player verb."
+Game fields,GameEvent,NOTE_BLOCK_PLAY,Missing,,No distinct reading for this event.
+Game fields,GameEvent,PRIME_FUSE,Missing,,No distinct reading for this event.
+Game fields,GameEvent,PROJECTILE_LAND,Missing,,No distinct reading for this event.
+Game fields,GameEvent,PROJECTILE_SHOOT,Partial,RangedMixin,Server-confirmed bow and crossbow shots only.
+Game fields,GameEvent,RESONATE_1,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_10,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_11,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_12,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_13,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_14,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_15,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_2,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_3,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_4,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_5,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_6,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_7,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_8,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,RESONATE_9,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,GameEvent,SCULK_SENSOR_TENDRILS_CLICKING,Excluded,,"Ambient, automated or entity-level signal without a distinct player verb."
+Game fields,GameEvent,SHEAR,Partial,SHEAR_SHEEP,"Player shearing a sheep only, integrated server."
+Game fields,GameEvent,SHRIEK,Excluded,,"Ambient, automated or entity-level signal without a distinct player verb."
+Game fields,GameEvent,SPLASH,Missing,,No distinct reading for this event.
+Game fields,GameEvent,STEP,Missing,,No distinct reading for this event.
+Game fields,GameEvent,SWIM,Automatic,SWIM,Swimming state in water plus displacement.
+Game fields,GameEvent,TELEPORT,Missing,,No distinct reading for this event.
+Game fields,GameEvent,UNEQUIP,Missing,,No distinct reading for this event.
+Game fields,ItemUseAnimation,BLOCK,Automatic,GUARD,Active use with matching items. No universal completion claim.
+Game fields,ItemUseAnimation,BOW,Automatic,DRAW_BOW,Active use with matching items. No universal completion claim.
+Game fields,ItemUseAnimation,BRUSH,Automatic,BRUSH,Active use with matching items. No universal completion claim.
+Game fields,ItemUseAnimation,BUNDLE,Missing,,No distinct reading for this event.
+Game fields,ItemUseAnimation,CROSSBOW,Automatic,LOAD_CROSSBOW,Active use with matching items. No universal completion claim.
+Game fields,ItemUseAnimation,DRINK,Partial,DRINK,Active use with matching items. No universal completion claim.
+Game fields,ItemUseAnimation,EAT,Partial,EAT,Active use with matching items. No universal completion claim.
+Game fields,ItemUseAnimation,NONE,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,ItemUseAnimation,SPEAR,Missing,,No handler in GearDetector.active. STRIKE covers selected items on the ordinary attack path.
+Game fields,ItemUseAnimation,SPYGLASS,Automatic,SPY,Active use with matching items. No universal completion claim.
+Game fields,ItemUseAnimation,TOOT_HORN,Automatic,HORN,Active use with matching items. No universal completion claim.
+Game fields,ItemUseAnimation,TRIDENT,Automatic,RAISE_TRIDENT,Active use with matching items. No universal completion claim.
+Game fields,Options,keyAdvancements,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyAttack,Partial,InteractionMixin,Living target request or ongoing block breaking.
+Game fields,Options,keyChat,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyCommand,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugClearChat,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugCopyLocation,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugCopyRecreateCommand,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugCrash,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugDebugOptions,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugDumpDynamicTextures,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugDumpVersion,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugEnvironmentAttributeOptions,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugFocusPause,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugFpsCharts,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugLightmapTexture,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugModifier,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugNetworkCharts,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugOverlay,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugPofilingChart,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugProfiling,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugReloadChunk,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugReloadResourcePacks,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugShowAdvancedTooltips,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugShowChunkBorders,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugShowHitboxes,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugSpectate,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugSwitchGameMode,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDebugSwitchTranslucencyMode,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyDown,Missing,,No distinct reading for this event.
+Game fields,Options,keyDrop,Local only,DROP,"Selected stack or item, confirmed drop entity."
+Game fields,Options,keyFriends,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyFullscreen,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyInventory,Missing,,No distinct reading for this event.
+Game fields,Options,keyJump,Missing,,No distinct reading for this event.
+Game fields,Options,keyLeft,Missing,,No distinct reading for this event.
+Game fields,Options,keyLoadHotbarActivator,Missing,,No distinct reading for this event.
+Game fields,Options,keyOtherPlayers,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyPickItem,Missing,,No distinct reading for this event.
+Game fields,Options,keyPlayerList,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyQuickActions,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyRepeatRecipeOrTrade,Missing,,No distinct reading for this event.
+Game fields,Options,keyRight,Missing,,No distinct reading for this event.
+Game fields,Options,keySaveHotbarActivator,Missing,,No distinct reading for this event.
+Game fields,Options,keyScreenshot,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyShift,Missing,,No distinct reading for this event.
+Game fields,Options,keySmoothCamera,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keySpectatorHotbar,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keySpectatorOutlines,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keySprint,Partial,SPRINT,Sustained ground sprint. No key or distance reading.
+Game fields,Options,keySwapOffhand,Missing,,No distinct reading for this event.
+Game fields,Options,keyToggleGui,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyTogglePerspective,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyToggleSpectatorShaderEffects,Excluded,,"Signal frequency, UI, social or developer control."
+Game fields,Options,keyUp,Missing,,No distinct reading for this event.
+Game fields,Options,keyUse,Partial,GearDetector + ActionDetector,Selected use animations and interactions only.
+Game fields,ServerboundPlayerActionPacket$Action,ABORT_DESTROY_BLOCK,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerActionPacket$Action,CANCEL_USE_ITEM,Missing,,Cancellation is not separately narrated.
+Game fields,ServerboundPlayerActionPacket$Action,CHANGE_DESTROY_DIRECTION,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerActionPacket$Action,DROP_ALL_ITEMS,Local only,DROP,"Selected stack or item, confirmed drop entity."
+Game fields,ServerboundPlayerActionPacket$Action,DROP_ITEM,Local only,DROP,"Selected stack or item, confirmed drop entity."
+Game fields,ServerboundPlayerActionPacket$Action,RELEASE_USE_ITEM,Partial,RangedMixin,Server-confirmed bow and crossbow shots only.
+Game fields,ServerboundPlayerActionPacket$Action,STAB,Missing,,Separate from the ordinary attack request handled in InteractionMixin.
+Game fields,ServerboundPlayerActionPacket$Action,START_DESTROY_BLOCK,Partial,BREAK_BLOCK,Ongoing attempt. No confirmed completion.
+Game fields,ServerboundPlayerActionPacket$Action,STOP_DESTROY_BLOCK,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerActionPacket$Action,SWAP_ITEM_WITH_OFFHAND,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerCommandPacket$Action,OPEN_INVENTORY,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerCommandPacket$Action,START_FALL_FLYING,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerCommandPacket$Action,START_RIDING_JUMP,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerCommandPacket$Action,START_SPRINTING,Partial,SPRINT,Sustained ground sprint. No key or distance reading.
+Game fields,ServerboundPlayerCommandPacket$Action,STOP_RIDING_JUMP,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerCommandPacket$Action,STOP_SLEEPING,Missing,,No distinct reading for this event.
+Game fields,ServerboundPlayerCommandPacket$Action,STOP_SPRINTING,Missing,,No distinct reading for this event.
+Game fields,Stats,ANIMALS_BRED,Missing,,No distinct reading for this event.
+Game fields,Stats,AVIATE_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,BELL_RING,Missing,,No distinct reading for this event.
+Game fields,Stats,BLOCK_MINED,Partial,BREAK_BLOCK,The mod describes an attempt. The statistic counts a completed block break.
+Game fields,Stats,BOAT_ONE_CM,Partial,RIDE_BOAT,Sustained motion only. No distance reading.
+Game fields,Stats,CLEAN_ARMOR,Missing,,No distinct reading for this event.
+Game fields,Stats,CLEAN_BANNER,Missing,,No distinct reading for this event.
+Game fields,Stats,CLEAN_SHULKER_BOX,Missing,,No distinct reading for this event.
+Game fields,Stats,CLIMB_ONE_CM,Partial,CLIMB_LADDER,Ladders upward only.
+Game fields,Stats,CROUCH_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,CROUCH_TIME,Missing,,No distinct reading for this event.
+Game fields,Stats,CUSTOM,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,Stats,DAMAGE_ABSORBED,Missing,,No distinct reading for this event.
+Game fields,Stats,DAMAGE_BLOCKED_BY_SHIELD,Local only,SHIELD_BLOCK,Positive reduction. Amount omitted.
+Game fields,Stats,DAMAGE_DEALT,Missing,,No distinct reading for this event.
+Game fields,Stats,DAMAGE_DEALT_ABSORBED,Missing,,No distinct reading for this event.
+Game fields,Stats,DAMAGE_DEALT_RESISTED,Missing,,No distinct reading for this event.
+Game fields,Stats,DAMAGE_RESISTED,Missing,,No distinct reading for this event.
+Game fields,Stats,DAMAGE_TAKEN,Missing,,No distinct reading for this event.
+Game fields,Stats,DEATHS,Missing,,No distinct reading for this event.
+Game fields,Stats,DROP,Partial,DROP,Selected item drop only on integrated server.
+Game fields,Stats,EAT_CAKE_SLICE,Missing,,No distinct reading for this event.
+Game fields,Stats,ENCHANT_ITEM,Missing,,No distinct reading for this event.
+Game fields,Stats,ENTITY_KILLED,Missing,,No distinct reading for this event.
+Game fields,Stats,ENTITY_KILLED_BY,Missing,,No distinct reading for this event.
+Game fields,Stats,FALL_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,FILL_CAULDRON,Missing,,No distinct reading for this event.
+Game fields,Stats,FISH_CAUGHT,Missing,,No distinct reading for this event.
+Game fields,Stats,FLY_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,HAPPY_GHAST_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,HORSE_ONE_CM,Partial,RIDE_HORSE,Sustained motion only. No distance reading.
+Game fields,Stats,INSPECT_DISPENSER,Missing,,No distinct reading for this event.
+Game fields,Stats,INSPECT_DROPPER,Missing,,No distinct reading for this event.
+Game fields,Stats,INSPECT_HOPPER,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_ANVIL,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_BEACON,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_BLAST_FURNACE,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_BREWINGSTAND,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_CAMPFIRE,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_CARTOGRAPHY_TABLE,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_CRAFTING_TABLE,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_FURNACE,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_GRINDSTONE,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_LECTERN,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_LOOM,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_SMITHING_TABLE,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_SMOKER,Missing,,No distinct reading for this event.
+Game fields,Stats,INTERACT_WITH_STONECUTTER,Missing,,No distinct reading for this event.
+Game fields,Stats,ITEM_BROKEN,Missing,,No distinct reading for this event.
+Game fields,Stats,ITEM_CRAFTED,Partial,CRAFT,Integrated server crafting result slot only.
+Game fields,Stats,ITEM_DROPPED,Partial,DROP,Selected item drop only on integrated server.
+Game fields,Stats,ITEM_PICKED_UP,Automatic,PICKUP,Local player takes a recognized item entity.
+Game fields,Stats,ITEM_USED,Partial,GearDetector + ActionDetector,Selected use animations and interactions only.
+Game fields,Stats,JUMP,Missing,,No distinct reading for this event.
+Game fields,Stats,LEAVE_GAME,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,Stats,MINECART_ONE_CM,Partial,RIDE_MINECART,Sustained motion only. No distance reading.
+Game fields,Stats,MOB_KILLS,Missing,,No distinct reading for this event.
+Game fields,Stats,NAUTILUS_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,OPEN_BARREL,Local only,OPEN,Requires matching menu change.
+Game fields,Stats,OPEN_CHEST,Local only,OPEN,Requires matching menu change.
+Game fields,Stats,OPEN_ENDERCHEST,Local only,OPEN,Requires matching menu change.
+Game fields,Stats,OPEN_SHULKER_BOX,Local only,OPEN,Requires matching menu change.
+Game fields,Stats,PIG_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,PLAYER_KILLS,Missing,,No distinct reading for this event.
+Game fields,Stats,PLAY_NOTEBLOCK,Missing,,No distinct reading for this event.
+Game fields,Stats,PLAY_RECORD,Missing,,No distinct reading for this event.
+Game fields,Stats,PLAY_TIME,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,Stats,POT_FLOWER,Missing,,No distinct reading for this event.
+Game fields,Stats,RAID_TRIGGER,Missing,,No distinct reading for this event.
+Game fields,Stats,RAID_WIN,Missing,,No distinct reading for this event.
+Game fields,Stats,SLEEP_IN_BED,Missing,,No distinct reading for this event.
+Game fields,Stats,SLEEP_IN_STRAW_BED,Missing,,Separate Java statistic. No bed use reading in the mod.
+Game fields,Stats,SPRINT_ONE_CM,Partial,SPRINT,Sustained ground sprint. No key or distance reading.
+Game fields,Stats,STRIDER_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,SWIM_ONE_CM,Partial,SWIM,Sustained motion only. No distance reading.
+Game fields,Stats,TALKED_TO_VILLAGER,Missing,,No distinct reading for this event.
+Game fields,Stats,TARGET_HIT,Missing,,No distinct reading for this event.
+Game fields,Stats,TIME_SINCE_DEATH,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,Stats,TIME_SINCE_REST,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,Stats,TOTAL_WORLD_TIME,Excluded,,"Bookkeeping, sentinel or idle value."
+Game fields,Stats,TRADED_WITH_VILLAGER,Missing,,No distinct reading for this event.
+Game fields,Stats,TRIGGER_TRAPPED_CHEST,Missing,,No distinct reading for this event.
+Game fields,Stats,TUNE_NOTEBLOCK,Missing,,No distinct reading for this event.
+Game fields,Stats,USE_CAULDRON,Missing,,No distinct reading for this event.
+Game fields,Stats,WALK_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,WALK_ON_WATER_ONE_CM,Missing,,No distinct reading for this event.
+Game fields,Stats,WALK_UNDER_WATER_ONE_CM,Missing,,No distinct reading for this event.
