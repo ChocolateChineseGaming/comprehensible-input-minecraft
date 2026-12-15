@@ -1,0 +1,70 @@
+{
+  "look": [
+    ["我的准星对着{object}。","Wǒ de zhǔn xīng duì zhe","My crosshair is on {object}."],
+    ["我的准星指着{object}。","Wǒ de zhǔn xīng zhǐ zhe","My crosshair points at {object}."]
+  ],
+  "hold": [
+    ["我拿着{object}。","Wǒ ná zhe","I'm holding {object}."],
+    ["我手里拿着{object}。","Wǒ shǒu lǐ ná zhe","I'm holding {object} in my hand."]
+  ],
+  "have": [
+    ["我有{object}。","Wǒ yǒu","I have {object}."],
+    ["我身上有{object}。","Wǒ shēn shang yǒu","I'm carrying {object}."]
+  ],
+  "place": [
+    ["我放下了{object}。","Wǒ fàng xià le","I put down {object}."],
+    ["我放置了{object}。","Wǒ fàng zhì le","I placed {object}."]
+  ],
+  "pickup": [
+    ["我捡到了{object}。","Wǒ jiǎn dào le","I picked up {object}."],
+    ["我捡起了{object}。","Wǒ jiǎn qǐ le","I picked up {object}."]
+  ],
+  "craft": [
+    ["我做出了{object}。","Wǒ zuò chū le","I made {object}."],
+    ["我合成了{object}。","Wǒ hé chéng le","I crafted {object}."]
+  ],
+  "drop": [
+    ["我扔出了{object}。","Wǒ rēng chū le","I dropped {object}."],
+    ["我丢下了{object}。","Wǒ diū xià le","I dropped {object}."]
+  ],
+  "open": [
+    ["我打开了{object}。","Wǒ dǎ kāi le","I opened {object}."],
+    ["我把{object}打开了。","Wǒ bǎ","I opened {object}.","dǎ kāi le"]
+  ],
+  "open_door": [
+    ["我打开了{object}。","Wǒ dǎ kāi le","I opened {object}."],
+    ["我把{object}打开了。","Wǒ bǎ","I opened {object}.","dǎ kāi le"]
+  ],
+  "close_door": [
+    ["我关上了{object}。","Wǒ guān shàng le","I closed {object}."],
+    ["我把{object}关上了。","Wǒ bǎ","I closed {object}.","guān shàng le"]
+  ],
+  "break_block": [
+    ["我在破坏{object}。","Wǒ zài pò huài","I'm breaking {object}."],
+    ["我正在破坏{object}。","Wǒ zhèng zài pò huài","I'm breaking {object} right now."]
+  ],
+  "clear_grass": [
+    ["我清除了{object}。","Wǒ qīng chú le","I cleared {object}."],
+    ["我把{object}除掉了。","Wǒ bǎ","I cleared {object}.","chú diào le"]
+  ],
+  "pick_flower": [
+    ["我摘了{object}。","Wǒ zhāi le","I picked {object}."],
+    ["我摘下了{object}。","Wǒ zhāi xià le","I picked {object}."]
+  ],
+  "harvest": [
+    ["我收获了{object}。","Wǒ shōu huò le","I harvested {object}."],
+    ["我把{object}收了。","Wǒ bǎ","I harvested {object}.","shōu le"]
+  ],
+  "drink": [
+    ["我在喝{object}。","Wǒ zài hē","I'm drinking {object}."],
+    ["我正在喝{object}。","Wǒ zhèng zài hē","I'm drinking {object} right now."]
+  ],
+  "eat": [
+    ["我在吃{object}。","Wǒ zài chī","I'm eating {object}."],
+    ["我正在吃{object}。","Wǒ zhèng zài chī","I'm eating {object} right now."]
+  ],
+  "finish_eating": [
+    ["我吃完了{object}。","Wǒ chī wán le","I finished eating {object}."],
+    ["我吃完{object}了。","Wǒ chī wán","I finished eating {object}.","le"]
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "chopping": [
+    {"id": "axe_log_0", "chinese": "我在用斧头砍原木。", "pinyin": ["Wǒ", "zài", "yòng", "fǔ", "tou", "kǎn", "yuán", "mù"], "english": "I'm chopping a log with an axe."},
+    {"id": "axe_log_1", "chinese": "我正在用斧头砍原木。", "pinyin": ["Wǒ", "zhèng", "zài", "yòng", "fǔ", "tou", "kǎn", "yuán", "mù"], "english": "I'm chopping a log with an axe."},
+    {"id": "axe_log_2", "chinese": "我正用斧头砍原木。", "pinyin": ["Wǒ", "zhèng", "yòng", "fǔ", "tou", "kǎn", "yuán", "mù"], "english": "I'm chopping a log with an axe."},
+    {"id": "axe_log_3", "chinese": "我在用斧头砍原木呢。", "pinyin": ["Wǒ", "zài", "yòng", "fǔ", "tou", "kǎn", "yuán", "mù", "ne"], "english": "I'm chopping a log with an axe."}
+  ],
+  "mine_stone": [
+    {"id": "mine_stone", "chinese": "我在挖石头。", "pinyin": ["Wǒ", "zài", "wā", "shí", "tou"], "english": "I'm mining stone."},
+    {"id": "mine_stone_now", "chinese": "我正在挖石头。", "pinyin": ["Wǒ", "zhèng", "zài", "wā", "shí", "tou"], "english": "I'm mining stone."}
+  ],
+  "mine_cobblestone": [
+    {"id": "mine_cobblestone", "chinese": "我在挖圆石。", "pinyin": ["Wǒ", "zài", "wā", "yuán", "shí"], "english": "I'm mining cobblestone."},
+    {"id": "mine_cobblestone__now", "chinese": "我正在挖圆石。", "pinyin": ["Wǒ", "zhèng", "zài", "wā", "yuán", "shí"], "english": "I'm mining cobblestone right now."}
+  ],
+  "mine_deepslate": [
+    {"id": "mine_deepslate", "chinese": "我在挖深板岩。", "pinyin": ["Wǒ", "zài", "wā", "shēn", "bǎn", "yán"], "english": "I'm mining deepslate."},
+    {"id": "mine_deepslate__now", "chinese": "我正在挖深板岩。", "pinyin": ["Wǒ", "zhèng", "zài", "wā", "shēn", "bǎn", "yán"], "english": "I'm mining deepslate right now."}
+  ],
+  "mine_obsidian": [
+    {"id": "mine_obsidian", "chinese": "我在挖黑曜石。", "pinyin": ["Wǒ", "zài", "wā", "hēi", "yào", "shí"], "english": "I'm mining obsidian."},
+    {"id": "mine_obsidian__now", "chinese": "我正在挖黑曜石。", "pinyin": ["Wǒ", "zhèng", "zài", "wā", "hēi", "yào", "shí"], "english": "I'm mining obsidian right now."}
+  ],
+  "mine_coal": [
+    {"id": "mine_coal_ore_0", "chinese": "我在挖煤矿。", "pinyin": ["Wǒ", "zài", "wā", "méi", "kuàng"], "english": "I'm mining coal ore."},
+    {"id": "mine_coal_ore_1", "chinese": "我在开采煤矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "méi", "kuàng"], "english": "I'm mining coal ore."}
+  ],
+  "mine_iron": [
+    {"id": "mine_iron", "chinese": "我在挖铁矿。", "pinyin": ["Wǒ", "zài", "wā", "tiě", "kuàng"], "english": "I'm mining iron ore."},
+    {"id": "mine_iron__alt", "chinese": "我在开采铁矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "tiě", "kuàng"], "english": "I'm mining iron ore."}
+  ],
+  "mine_gold": [
+    {"id": "mine_gold", "chinese": "我在挖金矿。", "pinyin": ["Wǒ", "zài", "wā", "jīn", "kuàng"], "english": "I'm mining gold ore."},
+    {"id": "mine_gold__alt", "chinese": "我在开采金矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "jīn", "kuàng"], "english": "I'm mining gold ore."}
+  ],
+  "mine_copper": [
+    {"id": "mine_copper", "chinese": "我在挖铜矿。", "pinyin": ["Wǒ", "zài", "wā", "tóng", "kuàng"], "english": "I'm mining copper ore."},
+    {"id": "mine_copper__alt", "chinese": "我在开采铜矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "tóng", "kuàng"], "english": "I'm mining copper ore."}
+  ],
+  "mine_diamond": [
+    {"id": "mine_diamond_ore_0", "chinese": "我在挖钻石矿。", "pinyin": ["Wǒ", "zài", "wā", "zuàn", "shí", "kuàng"], "english": "I'm mining diamond ore."},
+    {"id": "mine_diamond_ore_1", "chinese": "我在开采钻石矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "zuàn", "shí", "kuàng"], "english": "I'm mining diamond ore."}
+  ],
+  "mine_redstone": [
+    {"id": "mine_redstone_ore_0", "chinese": "我在挖红石矿。", "pinyin": ["Wǒ", "zài", "wā", "hóng", "shí", "kuàng"], "english": "I'm mining redstone ore."},
+    {"id": "mine_redstone_ore_1", "chinese": "我在开采红石矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "hóng", "shí", "kuàng"], "english": "I'm mining redstone ore."}
+  ],
+  "mine_emerald": [
+    {"id": "mine_emerald_ore_0", "chinese": "我在挖绿宝石矿。", "pinyin": ["Wǒ", "zài", "wā", "lǜ", "bǎo", "shí", "kuàng"], "english": "I'm mining emerald ore."},
+    {"id": "mine_emerald_ore_1", "chinese": "我在开采绿宝石矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "lǜ", "bǎo", "shí", "kuàng"], "english": "I'm mining emerald ore."}
+  ],
+  "mine_lapis": [
+    {"id": "mine_lapis_ore_0", "chinese": "我在挖青金石矿。", "pinyin": ["Wǒ", "zài", "wā", "qīng", "jīn", "shí", "kuàng"], "english": "I'm mining lapis lazuli ore."},
+    {"id": "mine_lapis_ore_1", "chinese": "我在开采青金石矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "qīng", "jīn", "shí", "kuàng"], "english": "I'm mining lapis lazuli ore."}
+  ],
+  "mine_quartz": [
+    {"id": "mine_quartz_ore_0", "chinese": "我在挖下界石英矿。", "pinyin": ["Wǒ", "zài", "wā", "xià", "jiè", "shí", "yīng", "kuàng"], "english": "I'm mining nether quartz ore."},
+    {"id": "mine_quartz_ore_1", "chinese": "我在开采下界石英矿。", "pinyin": ["Wǒ", "zài", "kāi", "cǎi", "xià", "jiè", "shí", "yīng", "kuàng"], "english": "I'm mining nether quartz ore."}
+  ],
+  "dig_dirt": [
+    {"id": "dig_dirt", "chinese": "我在挖土。", "pinyin": ["Wǒ", "zài", "wā", "tǔ"], "english": "I'm digging up dirt."},
+    {"id": "dig_dirt__alt", "chinese": "我在挖泥土。", "pinyin": ["Wǒ", "zài", "wā", "ní", "tǔ"], "english": "I'm digging up dirt."}
+  ],
+  "dig_sand": [
+    {"id": "dig_sand", "chinese": "我在挖沙子。", "pinyin": ["Wǒ", "zài", "wā", "shā", "zi"], "english": "I'm digging up sand."},
+    {"id": "dig_sand__alt", "chinese": "我在挖沙。", "pinyin": ["Wǒ", "zài", "wā", "shā"], "english": "I'm digging up sand."}
+  ],
+  "dig_gravel": [
+    {"id": "dig_gravel", "chinese": "我在挖沙砾。", "pinyin": ["Wǒ", "zài", "wā", "shā", "lì"], "english": "I'm digging up gravel."},
+    {"id": "dig_gravel__now", "chinese": "我正在挖沙砾。", "pinyin": ["Wǒ", "zhèng", "zài", "wā", "shā", "lì"], "english": "I'm digging up gravel right now."}
+  ],
+  "dig_clay": [
+    {"id": "dig_clay", "chinese": "我在挖黏土。", "pinyin": ["Wǒ", "zài", "wā", "nián", "tǔ"], "english": "I'm digging up clay."},
+    {"id": "dig_clay__now", "chinese": "我正在挖黏土。", "pinyin": ["Wǒ", "zhèng", "zài", "wā", "nián", "tǔ"], "english": "I'm digging up clay right now."}
+  ],
+  "dig_snow": [
+    {"id": "dig_snow", "chinese": "我在挖雪。", "pinyin": ["Wǒ", "zài", "wā", "xuě"], "english": "I'm digging up snow."},
+    {"id": "dig_snow__now", "chinese": "我正在挖雪。", "pinyin": ["Wǒ", "zhèng", "zài", "wā", "xuě"], "english": "I'm digging up snow right now."}
+  ],
+  "eat_apple": [
+    {"id": "eat_apple", "chinese": "我在吃苹果。", "pinyin": ["Wǒ", "zài", "chī", "píng", "guǒ"], "english": "I'm eating an apple."},
+    {"id": "eat_apple__now", "chinese": "我正在吃苹果。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "píng", "guǒ"], "english": "I'm eating an apple right now."}
+  ],
+  "eat_golden_apple": [
+    {"id": "eat_golden_apple", "chinese": "我在吃金苹果。", "pinyin": ["Wǒ", "zài", "chī", "jīn", "píng", "guǒ"], "english": "I'm eating a golden apple."},
+    {"id": "eat_golden_apple__now", "chinese": "我正在吃金苹果。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "jīn", "píng", "guǒ"], "english": "I'm eating a golden apple right now."}
+  ],
+  "eat_bread": [
+    {"id": "eat_bread", "chinese": "我在吃面包。", "pinyin": ["Wǒ", "zài", "chī", "miàn", "bāo"], "english": "I'm eating bread."},
+    {"id": "eat_bread__now", "chinese": "我正在吃面包。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "miàn", "bāo"], "english": "I'm eating bread right now."}
+  ],
+  "eat_carrot": [
+    {"id": "eat_carrot", "chinese": "我在吃胡萝卜。", "pinyin": ["Wǒ", "zài", "chī", "hú", "luó", "bo"], "english": "I'm eating a carrot."},
+    {"id": "eat_carrot__now", "chinese": "我正在吃胡萝卜。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "hú", "luó", "bo"], "english": "I'm eating a carrot right now."}
+  ],
+  "eat_potato": [
+    {"id": "eat_potato", "chinese": "我在吃土豆。", "pinyin": ["Wǒ", "zài", "chī", "tǔ", "dòu"], "english": "I'm eating a potato."},
+    {"id": "eat_potato__now", "chinese": "我正在吃土豆。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "tǔ", "dòu"], "english": "I'm eating a potato right now."}
+  ],
+  "eat_baked_potato": [
+    {"id": "eat_baked_potato", "chinese": "我在吃烤土豆。", "pinyin": ["Wǒ", "zài", "chī", "kǎo", "tǔ", "dòu"], "english": "I'm eating a baked potato."},
+    {"id": "eat_baked_potato__now", "chinese": "我正在吃烤土豆。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "kǎo", "tǔ", "dòu"], "english": "I'm eating a baked potato right now."}
+  ],
+  "eat_beef": [
+    {"id": "eat_beef", "chinese": "我在吃牛排。", "pinyin": ["Wǒ", "zài", "chī", "niú", "pái"], "english": "I'm eating steak."},
+    {"id": "eat_beef__now", "chinese": "我正在吃牛排。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "niú", "pái"], "english": "I'm eating steak right now."}
+  ],
+  "eat_chicken": [
+    {"id": "eat_cooked_chicken_0", "chinese": "我在吃熟鸡肉。", "pinyin": ["Wǒ", "zài", "chī", "shú", "jī", "ròu"], "english": "I'm eating cooked chicken."},
+    {"id": "eat_cooked_chicken_1", "chinese": "我正在吃熟鸡肉。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "shú", "jī", "ròu"], "english": "I'm eating cooked chicken."}
+  ],
+  "eat_melon": [
+    {"id": "eat_melon", "chinese": "我在吃西瓜。", "pinyin": ["Wǒ", "zài", "chī", "xī", "guā"], "english": "I'm eating watermelon."},
+    {"id": "eat_melon__now", "chinese": "我正在吃西瓜。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "xī", "guā"], "english": "I'm eating watermelon right now."}
+  ],
+  "eat_berries": [
+    {"id": "eat_berries", "chinese": "我在吃甜浆果。", "pinyin": ["Wǒ", "zài", "chī", "tián", "jiāng", "guǒ"], "english": "I'm eating sweet berries."},
+    {"id": "eat_berries__now", "chinese": "我正在吃甜浆果。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "tián", "jiāng", "guǒ"], "english": "I'm eating sweet berries right now."}
+  ],
+  "eat_fish": [
+    {"id": "eat_fish", "chinese": "我在吃熟鱼。", "pinyin": ["Wǒ", "zài", "chī", "shú", "yú"], "english": "I'm eating cooked fish."},
+    {"id": "eat_fish__now", "chinese": "我正在吃熟鱼。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "shú", "yú"], "english": "I'm eating cooked fish right now."}
+  ],
+  "eat_cookie": [
+    {"id": "eat_cookie", "chinese": "我在吃饼干。", "pinyin": ["Wǒ", "zài", "chī", "bǐng", "gān"], "english": "I'm eating a cookie."},
+    {"id": "eat_cookie__now", "chinese": "我正在吃饼干。", "pinyin": ["Wǒ", "zhèng", "zài", "chī", "bǐng", "gān"], "english": "I'm eating a cookie right now."}
+  ],
+  "drink_water": [
+    {"id": "drink_water", "chinese": "我在喝水。", "pinyin": ["Wǒ", "zài", "hē", "shuǐ"], "english": "I'm drinking water."},
+    {"id": "drink_water__now", "chinese": "我正在喝水。", "pinyin": ["Wǒ", "zhèng", "zài", "hē", "shuǐ"], "english": "I'm drinking water right now."}
+  ],
+  "drink_milk": [
+    {"id": "drink_milk", "chinese": "我在喝牛奶。", "pinyin": ["Wǒ", "zài", "hē", "niú", "nǎi"], "english": "I'm drinking milk."},
+    {"id": "drink_milk_now", "chinese": "我正在喝牛奶。", "pinyin": ["Wǒ", "zhèng", "zài", "hē", "niú", "nǎi"], "english": "I'm drinking milk."}
+  ],
+  "drink_honey": [
+    {"id": "drink_honey", "chinese": "我在喝蜂蜜。", "pinyin": ["Wǒ", "zài", "hē", "fēng", "mì"], "english": "I'm drinking honey."},
+    {"id": "drink_honey__now", "chinese": "我正在喝蜂蜜。", "pinyin": ["Wǒ", "zhèng", "zài", "hē", "fēng", "mì"], "english": "I'm drinking honey right now."}
+  ],
+  "drink_potion": [
+    {"id": "drink_potion", "chinese": "我在喝药水。", "pinyin": ["Wǒ", "zài", "hē", "yào", "shuǐ"], "english": "I'm drinking a potion."},
+    {"id": "drink_potion__now", "chinese": "我正在喝药水。", "pinyin": ["Wǒ", "zhèng", "zài", "hē", "yào", "shuǐ"], "english": "I'm drinking a potion right now."}
+  ],
+  "swim": [
+    {"id": "swim", "chinese": "我在游泳。", "pinyin": ["Wǒ", "zài", "yóu", "yǒng"], "english": "I'm swimming."},
+    {"id": "swim__alt", "chinese": "我在水里游泳。", "pinyin": ["Wǒ", "zài", "shuǐ", "lǐ", "yóu", "yǒng"], "english": "I'm swimming in the water."}
+  ],
+  "sprint": [
+    {"id": "sprint", "chinese": "我在奔跑。", "pinyin": ["Wǒ", "zài", "bēn", "pǎo"], "english": "I'm running."},
+    {"id": "sprint__alt", "chinese": "我在跑步。", "pinyin": ["Wǒ", "zài", "pǎo", "bù"], "english": "I'm running."}
+  ],
+  "climb_ladder": [
+    {"id": "climb_ladder_up", "chinese": "我在往上爬梯子。", "pinyin": ["Wǒ", "zài", "wǎng", "shàng", "pá", "tī", "zi"], "english": "I'm climbing up a ladder."},
+    {"id": "climb_ladder__alt", "chinese": "我在顺着梯子往上爬。", "pinyin": ["Wǒ", "zài", "shùn", "zhe", "tī", "zi", "wǎng", "shàng", "pá"], "english": "I'm climbing up a ladder."}
+  ],
+  "ride_horse": [
+    {"id": "ride_horse", "chinese": "我在骑马。", "pinyin": ["Wǒ", "zài", "qí", "mǎ"], "english": "I'm riding a horse."},
+    {"id": "ride_horse__now", "chinese": "我正在骑马。", "pinyin": ["Wǒ", "zhèng", "zài", "qí", "mǎ"], "english": "I'm riding a horse right now."}
+  ],
+  "ride_camel": [
+    {"id": "ride_camel", "chinese": "我在骑骆驼。", "pinyin": ["Wǒ", "zài", "qí", "luò", "tuo"], "english": "I'm riding a camel."},
+    {"id": "ride_camel__now", "chinese": "我正在骑骆驼。", "pinyin": ["Wǒ", "zhèng", "zài", "qí", "luò", "tuo"], "english": "I'm riding a camel right now."}
+  ],
+  "ride_boat": [
+    {"id": "ride_boat", "chinese": "我在坐船。", "pinyin": ["Wǒ", "zài", "zuò", "chuán"], "english": "I'm riding in a boat."},
+    {"id": "ride_boat__alt", "chinese": "我在乘船。", "pinyin": ["Wǒ", "zài", "chéng", "chuán"], "english": "I'm traveling by boat."}
+  ],
+  "ride_minecart": [
+    {"id": "ride_minecart", "chinese": "我在坐矿车。", "pinyin": ["Wǒ", "zài", "zuò", "kuàng", "chē"], "english": "I'm riding in a minecart."},
+    {"id": "ride_minecart__alt", "chinese": "我在乘坐矿车。", "pinyin": ["Wǒ", "zài", "chéng", "zuò", "kuàng", "chē"], "english": "I'm riding in a minecart."}
+  ],
+  "time_early": [
+    {"id": "time_early_0", "chinese": "现在是凌晨。", "pinyin": ["Xiàn", "zài", "shì", "líng", "chén"], "english": "It's the early hours of the morning."},
+    {"id": "time_early_1", "chinese": "游戏里现在是凌晨。", "pinyin": ["Yóu", "xì", "lǐ", "xiàn", "zài", "shì", "líng", "chén"], "english": "It's the early hours of the morning in the game."}
+  ],
+  "time_morning": [
+    {"id": "time_morning_0", "chinese": "现在是早上。", "pinyin": ["Xiàn", "zài", "shì", "zǎo", "shang"], "english": "It's early morning."},
+    {"id": "time_morning_1", "chinese": "游戏里现在是早上。", "pinyin": ["Yóu", "xì", "lǐ", "xiàn", "zài", "shì", "zǎo", "shang"], "english": "It's early morning in the game."}
+  ],
+  "time_forenoon": [
+    {"id": "time_forenoon_0", "chinese": "现在是上午。", "pinyin": ["Xiàn", "zài", "shì", "shàng", "wǔ"], "english": "It's morning."},
+    {"id": "time_forenoon_1", "chinese": "游戏里现在是上午。", "pinyin": ["Yóu", "xì", "lǐ", "xiàn", "zài", "shì", "shàng", "wǔ"], "english": "It's morning in the game."}
+  ],
+  "time_noon": [
+    {"id": "time_noon_0", "chinese": "现在是中午。", "pinyin": ["Xiàn", "zài", "shì", "zhōng", "wǔ"], "english": "It's midday."},
+    {"id": "time_noon_1", "chinese": "游戏里现在是中午。", "pinyin": ["Yóu", "xì", "lǐ", "xiàn", "zài", "shì", "zhōng", "wǔ"], "english": "It's midday in the game."}
+  ],
+  "time_afternoon": [
+    {"id": "time_afternoon_0", "chinese": "现在是下午。", "pinyin": ["Xiàn", "zài", "shì", "xià", "wǔ"], "english": "It's afternoon."},
+    {"id": "time_afternoon_1", "chinese": "游戏里现在是下午。", "pinyin": ["Yóu", "xì", "lǐ", "xiàn", "zài", "shì", "xià", "wǔ"], "english": "It's afternoon in the game."}
+  ],
+  "time_evening": [
+    {"id": "time_evening_0", "chinese": "现在是傍晚。", "pinyin": ["Xiàn", "zài", "shì", "bàng", "wǎn"], "english": "It's early evening."},
+    {"id": "time_evening_1", "chinese": "游戏里现在是傍晚。", "pinyin": ["Yóu", "xì", "lǐ", "xiàn", "zài", "shì", "bàng", "wǎn"], "english": "It's early evening in the game."}
+  ],
+  "time_night": [
+    {"id": "time_night_0", "chinese": "现在是晚上。", "pinyin": ["Xiàn", "zài", "shì", "wǎn", "shang"], "english": "It's night."},
+    {"id": "time_night_1", "chinese": "游戏里现在是晚上。", "pinyin": ["Yóu", "xì", "lǐ", "xiàn", "zài", "shì", "wǎn", "shang"], "english": "It's night in the game."}
+  ],
+  "weather_dry": [
+    {"id": "weather_dry_0", "chinese": "这里没下雨也没下雪。", "pinyin": ["Zhè", "lǐ", "méi", "xià", "yǔ", "yě", "méi", "xià", "xuě"], "english": "It's neither raining nor snowing here."},
+    {"id": "weather_dry_1", "chinese": "这里没下雪也没下雨。", "pinyin": ["Zhè", "lǐ", "méi", "xià", "xuě", "yě", "méi", "xià", "yǔ"], "english": "It's neither snowing nor raining here."}
+  ],
+  "weather_rain": [
+    {"id": "weather_rain_0", "chinese": "这里在下雨。", "pinyin": ["Zhè", "lǐ", "zài", "xià", "yǔ"], "english": "It's raining here."},
+    {"id": "weather_rain_1", "chinese": "这里正在下雨。", "pinyin": ["Zhè", "lǐ", "zhèng", "zài", "xià", "yǔ"], "english": "It's raining here right now."}
+  ],
+  "weather_snow": [
+    {"id": "weather_snow_0", "chinese": "这里在下雪。", "pinyin": ["Zhè", "lǐ", "zài", "xià", "xuě"], "english": "It's snowing here."},
+    {"id": "weather_snow_1", "chinese": "这里正在下雪。", "pinyin": ["Zhè", "lǐ", "zhèng", "zài", "xià", "xuě"], "english": "It's snowing here right now."}
+  ],
+  "weather_storm": [
+    {"id": "weather_storm_0", "chinese": "这里正在下雷雨。", "pinyin": ["Zhè", "lǐ", "zhèng", "zài", "xià", "léi", "yǔ"], "english": "There's a thunderstorm here."},
+    {"id": "weather_storm_1", "chinese": "这里有雷雨。", "pinyin": ["Zhè", "lǐ", "yǒu", "léi", "yǔ"], "english": "There's a thunderstorm here."}
+  ],
+  "health_full": [
+    {"id": "health_full_0", "chinese": "我的生命值是满的。", "pinyin": ["Wǒ", "de", "shēng", "mìng", "zhí", "shì", "mǎn", "de"], "english": "My health is full."},
+    {"id": "health_full_1", "chinese": "我现在的生命值是满的。", "pinyin": ["Wǒ", "xiàn", "zài", "de", "shēng", "mìng", "zhí", "shì", "mǎn", "de"], "english": "My health is full right now."}
+  ],
+  "health_partial": [
+    {"id": "health_partial_0", "chinese": "我的生命值没满。", "pinyin": ["Wǒ", "de", "shēng", "mìng", "zhí", "méi", "mǎn"], "english": "My health is below full."},
+    {"id": "health_partial_1", "chinese": "我现在的生命值没满。", "pinyin": ["Wǒ", "xiàn", "zài", "de", "shēng", "mìng", "zhí", "méi", "mǎn"], "english": "My health is below full right now."}
+  ],
+  "health_low": [
+    {"id": "health_low_0", "chinese": "我的生命值很低。", "pinyin": ["Wǒ", "de", "shēng", "mìng", "zhí", "hěn", "dī"], "english": "My health is low."},
+    {"id": "health_low_1", "chinese": "我现在的生命值很低。", "pinyin": ["Wǒ", "xiàn", "zài", "de", "shēng", "mìng", "zhí", "hěn", "dī"], "english": "My health is low right now."}
+  ],
+  "food_full": [
+    {"id": "food_full_0", "chinese": "我的饥饿值是满的。", "pinyin": ["Wǒ", "de", "jī", "è", "zhí", "shì", "mǎn", "de"], "english": "My food bar is full."},
+    {"id": "food_full_1", "chinese": "我现在的饥饿值是满的。", "pinyin": ["Wǒ", "xiàn", "zài", "de", "jī", "è", "zhí", "shì", "mǎn", "de"], "english": "My food bar is full right now."}
+  ],
+  "food_partial": [
+    {"id": "food_partial_0", "chinese": "我的饥饿值没满。", "pinyin": ["Wǒ", "de", "jī", "è", "zhí", "méi", "mǎn"], "english": "My food bar is below full."},
+    {"id": "food_partial_1", "chinese": "我现在的饥饿值没满。", "pinyin": ["Wǒ", "xiàn", "zài", "de", "jī", "è", "zhí", "méi", "mǎn"], "english": "My food bar is below full right now."}
+  ],
+  "food_low": [
+    {"id": "food_low_0", "chinese": "我的饥饿值很低。", "pinyin": ["Wǒ", "de", "jī", "è", "zhí", "hěn", "dī"], "english": "My food bar is low."},
+    {"id": "food_low_1", "chinese": "我现在的饥饿值很低。", "pinyin": ["Wǒ", "xiàn", "zài", "de", "jī", "è", "zhí", "hěn", "dī"], "english": "My food bar is low right now."}
+  ],
+  "food_empty": [
+    {"id": "food_empty_0", "chinese": "我的饥饿值是零。", "pinyin": ["Wǒ", "de", "jī", "è", "zhí", "shì", "líng"], "english": "My food level is zero."},
+    {"id": "food_empty_1", "chinese": "我现在的饥饿值是零。", "pinyin": ["Wǒ", "xiàn", "zài", "de", "jī", "è", "zhí", "shì", "líng"], "english": "My food level is zero right now."}
+  ]
+}

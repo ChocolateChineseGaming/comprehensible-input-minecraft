@@ -1,0 +1,154 @@
+{
+  "pickaxe_mining": {
+    "kind": "block", "targets": "stone cobblestone obsidian deepslate coal_ore deepslate_coal_ore iron_ore deepslate_iron_ore gold_ore deepslate_gold_ore nether_gold_ore copper_ore deepslate_copper_ore diamond_ore deepslate_diamond_ore redstone_ore deepslate_redstone_ore emerald_ore deepslate_emerald_ore lapis_ore deepslate_lapis_ore nether_quartz_ore granite andesite diorite cobbled_deepslate netherrack sandstone",
+    "lines": [
+      ["我在用镐挖{object}。", "Wǒ zài yòng gǎo wā", "I'm mining {object} with a pickaxe."],
+      ["我正在用镐挖{object}。", "Wǒ zhèng zài yòng gǎo wā", "I'm mining {object} with a pickaxe right now."]
+    ]
+  },
+  "shoveling": {
+    "kind": "block", "targets": "dirt gravel clay sand snow snow_block grass_block coarse_dirt soul_sand soul_soil mud",
+    "lines": [
+      ["我在用锹挖{object}。", "Wǒ zài yòng qiāo wā", "I'm digging {object} with a shovel."],
+      ["我正在用锹挖{object}。", "Wǒ zhèng zài yòng qiāo wā", "I'm digging {object} with a shovel right now."]
+    ]
+  },
+  "clipping": {
+    "kind": "block", "targets": "acacia_leaves azalea_leaves birch_leaves cherry_leaves dark_oak_leaves flowering_azalea_leaves jungle_leaves mangrove_leaves oak_leaves orange_poplar_leaves pale_oak_leaves red_poplar_leaves spruce_leaves yellow_poplar_leaves",
+    "lines": [
+      ["我在用剪刀剪{object}。", "Wǒ zài yòng jiǎn dāo jiǎn", "I'm trimming {object} with shears."],
+      ["我正在用剪刀剪{object}。", "Wǒ zhèng zài yòng jiǎn dāo jiǎn", "I'm trimming {object} with shears right now."]
+    ]
+  },
+  "wear_head": {
+    "kind": "item", "targets": "chainmail_helmet copper_helmet diamond_helmet golden_helmet iron_helmet leather_helmet netherite_helmet turtle_helmet",
+    "lines": [
+      ["我戴着{object}。", "Wǒ dài zhe", "I'm wearing {object}."],
+      ["我头上戴着{object}。", "Wǒ tóu shang dài zhe", "I'm wearing {object} on my head."]
+    ]
+  },
+  "wear_armor": {
+    "kind": "item", "targets": "chainmail_boots chainmail_chestplate chainmail_leggings copper_boots copper_chestplate copper_leggings diamond_boots diamond_chestplate diamond_leggings golden_boots golden_chestplate golden_leggings iron_boots iron_chestplate iron_leggings leather_boots leather_chestplate leather_leggings netherite_boots netherite_chestplate netherite_leggings elytra",
+    "lines": [
+      ["我穿着{object}。", "Wǒ chuān zhe", "I'm wearing {object}."],
+      ["我现在穿着{object}。", "Wǒ xiàn zài chuān zhe", "I'm wearing {object} now."]
+    ]
+  },
+  "strike": {
+    "kind": "item", "targets": "copper_axe copper_spear copper_sword diamond_axe diamond_spear diamond_sword golden_axe golden_spear golden_sword iron_axe iron_spear iron_sword netherite_axe netherite_spear netherite_sword stone_axe stone_spear stone_sword wooden_axe wooden_spear wooden_sword mace trident",
+    "lines": [
+      ["我用{object}发起了攻击。", "Wǒ yòng", "I attacked with {object}.", "fā qǐ le gōng jī"],
+      ["我用{object}发动了攻击。", "Wǒ yòng", "I launched an attack with {object}.", "fā dòng le gōng jī"]
+    ]
+  },
+  "attack": {
+    "kind": "entity", "targets": "allay armadillo armor_stand axolotl bat bee blaze bogged breeze camel camel_husk cat cave_spider chicken cod copper_golem cow creaking creeper dolphin donkey drowned elder_guardian ender_dragon enderman endermite evoker fox frog frostbite ghast giant glow_squid goat guardian happy_ghast hoglin horse husk illusioner iron_golem llama magma_cube mannequin mooshroom mule nautilus ocelot panda parched parrot phantom pig piglin piglin_brute pillager player polar_bear pufferfish rabbit ravager salmon sheep shulker silverfish skeleton skeleton_horse slime sniffer snow_golem spider squid stray strider sulfur_cube tadpole trader_llama tropical_fish turtle vex villager vindicator wandering_trader warden witch wither wither_skeleton wolf zoglin zombie zombie_horse zombie_nautilus zombie_villager zombified_piglin",
+    "offlineTargets": "cow pig chicken sheep horse wolf cat rabbit villager zombie skeleton spider creeper enderman bee iron_golem bat salmon cod player drowned husk witch slime pillager cave_spider phantom blaze ghast zombified_piglin piglin magma_cube warden wither ender_dragon",
+    "withTool": [
+      ["我用{tool}攻击了{object}。", "Wǒ yòng {tool} gōng jī le", "I attacked {object} with {tool}."],
+      ["我拿{tool}攻击了{object}。", "Wǒ ná {tool} gōng jī le", "I attacked {object} with {tool}."]
+    ],
+    "lines": [
+      ["我向{object}发起了攻击。", "Wǒ xiàng", "I launched an attack on {object}.", "fā qǐ le gōng jī"],
+      ["我攻击了{object}。", "Wǒ gōng jī le", "I attacked {object}."]
+    ]
+  },
+  "guard": {
+    "kind": "item", "targets": "shield",
+    "lines": [
+      ["我正举着盾牌。", "Wǒ zhèng jǔ zhe dùn pái", "I'm holding up my shield."],
+      ["我举着盾牌防御。", "Wǒ jǔ zhe dùn pái fáng yù", "I'm defending with my shield raised."]
+    ]
+  },
+  "shield_block": {
+    "kind": "item", "targets": "shield",
+    "lines": [
+      ["我用盾牌挡住了伤害。", "Wǒ yòng dùn pái dǎng zhù le shāng hài", "I blocked damage with my shield."],
+      ["盾牌帮我挡住了伤害。", "Dùn pái bāng wǒ dǎng zhù le shāng hài", "My shield blocked damage for me."]
+    ]
+  },
+  "draw_bow": {
+    "kind": "item", "targets": "bow",
+    "lines": [
+      ["我在拉弓。", "Wǒ zài lā gōng", "I'm drawing my bow."],
+      ["我正在拉弓。", "Wǒ zhèng zài lā gōng", "I'm drawing my bow right now."]
+    ]
+  },
+  "load_crossbow": {
+    "kind": "item", "targets": "crossbow",
+    "lines": [
+      ["我在给弩上弦。", "Wǒ zài gěi nǔ shàng xián", "I'm cocking my crossbow."],
+      ["我正在给弩上弦。", "Wǒ zhèng zài gěi nǔ shàng xián", "I'm cocking my crossbow right now."]
+    ]
+  },
+  "raise_trident": {
+    "kind": "item", "targets": "trident",
+    "lines": [
+      ["我举起了三叉戟。", "Wǒ jǔ qǐ le sān chā jǐ", "I raised my trident."],
+      ["我把三叉戟举了起来。", "Wǒ bǎ sān chā jǐ jǔ le qǐ lái", "I lifted my trident."]
+    ]
+  },
+  "spy": {
+    "kind": "item", "targets": "spyglass",
+    "lines": [
+      ["我在用望远镜观察。", "Wǒ zài yòng wàng yuǎn jìng guān chá", "I'm looking through a spyglass."],
+      ["我正透过望远镜看。", "Wǒ zhèng tòu guò wàng yuǎn jìng kàn", "I'm looking through a spyglass."]
+    ]
+  },
+  "horn": {
+    "kind": "item", "targets": "goat_horn",
+    "lines": [
+      ["我在吹山羊角。", "Wǒ zài chuī shān yáng jiǎo", "I'm blowing a goat horn."],
+      ["我正在吹山羊角。", "Wǒ zhèng zài chuī shān yáng jiǎo", "I'm blowing a goat horn right now."]
+    ]
+  },
+  "brush": {
+    "kind": "item", "targets": "brush",
+    "lines": [
+      ["我在用刷子刷方块。", "Wǒ zài yòng shuā zi shuā fāng kuài", "I'm brushing a block."],
+      ["我正在刷方块。", "Wǒ zhèng zài shuā fāng kuài", "I'm brushing a block right now."]
+    ]
+  },
+  "till": {
+    "kind": "item", "targets": "copper_hoe diamond_hoe golden_hoe iron_hoe netherite_hoe stone_hoe wooden_hoe",
+    "lines": [
+      ["我用锄头耕了地。", "Wǒ yòng chú tou gēng le dì", "I tilled the soil with a hoe."],
+      ["我用锄头把地耕了。", "Wǒ yòng chú tou bǎ dì gēng le", "I tilled the soil with a hoe."]
+    ]
+  },
+  "make_path": {
+    "kind": "item", "targets": "copper_shovel diamond_shovel golden_shovel iron_shovel netherite_shovel stone_shovel wooden_shovel",
+    "lines": [
+      ["我用锹铲出了一段土径。", "Wǒ yòng qiāo chǎn chū le yí duàn tǔ jìng", "I made a path block with a shovel."],
+      ["我用锹把地面铲成了土径。", "Wǒ yòng qiāo bǎ dì miàn chǎn chéng le tǔ jìng", "I turned the ground into a dirt path with a shovel."]
+    ]
+  },
+  "strip_log": {
+    "kind": "item", "targets": "copper_axe diamond_axe golden_axe iron_axe netherite_axe stone_axe wooden_axe",
+    "lines": [
+      ["我用斧头剥掉了树皮。", "Wǒ yòng fǔ tou bō diào le shù pí", "I stripped off the bark with an axe."],
+      ["我用斧头把树皮剥掉了。", "Wǒ yòng fǔ tou bǎ shù pí bō diào le", "I removed the bark with an axe."]
+    ]
+  },
+  "shear_sheep": {
+    "kind": "item", "targets": "shears",
+    "lines": [
+      ["我用剪刀剪了羊毛。", "Wǒ yòng jiǎn dāo jiǎn le yáng máo", "I sheared a sheep with shears."],
+      ["我用剪刀给羊剪了毛。", "Wǒ yòng jiǎn dāo gěi yáng jiǎn le máo", "I used shears to shear a sheep."]
+    ]
+  },
+  "shoot_bow": {
+    "kind": "item", "targets": "bow",
+    "lines": [
+      ["我用弓射出了一支箭。", "Wǒ yòng gōng shè chū le yì zhī jiàn", "I shot an arrow with my bow."],
+      ["我用弓射了一箭。", "Wǒ yòng gōng shè le yí jiàn", "I fired an arrow from my bow."]
+    ]
+  },
+  "shoot_crossbow": {
+    "kind": "item", "targets": "crossbow",
+    "lines": [
+      ["我用弩射击了。", "Wǒ yòng nǔ shè jī le", "I fired my crossbow."],
+      ["我用弩射了一次。", "Wǒ yòng nǔ shè le yí cì", "I fired a shot with my crossbow."]
+    ]
+  }
+}

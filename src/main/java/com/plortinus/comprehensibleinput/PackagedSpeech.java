@@ -1,0 +1,45 @@
+package com.plortinus.comprehensibleinput;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.Set;
+
+// Offline narration. Identical text shares one sound event per voice and rate.
+public final class PackagedSpeech {
+	public static final String PUBLIC_NARRATOR = "Mandarin (Offline)";
+	private static final Map<String, Map<String, String>> PACKS = load(SystemVoices.NORMAL_RATE);
+	private static final Map<String, Map<String, String>> BEGINNER = load(LearningLevel.BEGINNER.speechRate);
+	private static final Map<String, Map<String, String>> INTERMEDIATE = load(LearningLevel.INTERMEDIATE.speechRate);
+
+	private static Map<String, Map<String, String>> load(int rate) {
+		String file = rate == SystemVoices.NORMAL_RATE ? "offline.json" : "offline-" + rate + ".json";
+		var stream = PackagedSpeech.class.getResourceAsStream("/assets/comprehensible-input/" + file);
+		if (stream == null) return Map.of();
+		try (var reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+			return new Gson().fromJson(reader, new TypeToken<Map<String, Map<String, String>>>() {});
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	public static Set<String> voices() { return PACKS.keySet(); }
+
+	public static boolean portable() { return PACKS.containsKey(PUBLIC_NARRATOR); }
+
+	public static String recording(String voice, String text) {
+		return recording(voice, text, SystemVoices.NORMAL_RATE);
+	}
+
+	public static String recording(String voice, String text, int rate) {
+		if (rate == LearningLevel.BEGINNER.speechRate) return BEGINNER.getOrDefault(voice, Map.of()).get(text);
+		if (rate == LearningLevel.INTERMEDIATE.speechRate) return INTERMEDIATE.getOrDefault(voice, Map.of()).get(text);
+		return rate == SystemVoices.NORMAL_RATE ? PACKS.getOrDefault(voice, Map.of()).get(text) : null;
+	}
+
+	public static String soundId(String sentenceId, String suffix) {
+		return suffix.startsWith("pack_") ? suffix : sentenceId + suffix;
+	}
+}

@@ -1,0 +1,73 @@
+package com.plortinus.comprehensibleinput;
+
+import com.plortinus.comprehensibleinput.Vocabulary.Event;
+import org.junit.jupiter.api.Test;
+
+import static com.plortinus.comprehensibleinput.Action.HOTBAR;
+import static org.junit.jupiter.api.Assertions.*;
+
+class HotbarSelectionTest {
+	private static final Event STICK = new Event(HOTBAR, "item/minecraft:stick", 1);
+	private static final Event SAND = new Event(HOTBAR, "item/minecraft:sand", 1);
+	private static final Event APPLE = new Event(HOTBAR, "item/minecraft:apple", 1);
+	private final HotbarSelection slots = new HotbarSelection();
+
+	private void quiet(int slot, Event item, int ticks) {
+		for (int i = 0; i < ticks; i++) assertNull(slots.tick(slot, item, false, false));
+	}
+
+	@Test void joinInventoryEditsDuplicatesAndEmptySlotsStaySilent() {
+		quiet(0, STICK, 80);
+		quiet(0, SAND, 12);
+		quiet(1, SAND, 12);
+		quiet(2, null, 12);
+		quiet(2, APPLE, 12);
+		slots.reset();
+		quiet(8, STICK, 12);
+	}
+
+	@Test void onlyTheLastStableSelectionCanSpeak() {
+		quiet(0, STICK, 1);
+		quiet(1, SAND, 5);
+		quiet(2, APPLE, 3);
+		quiet(0, STICK, 20);
+		quiet(8, null, 2);
+		quiet(7, SAND, 4);
+		quiet(6, APPLE, 5);
+		assertEquals(new HotbarSelection.Selection(APPLE, false), slots.tick(6, APPLE, false, false));
+		quiet(6, APPLE, 1000);
+		quiet(5, null, 10);
+		quiet(6, APPLE, 5);
+		assertEquals(new HotbarSelection.Selection(APPLE, false), slots.tick(6, APPLE, false, false));
+	}
+
+	@Test void itemChangedInPlaceBeforeSettlingCannotLeaveAStaleWord() {
+		quiet(0, STICK, 1);
+		quiet(1, SAND, 5);
+		quiet(1, APPLE, 20);
+		quiet(2, STICK, 3);
+		quiet(2, null, 20);
+		quiet(3, SAND, 5);
+		slots.reset();
+		quiet(3, SAND, 20);
+	}
+
+	@Test void waitForSpeechOnlyWhileThatItemIsStillSelected() {
+		quiet(0, null, 1);
+		for (int i = 0; i < 10; i++) assertNull(slots.tick(1, STICK, false, true));
+		for (int i = 0; i < 12; i++) assertNull(slots.tick(2, SAND, false, true));
+		assertEquals(new HotbarSelection.Selection(SAND, false), slots.tick(2, SAND, false, false));
+		for (int i = 0; i < 49; i++) assertNull(slots.tick(1, STICK, false, true));
+		assertEquals(new HotbarSelection.Selection(STICK, true), slots.tick(1, STICK, false, true));
+		quiet(1, STICK, 80);
+	}
+
+	@Test void actionOrReplayDuringTheSwitchLeavesOnlyAQuietRecord() {
+		quiet(1, STICK, 1);
+		quiet(2, SAND, 3);
+		assertNull(slots.tick(2, SAND, true, false));
+		quiet(2, SAND, 1);
+		assertEquals(new HotbarSelection.Selection(SAND, true), slots.tick(2, SAND, false, false));
+		quiet(2, SAND, 60);
+	}
+}
