@@ -13,6 +13,26 @@ class LearningSettingsTest {
 	@TempDir Path temp;
 	private final List<Sentence> examples = SentenceLibrary.load().actions().get(Action.CHOPPING);
 
+	@Test void narratorVolumeMigratesIndependentlyAndPreservesOtherPreferences() throws Exception {
+		var path = temp.resolve("learning.json");
+		Files.writeString(path, """
+				{"pinyin":true,"english":false,"understood":["我在游泳。"],"level":"INTERMEDIATE"}
+				""");
+		var prefs = new LearningSettings(path);
+		assertEquals(100, prefs.voiceVolume());
+		assertTrue(prefs.setVoiceVolume(36));
+		assertTrue(prefs.togglePinyin());
+		var loaded = new LearningSettings(path);
+		assertEquals(36, loaded.voiceVolume());
+		assertEquals(LearningLevel.INTERMEDIATE, loaded.level());
+		assertEquals(List.of("我在游泳。"), loaded.sentences());
+		assertFalse(loaded.pinyin() || loaded.english());
+		assertTrue(loaded.setVoiceVolume(0));
+		assertEquals(0, new LearningSettings(path).voiceVolume());
+		assertThrows(IllegalArgumentException.class, () -> loaded.setVoiceVolume(101));
+		assertThrows(IllegalArgumentException.class, () -> loaded.setVoiceVolume(-1));
+	}
+
 	@Test void levelsSurviveRestartAndOldProfilesKeepAllProgress() throws Exception {
 		Path file = temp.resolve("learning.json");
 		assertEquals(LearningLevel.BEGINNER, new LearningSettings(file).level());
@@ -51,10 +71,31 @@ class LearningSettingsTest {
 		assertFalse(loaded.pinyin());
 		assertThrows(IllegalArgumentException.class, () -> custom.withReading(1));
 		assertThrows(IllegalArgumentException.class, () -> custom.withGap(LearningLevel.BEGINNER, -1));
-		assertThrows(IllegalArgumentException.class, () -> custom.withGap(LearningLevel.INTERMEDIATE, 0));
+		assertThrows(IllegalArgumentException.class, () -> custom.withGap(LearningLevel.INTERMEDIATE, -1));
 	}
 
-	@Test void followIsOnlyForBeginnersAndAnExplicitTwelveSecondsSurvivesRestart() throws Exception {
+	@Test void migrateTheOldDefaultInMemoryButKeepANewExplicitTwelveSeconds() throws Exception {
+		var file = temp.resolve("learning.json");
+		var old = """
+				{"pinyin":false,"english":true,"level":"INTERMEDIATE","understood":["我在游泳。"],"voiceVolume":63,
+				 "pace":{"mode":"IMMERSIVE","gapSeconds":12,"readingSeconds":0,"beginnerGapSeconds":0}}
+				""";
+		Files.writeString(file, old);
+		var prefs = new LearningSettings(file);
+		assertEquals(old, Files.readString(file));
+		assertTrue(prefs.pace().adaptsToActions(LearningLevel.BEGINNER));
+		assertTrue(prefs.pace().adaptsToActions(LearningLevel.INTERMEDIATE));
+		assertFalse(prefs.pace().followsActions(LearningLevel.ORIGINAL));
+		assertTrue(prefs.setPace(prefs.pace().withGap(LearningLevel.INTERMEDIATE, 12)));
+		var restored = new LearningSettings(file);
+		assertEquals(12, restored.pace().gapFor(LearningLevel.INTERMEDIATE));
+		assertEquals(0, restored.pace().gapFor(LearningLevel.BEGINNER));
+		assertEquals(63, restored.voiceVolume());
+		assertFalse(restored.pinyin());
+		assertEquals(List.of("我在游泳。"), restored.sentences());
+	}
+
+	@Test void olderCustomizedDurationsKeepTheirOriginalTiming() throws Exception {
 		for (int seconds : NarrationPace.GAPS) {
 			var file = temp.resolve("old-" + seconds + ".json");
 			Files.writeString(file, """

@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "comprehensible-input",
 	"version": "${version}",
-	"name": "Comprehensible Input",
-	"description": "Learn Mandarin while you play. Hear your actions and hotbar items with Chinese captions, pinyin and English.",
+	"name": "Mandarin Immersion",
+	"description": "Learn Chinese with Minecraft through Comprehensible Input. Hear your actions in Mandarin with offline narration inspired by the Direct Method. HSK 1–6, optional pinyin, English and Anki.",
 	"authors": ["Chocolate Chinese Gaming"],
 	"contact": {
 		"homepage": "https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases",

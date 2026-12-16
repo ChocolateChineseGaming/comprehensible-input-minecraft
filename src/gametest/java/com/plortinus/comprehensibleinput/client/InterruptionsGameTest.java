@@ -61,7 +61,7 @@ public final class InterruptionsGameTest implements FabricClientGameTest {
 	private static void verifyBundledTiming(ClientGameTestContext context, ComprehensibleInputClient mod) {
 		var sound = context.computeOnClient(c -> {
 			var choice = Voice.FALLBACK.getFirst().forLine(mod.previewLine);
-			var sample = new SpeechSound(choice, mod.previewLine.id(), new byte[0]);
+			var sample = new SpeechSound(choice, mod.previewLine.id(), new byte[0], mod.learning.voiceVolume());
 			if (!sample.resolveAndSelectSound(c.getSoundManager())) throw new AssertionError("Missing voice sample");
 			sample.measureSpeech(c);
 			return sample;
@@ -196,6 +196,11 @@ public final class InterruptionsGameTest implements FabricClientGameTest {
 		context.clickScreenButton("我关上了门。");
 		context.clickScreenButton("Show answer");
 		context.takeScreenshot("quiet-answer");
+		context.clickScreenButton("Grammar · HSK 3");
+		context.waitForScreen(HskScreen.class);
+		context.takeScreenshot("hsk-quiet");
+		context.clickScreenButton("Back");
+		context.waitForScreen(MandarinScreen.class);
 		context.clickScreenButton("Back");
 		context.runOnClient(c -> {
 			if (!mod.history.find(ALL, "").equals(before)) throw new AssertionError("Looking up a quiet action changed history");
@@ -328,6 +333,11 @@ public final class InterruptionsGameTest implements FabricClientGameTest {
 				context.clickScreenButton("我打开了门。");
 				context.clickScreenButton("Show answer");
 				context.takeScreenshot("interrupted-answer");
+				context.clickScreenButton("Grammar · HSK 1");
+				context.waitForScreen(HskScreen.class);
+				context.takeScreenshot("hsk-interrupted");
+				context.clickScreenButton("Back");
+				context.waitForScreen(MandarinScreen.class);
 				context.clickScreenButton("Compare");
 				context.waitForScreen(ComparisonScreen.class);
 				context.clickScreenButton("Back");

@@ -16,11 +16,14 @@ import org.slf4j.LoggerFactory;
 /** Local preferences shared by worlds. Only explicit learner choices write to disk. */
 public final class LearningSettings {
 	private static final Gson JSON = new Gson();
-	private record Saved(Boolean pinyin, Boolean english, List<String> understood, LearningLevel level, NarrationPace pace) {}
+	private static final int SETTINGS_VERSION = 2;
+	private record Saved(Boolean pinyin, Boolean english, List<String> understood, LearningLevel level,
+			NarrationPace pace, Integer voiceVolume, int version) {}
 	private final Path file;
 	private boolean pinyin = true, english = true;
 	private LearningLevel level = LearningLevel.BEGINNER;
 	private NarrationPace pace = NarrationPace.DEFAULT;
+	private int voiceVolume = 100;
 	private Set<String> understood = Set.of();
 	private boolean unreadable;
 
@@ -35,9 +38,15 @@ public final class LearningSettings {
 			if (lines.stream().anyMatch(s -> s == null || s.isBlank())) throw new IllegalArgumentException();
 			// A profile saved before pacing was introduced keeps its familiar frequency.
 			pace = saved.pace() == null ? NarrationPace.PRACTICE : saved.pace();
+			// Old saves didn't distinguish untouched defaults from an explicit 12 s choice.
+			// Only upgrade the exact former default. Never reinterpret a new explicit 12 s.
+			if (saved.version() < SETTINGS_VERSION
+					&& pace.equals(NarrationPace.DEFAULT.withGap(LearningLevel.INTERMEDIATE, 12)))
+				pace = NarrationPace.DEFAULT;
 			pinyin = saved.pinyin();
 			english = saved.english();
 			if (saved.level() != null) level = saved.level();
+			if (saved.voiceVolume() != null) voiceVolume = Math.clamp(saved.voiceVolume(), 0, 100);
 			understood = Collections.unmodifiableSet(lines);
 		} catch (IOException | RuntimeException e) {
 			unreadable = true;
@@ -49,6 +58,11 @@ public final class LearningSettings {
 	public boolean english() { return english; }
 	public LearningLevel level() { return level; }
 	public NarrationPace pace() { return pace; }
+	public int voiceVolume() { return voiceVolume; }
+	public boolean setVoiceVolume(int percent) {
+		if (percent < 0 || percent > 100) throw new IllegalArgumentException("Invalid voice volume");
+		return percent == voiceVolume || save(pinyin, english, understood, level, pace, percent);
+	}
 	public boolean select(LearningLevel next) {
 		return level == next || save(pinyin, english, understood, Objects.requireNonNull(next), pace);
 	}
@@ -79,12 +93,17 @@ public final class LearningSettings {
 	}
 
 	private boolean save(boolean py, boolean en, Set<String> lines, LearningLevel next, NarrationPace nextPace) {
+		return save(py, en, lines, next, nextPace, voiceVolume);
+	}
+
+	private boolean save(boolean py, boolean en, Set<String> lines, LearningLevel next, NarrationPace nextPace,
+			int volume) {
 		if (unreadable) return false;
 		try {
 			Files.createDirectories(file.getParent());
 			Path temp = Files.createTempFile(file.getParent(), "learning-", ".tmp");
 			try {
-				Files.writeString(temp, JSON.toJson(new Saved(py, en, List.copyOf(lines), next, nextPace)));
+			Files.writeString(temp, JSON.toJson(new Saved(py, en, List.copyOf(lines), next, nextPace, volume, SETTINGS_VERSION)));
 				Files.move(temp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
 			} finally {
 				Files.deleteIfExists(temp);
@@ -93,6 +112,7 @@ public final class LearningSettings {
 			english = en;
 			level = next;
 			pace = nextPace;
+			voiceVolume = volume;
 			understood = Collections.unmodifiableSet(lines);
 			return true;
 		} catch (IOException e) {

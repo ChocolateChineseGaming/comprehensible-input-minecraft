@@ -26,7 +26,12 @@ public final class HotbarGameTest implements FabricClientGameTest {
 
 	private static void expect(ClientGameTestContext context, ComprehensibleInputClient mod, String chinese,
 			String pinyin, String english, String image) {
-		context.waitFor(c -> mod.caption.current() != null && chinese.equals(mod.caption.current().chinese()), 18);
+		expect(context, mod, chinese, pinyin, english, image, 18);
+	}
+
+	private static void expect(ClientGameTestContext context, ComprehensibleInputClient mod, String chinese,
+			String pinyin, String english, String image, int limit) {
+		context.waitFor(c -> mod.caption.current() != null && chinese.equals(mod.caption.current().chinese()), limit);
 		context.runOnClient(c -> {
 			var line = mod.caption.current();
 			if (line.action() != Action.HOTBAR || !String.join(" ", line.pinyin()).equals(pinyin)
@@ -245,7 +250,10 @@ public final class HotbarGameTest implements FabricClientGameTest {
 				context.getInput().lookAt(context.computeOnClient(c -> c.player.blockPosition().north(6)));
 				for (Tool tool : tools) {
 					context.getInput().pressKey(InputConstants.KEY_1 + tool.slot() - 1);
-					expect(context, mod, tool.chinese(), tool.pinyin(), tool.english(), tool.image());
+					// Even while finishing a spoken word, retire the previous label immediately.
+					context.waitFor(c -> !mod.caption.visible(), 2);
+					// A playing name can have 20 ticks left plus a five-tick word boundary.
+					expect(context, mod, tool.chinese(), tool.pinyin(), tool.english(), tool.image(), voice ? 25 : 18);
 					if (voice) context.waitFor(c -> heard.getLast().equals(tool.chinese()), 100);
 				}
 				if (voice && !context.computeOnClient(c -> heard.subList(8, heard.size()).equals(tools.stream().map(Tool::chinese).toList())))
@@ -258,6 +266,34 @@ public final class HotbarGameTest implements FabricClientGameTest {
 				context.clickScreenButton("Back");
 				context.clickScreenButton("Done");
 				System.out.println("Verified distinct pickaxe materials and level-specific tool names");
+				// Equip just after the word starts. The item leaves the hand
+				// immediately, but the sound needs time to reach the second syllable.
+				if (Voice.PORTABLE) {
+					context.waitFor(c -> c.gui.screen() == null && !c.isPaused());
+					world.getServer().runCommand(put + "6 with iron_helmet");
+					context.waitFor(c -> c.player.getInventory().getItem(6).is(Items.IRON_HELMET));
+					int count = context.computeOnClient(c -> heard.size());
+					context.getInput().pressKey(InputConstants.KEY_7);
+					context.waitFor(c -> heard.size() == count + 1 && heard.getLast().equals("头盔"), 50);
+					int onset = context.computeOnClient(c -> c.player.tickCount);
+					context.waitTicks(4);
+					context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+					try {
+						context.waitFor(c -> c.player.getMainHandItem().isEmpty(), 8);
+					} finally {
+						context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+					}
+					context.waitTicks(2);
+					if (context.computeOnClient(c -> mod.caption.visible() || heard.size() != count + 1))
+						throw new AssertionError("Stale helmet label or clipped item name");
+					context.waitFor(c -> heard.size() == count + 2, 35);
+					context.runOnClient(c -> {
+						if (c.player.tickCount - onset < 12 || !heard.getLast().equals("我戴上了头盔。")
+								|| words(mod, before).getFirst().status() != ActionLog.Status.REPLACED)
+							throw new AssertionError("The equip sentence interrupted the spoken name");
+						System.out.println("Verified helmet label retires before its voice hands off to the equip sentence");
+					});
+				}
 			} finally {
 				context.runOnClient(c -> {
 					c.options.keyAttack.setDown(false);

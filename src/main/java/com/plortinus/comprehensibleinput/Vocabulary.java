@@ -15,7 +15,11 @@ public final class Vocabulary {
 			this(chinese, pinyin, english, article, category, classifier, null, null);
 		}
 	}
-	public record Event(Action action, String object, int count, boolean water, String tool) {
+	// Only the crafting grid can attest to the ingredients. Older history entries default to false.
+	public record Event(Action action, String object, int count, boolean water, String tool, boolean materialConfirmed) {
+		public Event(Action action, String object, int count, boolean water, String tool) {
+			this(action, object, count, water, tool, false);
+		}
 		public Event(Action action, String object, int count, boolean water) { this(action, object, count, water, null); }
 		public Event(Action action, String object, int count) { this(action, object, count, false); }
 		public String key() {
@@ -23,6 +27,11 @@ public final class Vocabulary {
 					+ (tool == null ? "" : "_with_" + tool.replace("/minecraft:", "_"));
 		}
 		public Event withoutTool() { return tool == null ? this : new Event(action, object, count, water); }
+		public Event withCraftMaterial() {
+			if (action != Action.CRAFT || count != 1 || !object.endsWith("_pickaxe"))
+				throw new IllegalArgumentException("Expected a single crafted pickaxe");
+			return new Event(action, object, count, water, tool, true);
+		}
 	}
 
 	private final Map<String, Word> words = read("objects", new TypeToken<>() {});
@@ -91,6 +100,13 @@ public final class Vocabulary {
 		};
 	}
 
+	public Sentence lookup(Event event) {
+		if (!supports(event) || event.action != Action.LOOK) throw new IllegalArgumentException("Invalid lookup");
+		var word = wordFor(event);
+		return new Sentence("name_" + event.key(), word.chinese, word.pinyin,
+				word.english.toLowerCase(Locale.ROOT).replace("tnt", "TNT"), Action.LOOK);
+	}
+
 	public String name(Event event) {
 		Word word = wordFor(event);
 		return word.chinese + " · " + word.english;
@@ -118,6 +134,8 @@ public final class Vocabulary {
 
 	public boolean supports(Event event) {
 		if (event == null || event.count < 1) return false;
+		if (event.materialConfirmed && (event.action != Action.CRAFT || event.count != 1
+				|| !event.object.endsWith("_pickaxe"))) return false;
 		if (event.tool != null && (event.action != Action.ATTACK || !gear.get(Action.STRIKE).contains(event.tool))) return false;
 		Word word = wordFor(event);
 		if (word == null || Set.of("item/minecraft:air", "block/minecraft:air", "block/minecraft:cave_air",
@@ -131,12 +149,23 @@ public final class Vocabulary {
 		boolean item = event.object.startsWith("item/");
 		boolean block = event.object.startsWith("block/");
 		return switch (event.action) {
+			case RING_BELL -> event.count == 1 && event.object.equals("block/minecraft:bell");
+			case PRESS_BUTTON -> event.count == 1 && block && event.object.endsWith("_button");
+			case PULL_LEVER -> event.count == 1 && event.object.equals("block/minecraft:lever");
+			case TUNE_NOTE -> event.count == 1 && event.object.equals("block/minecraft:note_block");
 			case LOOK -> true;
 			case HOTBAR -> item && event.count == 1;
-			case HOLD, HAVE, DROP, CRAFT, PICKUP -> item;
+			case HOLD, HAVE, DROP, CRAFT, PICKUP, STORE, TAKE_OUT, COLLECT_OUTPUT, PUT_HOPPER, TAKE_HOPPER -> item;
+			case OFFHAND -> item && event.count == 1;
+			case DEFEAT -> event.count == 1 && gear.get(Action.ATTACK).contains(event.object)
+					&& !Set.of("entity/minecraft:player", "entity/minecraft:armor_stand",
+							"entity/minecraft:mannequin").contains(event.object);
+			case FEED -> event.count == 1 && FEEDABLE.contains(event.object);
+			case TAME -> event.count == 1 && TAMABLE.contains(event.object);
+			case FINISH_DIG, FINISH_REMOVE -> event.count == 1 && finishedBlock(event.object) == event.action;
 			case BREAK_BLOCK, PLACE -> block;
 			case CLEAR_GRASS, PICK_FLOWER, HARVEST -> event.count == 1 && removedPlant(event.object, true) == event.action;
-			case OPEN -> block && (event.object.endsWith("shulker_box") || event.object.endsWith("copper_chest") ||
+			case OPEN, CLOSE_STORAGE -> event.count == 1 && block && (event.object.endsWith("shulker_box") || event.object.endsWith("copper_chest") ||
 					Set.of("chest", "trapped_chest", "ender_chest", "barrel")
 							.contains(event.object.substring("block/minecraft:".length())));
 			case OPEN_DOOR, CLOSE_DOOR -> block && !event.object.equals("block/minecraft:iron_door")
@@ -145,6 +174,28 @@ public final class Vocabulary {
 			case DRINK -> item && word.category.equals("drink") && !event.water;
 			case EAT, FINISH_EATING -> item && word.category.equals("food");
 			default -> false;
+		};
+	}
+
+	private static final Set<String> TAMABLE = Set.of("entity/minecraft:wolf", "entity/minecraft:cat",
+			"entity/minecraft:parrot", "entity/minecraft:horse", "entity/minecraft:donkey", "entity/minecraft:mule",
+			"entity/minecraft:llama", "entity/minecraft:trader_llama", "entity/minecraft:nautilus",
+			"entity/minecraft:zombie_nautilus");
+
+	private static final Set<String> FEEDABLE = Set.of("entity/minecraft:cow", "entity/minecraft:sheep",
+			"entity/minecraft:chicken", "entity/minecraft:pig", "entity/minecraft:rabbit", "entity/minecraft:goat",
+			"entity/minecraft:mooshroom", "entity/minecraft:bee", "entity/minecraft:turtle", "entity/minecraft:frog",
+			"entity/minecraft:sniffer", "entity/minecraft:armadillo");
+
+	public static Action finishedBlock(String object) {
+		if (!object.startsWith("block/minecraft:")) return null;
+		return switch (object.substring("block/minecraft:".length())) {
+			case "sand", "red_sand", "dirt", "gravel", "clay", "mud", "snow", "snow_block", "stone", "deepslate",
+					"cobblestone", "coal_ore", "iron_ore", "gold_ore", "diamond_ore", "copper_ore",
+					"deepslate_coal_ore", "deepslate_iron_ore", "deepslate_diamond_ore" -> Action.FINISH_DIG;
+			case "torch", "wall_torch", "ladder", "crafting_table", "furnace", "chest", "barrel",
+					"smoker", "blast_furnace", "brewing_stand", "bookshelf", "scaffolding" -> Action.FINISH_REMOVE;
+			default -> null;
 		};
 	}
 
@@ -242,6 +293,7 @@ public final class Vocabulary {
 					template.get(2).replace("{tool}", tool.article + " " + tool.english.toLowerCase(Locale.ROOT)));
 		}
 		String id = "obj_" + event.key() + "_" + index;
+		if (event.action == Action.WEAR_HEAD || event.action == Action.WEAR_ARMOR) id += "_put_on";
 		if (!template.getFirst().contains("{object}")) {
 			return new Sentence(id, template.getFirst(), List.of(template.get(1).split(" ")), template.get(2), event.action);
 		}

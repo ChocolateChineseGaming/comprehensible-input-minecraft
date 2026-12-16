@@ -5,13 +5,33 @@
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": [
+      "com.plortinus.comprehensibleinput.client.StorageGameTest",
+      "com.plortinus.comprehensibleinput.client.FieldworkGameTest",
+      "com.plortinus.comprehensibleinput.client.StationsGameTest",
+      "com.plortinus.comprehensibleinput.client.EverydayGameTest",
+      "com.plortinus.comprehensibleinput.client.SurvivalTransitionsGameTest",
+      "com.plortinus.comprehensibleinput.client.OutcomesGameTest",
+      "com.plortinus.comprehensibleinput.client.FishingGameTest",
+      "com.plortinus.comprehensibleinput.client.UtilityBlocksGameTest",
+      "com.plortinus.comprehensibleinput.client.ProcessingGameTest",
+      "com.plortinus.comprehensibleinput.client.ItemUseGameTest",
+      "com.plortinus.comprehensibleinput.client.AnimalCareGameTest",
+      "com.plortinus.comprehensibleinput.client.TravelConditionsGameTest",
+      "com.plortinus.comprehensibleinput.client.MountTravelGameTest",
+      "com.plortinus.comprehensibleinput.client.DimensionGameTest",
+      "com.plortinus.comprehensibleinput.client.InteractionGameTest",
+      "com.plortinus.comprehensibleinput.client.TravelGameTest",
+      "com.plortinus.comprehensibleinput.client.NarrationAudioGameTest",
+      "com.plortinus.comprehensibleinput.client.WorkshopGameTest",
+      "com.plortinus.comprehensibleinput.client.PlayerStateGameTest",
       "com.plortinus.comprehensibleinput.client.LearningGameTest",
       "com.plortinus.comprehensibleinput.client.HotbarGameTest",
       "com.plortinus.comprehensibleinput.client.InterruptionsGameTest",
       "com.plortinus.comprehensibleinput.client.ImmersionGameTest",
       "com.plortinus.comprehensibleinput.client.BeginnerGameTest",
       "com.plortinus.comprehensibleinput.client.GearGameTest",
-      "com.plortinus.comprehensibleinput.client.VoiceMenuTest"
+      "com.plortinus.comprehensibleinput.client.VoiceMenuTest",
+      "com.plortinus.comprehensibleinput.client.HskHistoryGameTest"
     ]
   }
 }

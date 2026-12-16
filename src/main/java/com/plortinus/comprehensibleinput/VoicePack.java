@@ -10,7 +10,8 @@ import static com.plortinus.comprehensibleinput.LearningLevel.BEGINNER;
 
 public final class VoicePack {
 	private record Selection(String blocks, String items, String craft, String entities, String craftStacks, String counted,
-			String beginnerBlocks, String beginnerItems, String beginnerCraft) {}
+			String beginnerBlocks, String beginnerItems, String beginnerCraft,
+			String storage, String furnace, String offhand) {}
 	public record Reading(String chinese, int rate) {}
 	private final Map<String, Sentence> lines = new LinkedHashMap<>();
 	private final Set<Reading> graded = new LinkedHashSet<>();
@@ -35,10 +36,24 @@ public final class VoicePack {
 		// Generate the words a learner will actually hear. Object IDs, stack sizes and
 		// paraphrases can share one reading, but the normal and slow rates cannot.
 		learner.examples(studyLevel).forEach(this::study);
+		study(new Event(RING_BELL, "block/minecraft:bell", 1));
+		study(new Event(PRESS_BUTTON, "block/minecraft:stone_button", 1));
+		study(new Event(PULL_LEVER, "block/minecraft:lever", 1));
+		study(new Event(TUNE_NOTE, "block/minecraft:note_block", 1));
 		for (Action action : Action.values()) {
+			if (action.fixed()) study(LearnerNarration.fact(action, studyLevel));
 			if (action.learnerMovement()) study(learner.movement(action, studyLevel));
+			if (action.vehicleChange()) study(LearnerNarration.vehicleChange(action));
+			if (action.playerState()) {
+				var state = LearnerNarration.playerState(action);
+				study(state, BEGINNER);
+				study(state, LearningLevel.INTERMEDIATE);
+			}
 		}
-		library.actions().values().forEach(group -> study(learner.core(group.getFirst(), null, studyLevel)));
+		// Intermediate can choose any short paraphrase. Recording only the first one
+		// makes later occurrences fall back to a faster Classic take.
+		library.actions().values().forEach(group ->
+				group.forEach(original -> study(learner.core(original, null, studyLevel))));
 		library.actions().values().forEach(group -> group.forEach(this::add));
 		for (var key : selection.blocks.split(" ")) {
 			String block = "block/minecraft:" + key;
@@ -51,6 +66,11 @@ public final class VoicePack {
 			study(new Event(DROP, item, 2));
 		}
 		for (var key : selection.craft.split(" ")) variants(new Event(CRAFT, "item/minecraft:" + key, 1));
+		for (String material : List.of("wooden", "stone", "copper", "iron", "golden", "diamond")) {
+			var tool = new Event(CRAFT, "item/minecraft:" + material + "_pickaxe", 1);
+			study(tool);
+			study(tool.withCraftMaterial());
+		}
 		// All outputs above one share the same spoken wording for a craft event.
 		for (var key : selection.craftStacks.split(" ")) variants(new Event(CRAFT, "item/minecraft:" + key, 2));
 		for (var key : selection.counted.split(" ")) {
@@ -83,6 +103,12 @@ public final class VoicePack {
 	}
 
 	private void addBeginnerActions(SentenceLibrary library, Selection selection) {
+		for (String key : selection.storage.split(" ")) {
+			for (Action action : List.of(STORE, TAKE_OUT, PUT_HOPPER, TAKE_HOPPER))
+				study(new Event(action, "item/minecraft:" + key, 1));
+		}
+		for (String key : selection.furnace.split(" ")) study(new Event(COLLECT_OUTPUT, "item/minecraft:" + key, 1));
+		for (String key : selection.offhand.split(" ")) study(new Event(OFFHAND, "item/minecraft:" + key, 1));
 		for (var key : selection.beginnerBlocks.split(" ")) {
 			study(new Event(BREAK_BLOCK, "block/minecraft:" + key, 1));
 			study(new Event(PLACE, "block/minecraft:" + key, 1));
@@ -104,6 +130,9 @@ public final class VoicePack {
 					study(new Event(CLOSE_DOOR, key, 1));
 				}
 				study(new Event(OPEN, key, 1));
+				study(new Event(CLOSE_STORAGE, key, 1));
+				Action completed = Vocabulary.finishedBlock(key);
+				if (completed != null) study(new Event(completed, key, 1));
 				Action plant = Vocabulary.removedPlant(key, true);
 				if (plant != null) study(new Event(plant, key, 1));
 				Action action = Evidence.match("break", key.substring("block/".length()), null);
@@ -116,8 +145,12 @@ public final class VoicePack {
 				study(new Event(FINISH_EATING, key, 1));
 				study(new Event(DRINK, key, 1));
 			} else if (key.startsWith("entity/")) {
-				// Beginner names the target regardless of what was held.
+				study(new Event(FEED, key, 1));
+				study(new Event(TAME, key, 1));
+				study(new Event(DEFEAT, key, 1));
+				// All sword materials share one reading per target.
 				study(new Event(ATTACK, key, 1));
+				study(new Event(ATTACK, key, 1, false, "item/minecraft:iron_sword"));
 			}
 		}
 	}

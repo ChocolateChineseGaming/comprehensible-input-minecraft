@@ -50,7 +50,7 @@ public final class ActionSession {
 			lastSeen.put(activity, clock);
 			return false;
 		}
-		if (consecutive < action.ticks || (travel && !historyOnly && clock < quietUntil)) return false;
+		if (consecutive < action.ticks || (travel && action != Action.DIVE && !historyOnly && clock < quietUntil)) return false;
 		lastSeen.put(activity, clock);
 		// Keep the normal movement threshold and debounce. A quiet walk must not
 		// delay climbing or create a second occurrence when another card expires.

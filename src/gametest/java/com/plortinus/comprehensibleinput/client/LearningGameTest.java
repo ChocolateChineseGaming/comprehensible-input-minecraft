@@ -15,7 +15,7 @@ import net.minecraft.client.sounds.SoundEventListener;
 import net.minecraft.network.chat.Component;
 
 public final class LearningGameTest implements FabricClientGameTest {
-	private static List<String> buttons(ClientGameTestContext context) {
+	static List<String> buttons(ClientGameTestContext context) {
 		return context.computeOnClient(c -> {
 			var screen = c.gui.screen();
 			var result = new ArrayList<String>();
@@ -114,9 +114,9 @@ public final class LearningGameTest implements FabricClientGameTest {
 			context.waitFor(c -> heard.size() == 2, 120);
 			context.clickScreenButton("Customize");
 			var options = buttons(context);
-			var expected = new ArrayList<>(List.of("Pinyin · On", "Translation · On", "Caption position",
+			var expected = new ArrayList<>(List.of("Test voice", "Pinyin · On", "Translation · On", "Caption position",
 					"Timing", "World updates · On", "Anki settings", "Back"));
-			if (!Voice.PORTABLE) expected.add(3, "Voice");
+			if (!Voice.PORTABLE) expected.add(4, "Voice");
 			if (!options.equals(expected)) throw new AssertionError(options);
 			context.takeScreenshot("learning-both");
 			context.clickScreenButton("comprehensible-input.englishOn");

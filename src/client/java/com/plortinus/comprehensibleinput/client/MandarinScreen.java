@@ -6,6 +6,7 @@ import com.plortinus.comprehensibleinput.ActionLog.Filter;
 import com.plortinus.comprehensibleinput.AnkiCard;
 import com.plortinus.comprehensibleinput.AnkiConnect;
 import com.plortinus.comprehensibleinput.AnkiQueue;
+import com.plortinus.comprehensibleinput.HskGuide;
 import com.plortinus.comprehensibleinput.Vocabulary.Event;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -153,19 +154,21 @@ final class MandarinScreen extends LearningMenu {
 	}
 
 	private void historyRow(ActionLog.Entry entry, int y) {
-		var card = entry.card();
+		var card = mod.forHistory(entry.card());
 		var line = card.sentence();
 		var time = Instant.ofEpochMilli(entry.time()).atZone(ZoneId.systemDefault());
 		boolean cut = entry.status() == ActionLog.Status.INTERRUPTED || entry.status() == ActionLog.Status.REPLACED;
 		var stamp = Component.literal(TIME.format(time)).withColor(cut ? 0xFFDE85 : 0xCED5DC);
 		addRenderableWidget(new StringWidget(left, top + y, 50, 20, stamp, font));
 		String prefix = queue.state().contains(line.id()) ? "… " : queue.saved(line.id()) ? "✓ " : "";
+		var hint = description(entry);
+		if (entry.beginner()) hint = hint.copy().append("\n").append(HskScreen.summary(HskGuide.analyze(line)));
 		button(Component.literal(prefix + line.chinese()), 53, y, 159, () -> {
 			selectedEntry = entry;
 			selected = card;
 			answer = false;
 			show(View.DETAIL);
-		}).setTooltip(Tooltip.create(description(entry)));
+		}).setTooltip(Tooltip.create(hint));
 		if (filter == Filter.ALL) {
 			boolean known = mod.learning.understood(line);
 			button(label(known ? "resumeShort" : "markShort"), 216, y, 72, () -> {
@@ -293,21 +296,34 @@ final class MandarinScreen extends LearningMenu {
 			feedback = mod.toggleUnderstood(line) ? "" : "learningError";
 			rebuildWidgets();
 		});
+		boolean beginner = selectedEntry != null && selectedEntry.beginner();
+		int ankiWidth = beginner ? HALF : WIDTH;
+		if (beginner) {
+			var lesson = HskGuide.analyze(line);
+			var guide = button(HskScreen.summary(lesson), RIGHT, 144, HALF, () -> {
+				replay = null;
+				feedback = "";
+				minecraft.gui.setScreen(new HskScreen(mod, this, line, lesson));
+			});
+			guide.active = lesson.available();
+			guide.setTooltip(Tooltip.create(label(!guide.active ? "hsk.unknownHint"
+					: line.punctuation().isEmpty() ? "hsk.wordHint" : "hsk.hint")));
+		}
 		if (!state.enabled()) {
-			button(label("settings"), 0, 144, 288, this::openSetup);
+			button(label("settings"), 0, 144, ankiWidth, this::openSetup);
 			return;
 		}
 		text(destination(state), 123);
 		boolean pending = state.contains(line.id());
 		boolean saved = queue.saved(line.id());
 		if (pending) {
-			button(label("queue", state.pending().size()), 0, 144, WIDTH, () -> {
+			button(label("queue", state.pending().size()), 0, 144, ankiWidth, () -> {
 				pendingIndex = 0;
 				while (!state.pending().get(pendingIndex).sentence().id().equals(line.id())) pendingIndex++;
 				show(View.PENDING);
 			});
 		} else {
-			button(label(saved ? "exists" : audio ? "add" : "addText"), 0, 144, WIDTH,
+			button(label(saved ? "exists" : audio ? "add" : "addText"), 0, 144, ankiWidth,
 					() -> run(() -> queue.enqueue(selected, null))).active = !saved && !queue.busy() && replay == null;
 		}
 	}

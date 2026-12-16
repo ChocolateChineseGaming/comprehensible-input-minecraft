@@ -2,6 +2,7 @@ package com.plortinus.comprehensibleinput.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.plortinus.comprehensibleinput.Action;
+import com.plortinus.comprehensibleinput.ActionLog;
 import com.plortinus.comprehensibleinput.Environment;
 import com.plortinus.comprehensibleinput.LearningLevel;
 import com.plortinus.comprehensibleinput.PackagedSpeech;
@@ -200,6 +201,7 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.takeScreenshot("iron");
 			context.runOnClient(client -> client.options.keyAttack.setDown(false));
 			world.getServer().runCommand("setblock " + pos + " air");
+			long beforeEating = context.computeOnClient(c -> lastMatching(mod, "吃完"));
 			world.getServer().runCommand("item replace entity @a weapon.mainhand with golden_apple");
 			context.waitFor(client -> client.player.getMainHandItem().is(Items.GOLDEN_APPLE));
 			context.waitTicks(35);
@@ -214,7 +216,7 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.runOnClient(c -> c.options.keyUse.setDown(false));
 			context.waitFor(c -> !c.player.isUsingItem());
 			context.waitTicks(20);
-			checkAbsent(context, "吃完");
+			checkAbsent(context, mod, "吃完", beforeEating);
 			context.runOnClient(c -> c.options.keyUse.setDown(true));
 			context.waitFor(c -> c.player.isUsingItem(), 30);
 			context.waitFor(client -> client.player.getMainHandItem().isEmpty(), 60);
@@ -333,10 +335,11 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			String lidPosition = lid.getX() + " " + lid.getY() + " " + lid.getZ();
 			world.getServer().runCommand("setblock " + lidPosition + " stone");
 			context.waitFor(c -> c.level.getBlockState(lid).is(Blocks.STONE));
+			long beforeBlocked = context.computeOnClient(c -> lastMatching(mod, "打开"));
 			context.runOnClient(c -> c.gameMode.useItemOn(c.player, net.minecraft.world.InteractionHand.MAIN_HAND,
 					(net.minecraft.world.phys.BlockHitResult) c.hitResult));
 			context.waitTicks(8);
-			checkAbsent(context, "打开");
+			checkAbsent(context, mod, "打开", beforeBlocked);
 			world.getServer().runCommand("setblock " + lidPosition + " air");
 			context.waitFor(c -> c.level.getBlockState(lid).isAir());
 			context.getInput().lookAt(log);
@@ -514,15 +517,21 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 		});
 	}
 
-	private void checkAbsent(ClientGameTestContext context, String forbidden) {
+	// History spans worlds. Check every new entry, including Quiet, without
+	// rejecting a valid completion in a previous test that is still on page one.
+	private static long lastMatching(ComprehensibleInputClient mod, String text) {
+		return mod.history.find(ActionLog.Filter.ALL, text).stream().mapToLong(ActionLog.Entry::id).max().orElse(0);
+	}
+
+	private void checkAbsent(ClientGameTestContext context, ComprehensibleInputClient mod, String forbidden, long before) {
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 		context.waitForScreen(PauseScreen.class);
 		context.clickScreenButton("comprehensible-input.mandarin");
 		context.waitForScreen(LearningScreen.class);
 		context.clickScreenButton("History");
 		context.runOnClient(c -> {
-			var rows = Screens.getWidgets(c.gui.screen()).stream().map(w -> w.getMessage().getString()).toList();
-			if (rows.stream().anyMatch(row -> row.contains(forbidden))) throw new AssertionError(rows);
+			if (!(c.gui.screen() instanceof MandarinScreen) || lastMatching(mod, forbidden) > before)
+				throw new AssertionError(mod.history.find(ActionLog.Filter.ALL, forbidden));
 		});
 		backToPause(context);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);

@@ -13,7 +13,7 @@ class HotbarSelectionTest {
 	private final HotbarSelection slots = new HotbarSelection();
 
 	private void quiet(int slot, Event item, int ticks) {
-		for (int i = 0; i < ticks; i++) assertNull(slots.tick(slot, item, false, false));
+		for (int i = 0; i < ticks; i++) assertNull(slots.tick(slot, item, false, false, true));
 	}
 
 	@Test void joinInventoryEditsDuplicatesAndEmptySlotsStaySilent() {
@@ -33,12 +33,12 @@ class HotbarSelectionTest {
 		quiet(0, STICK, 20);
 		quiet(8, null, 2);
 		quiet(7, SAND, 4);
-		quiet(6, APPLE, 5);
-		assertEquals(new HotbarSelection.Selection(APPLE, false), slots.tick(6, APPLE, false, false));
+		quiet(6, APPLE, 15);
+		assertEquals(new HotbarSelection.Selection(APPLE, false), slots.tick(6, APPLE, false, false, true));
 		quiet(6, APPLE, 1000);
 		quiet(5, null, 10);
-		quiet(6, APPLE, 5);
-		assertEquals(new HotbarSelection.Selection(APPLE, false), slots.tick(6, APPLE, false, false));
+		quiet(6, APPLE, 15);
+		assertEquals(new HotbarSelection.Selection(APPLE, false), slots.tick(6, APPLE, false, false, true));
 	}
 
 	@Test void itemChangedInPlaceBeforeSettlingCannotLeaveAStaleWord() {
@@ -54,20 +54,36 @@ class HotbarSelectionTest {
 
 	@Test void waitForSpeechOnlyWhileThatItemIsStillSelected() {
 		quiet(0, null, 1);
-		for (int i = 0; i < 10; i++) assertNull(slots.tick(1, STICK, false, true));
-		for (int i = 0; i < 12; i++) assertNull(slots.tick(2, SAND, false, true));
-		assertEquals(new HotbarSelection.Selection(SAND, false), slots.tick(2, SAND, false, false));
-		for (int i = 0; i < 49; i++) assertNull(slots.tick(1, STICK, false, true));
-		assertEquals(new HotbarSelection.Selection(STICK, true), slots.tick(1, STICK, false, true));
+		for (int i = 0; i < 10; i++) assertNull(slots.tick(1, STICK, false, true, true));
+		for (int i = 0; i < 17; i++) assertNull(slots.tick(2, SAND, false, true, true));
+		assertEquals(new HotbarSelection.Selection(SAND, false), slots.tick(2, SAND, false, false, true));
+		for (int i = 0; i < 49; i++) assertNull(slots.tick(1, STICK, false, true, true));
+		assertEquals(new HotbarSelection.Selection(STICK, true), slots.tick(1, STICK, false, true, true));
 		quiet(1, STICK, 80);
 	}
 
 	@Test void actionOrReplayDuringTheSwitchLeavesOnlyAQuietRecord() {
 		quiet(1, STICK, 1);
 		quiet(2, SAND, 3);
-		assertNull(slots.tick(2, SAND, true, false));
+		assertNull(slots.tick(2, SAND, true, false, true));
 		quiet(2, SAND, 1);
-		assertEquals(new HotbarSelection.Selection(SAND, true), slots.tick(2, SAND, false, false));
+		assertEquals(new HotbarSelection.Selection(SAND, true), slots.tick(2, SAND, false, false, true));
 		quiet(2, SAND, 60);
+	}
+
+	@Test void takingOutAnItemAndUsingItHalfASecondLaterDoesNotStartANoun() {
+		quiet(0, STICK, 1);
+		quiet(1, SAND, 11);
+		assertEquals(new HotbarSelection.Selection(SAND, true), slots.tick(1, SAND, true, false, true));
+		quiet(1, SAND, 40);
+		quiet(2, APPLE, 13);
+		quiet(0, STICK, 15);
+		assertEquals(new HotbarSelection.Selection(STICK, false), slots.tick(0, STICK, false, false, true));
+	}
+
+	@Test void onDemandDoesNotWaitForAnAutomaticVoice() {
+		quiet(0, STICK, 1);
+		for (int i = 0; i < 5; i++) assertNull(slots.tick(1, SAND, false, false, false));
+		assertEquals(new HotbarSelection.Selection(SAND, false), slots.tick(1, SAND, false, false, false));
 	}
 }

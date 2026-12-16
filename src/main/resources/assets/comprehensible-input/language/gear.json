@@ -23,15 +23,15 @@
   "wear_head": {
     "kind": "item", "targets": "chainmail_helmet copper_helmet diamond_helmet golden_helmet iron_helmet leather_helmet netherite_helmet turtle_helmet",
     "lines": [
-      ["我戴着{object}。", "Wǒ dài zhe", "I'm wearing {object}."],
-      ["我头上戴着{object}。", "Wǒ tóu shang dài zhe", "I'm wearing {object} on my head."]
+      ["我戴上了{object}。", "Wǒ dài shàng le", "I put on {object}."],
+      ["我把{object}戴上了。", "Wǒ bǎ", "I put on {object}.", "dài shàng le"]
     ]
   },
   "wear_armor": {
     "kind": "item", "targets": "chainmail_boots chainmail_chestplate chainmail_leggings copper_boots copper_chestplate copper_leggings diamond_boots diamond_chestplate diamond_leggings golden_boots golden_chestplate golden_leggings iron_boots iron_chestplate iron_leggings leather_boots leather_chestplate leather_leggings netherite_boots netherite_chestplate netherite_leggings elytra",
     "lines": [
-      ["我穿着{object}。", "Wǒ chuān zhe", "I'm wearing {object}."],
-      ["我现在穿着{object}。", "Wǒ xiàn zài chuān zhe", "I'm wearing {object} now."]
+      ["我穿上了{object}。", "Wǒ chuān shàng le", "I put on {object}."],
+      ["我把{object}穿上了。", "Wǒ bǎ", "I put on {object}.", "chuān shàng le"]
     ]
   },
   "strike": {

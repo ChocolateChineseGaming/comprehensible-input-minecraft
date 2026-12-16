@@ -56,6 +56,10 @@ public final class GearGameTest implements FabricClientGameTest {
 			});
 			world.getServer().runCommand("execute as @p at @s run damage @s 1 minecraft:mob_attack at ^ ^ ^2");
 			expectReading(context, mod, Action.SHIELD_BLOCK);
+			context.runOnClient(c -> {
+				if (mod.recent.stream().anyMatch(card -> card.sentence().action() == Action.HURT))
+					throw new AssertionError("A fully blocked hit should not claim an injury");
+			});
 			context.takeScreenshot("shield-blocked");
 			context.runOnClient(c -> c.options.keyUse.setDown(false));
 			context.waitFor(c -> !c.player.isUsingItem());
@@ -74,24 +78,26 @@ public final class GearGameTest implements FabricClientGameTest {
 					throw new AssertionError(text);
 			});
 			context.takeScreenshot("sword-attack");
-			if (context.computeOnClient(c -> mod.canSynthesize(mod.selectedVoice))) {
+			if (context.computeOnClient(c -> mod.canSynthesize(mod.selectedVoice)
+					|| com.plortinus.comprehensibleinput.PackagedSpeech.recording(mod.selectedVoice.name(),
+							"我在砍这头牛。", LearningLevel.BEGINNER.speechRate) != null)) {
 				world.getServer().runCommand("execute at @p run summon pig ~1 ~ ~2 {NoAI:1b,Invulnerable:1b}");
 				context.waitFor(c -> !c.level.getEntitiesOfClass(Pig.class, c.player.getBoundingBox().inflate(3)).isEmpty());
-				gradedAttack(context, mod, LearningLevel.BEGINNER, "我在打这头牛。");
-				gradedAttack(context, mod, LearningLevel.INTERMEDIATE, "我用剑攻击了这头牛。");
+				gradedAttack(context, mod, LearningLevel.BEGINNER, "我在砍这头牛。");
+				gradedAttack(context, mod, LearningLevel.INTERMEDIATE, "我用剑砍这头牛。");
 				world.getServer().runCommand("item replace entity @p weapon.mainhand with air");
 				context.waitFor(c -> c.player.getMainHandItem().isEmpty());
 				context.getInput().pressKey(InputConstants.KEY_K);
 				context.waitForScreen(LearningScreen.class);
 				context.clickScreenButton("comprehensible-input.recent");
 				context.waitForScreen(MandarinScreen.class);
-				context.clickScreenButton("我在打这头牛。");
+				context.clickScreenButton("我在砍这头牛。");
 				context.clickScreenButton("comprehensible-input.compare");
 				context.waitForScreen(ComparisonScreen.class);
 				context.runOnClient(c -> {
-					var saved = mod.recent.stream().filter(a -> a.sentence().chinese().equals("我在打这头牛。")).findFirst().orElseThrow();
+					var saved = mod.recent.stream().filter(a -> a.sentence().chinese().equals("我在砍这头牛。")).findFirst().orElseThrow();
 					String replay = mod.narration.describe(mod.observation(saved), LearningLevel.INTERMEDIATE).chinese();
-					if (!c.player.getMainHandItem().isEmpty() || !replay.equals("我用剑攻击了这头牛。"))
+					if (!c.player.getMainHandItem().isEmpty() || !replay.equals("我用剑砍这头牛。"))
 						throw new AssertionError("Comparison used current hand " + replay);
 				});
 				context.takeScreenshot("compare-target");

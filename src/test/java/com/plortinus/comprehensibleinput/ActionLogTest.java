@@ -20,6 +20,51 @@ class ActionLogTest {
 	private final AnkiCard card = new AnkiCard(line, "Yun", null, null, LearningLevel.BEGINNER.speechRate);
 	private final Observation oak = new Observation(line, new Event(Action.OPEN_DOOR, "block/minecraft:oak_door", 1));
 
+	@Test void preserveLearningLevelThroughVoiceFallbackInterruptionsAndReload() {
+		var file = temp.resolve("levels.jsonl");
+		var normal = new AnkiCard(line, "Other", null, null);
+		try (var log = new ActionLog(file)) {
+			log.add(card, oak, Status.MANUAL);
+			log.add(card, oak, Status.QUIET, LearningLevel.INTERMEDIATE);
+			long id = log.add(card, oak, Status.SHOWN, LearningLevel.BEGINNER);
+			log.updateVoice(id, normal);
+			log.status(id, Status.INTERRUPTED);
+		}
+		try (var log = new ActionLog(file)) {
+			var items = log.find(ALL, "");
+			assertEquals(Status.INTERRUPTED, items.getFirst().status());
+			assertTrue(items.getFirst().beginner());
+			assertFalse(items.get(1).beginner());
+			assertNull(items.getLast().level());
+			assertTrue(items.getLast().beginner());
+			assertFalse(log.failed());
+		}
+	}
+
+	@Test void compareOnlyDescribesCraftingMaterialsRecordedAtTheTime() throws Exception {
+		var file = temp.resolve("log.jsonl");
+		var words = new Vocabulary();
+		var narrator = new LearnerNarration(SentenceLibrary.load(), words);
+		var item = new Event(Action.CRAFT, "item/minecraft:stone_pickaxe", 1);
+		var original = words.render(item, 0);
+		var reading = new AnkiCard(narrator.event(item, LearningLevel.BEGINNER, original), "", null, null);
+		try (var log = new ActionLog(file)) {
+			log.add(reading, new Observation(original, item), Status.QUIET);
+			log.add(reading, new Observation(original, item.withCraftMaterial()), Status.SHOWN);
+		}
+		// Earlier versions logged the result but had no field for the ingredients.
+		String saved = Files.readString(file);
+		String legacy = saved.replace(",\"materialConfirmed\":false", "");
+		assertNotEquals(saved, legacy);
+		Files.writeString(file, legacy);
+		try (var log = new ActionLog(file)) {
+			var entries = log.find(ALL, "");
+			assertEquals(2, entries.size());
+			assertEquals("我用石头做了一把镐。", narrator.describe(entries.getFirst().observation(), LearningLevel.INTERMEDIATE).chinese());
+			assertEquals("我做了一把石镐。", narrator.describe(entries.getLast().observation(), LearningLevel.INTERMEDIATE).chinese());
+		}
+	}
+
 	@Test void keepsInterruptedOccurrenceSeparateAcrossSessionsAndVoiceChanges() throws Exception {
 		var file = temp.resolve("log.jsonl");
 		var fallback = new AnkiCard(line, "Binbin", "_binbin", null);

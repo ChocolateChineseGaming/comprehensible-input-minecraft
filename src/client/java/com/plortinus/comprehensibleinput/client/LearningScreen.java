@@ -9,8 +9,11 @@ import com.plortinus.comprehensibleinput.SentenceLibrary.Sentence;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** K and the pause menu open the same sentence. Only the level is exposed on the home page. */
@@ -125,27 +128,65 @@ final class LearningScreen extends LearningMenu {
 	}
 
 	private void customize() {
-		button(label(learning.pinyin() ? "pinyinOn" : "pinyinOff"), 0, 74, HALF,
+		var slider = addRenderableWidget(new VolumeSlider());
+		slider.setTooltip(Tooltip.create(label("voiceVolumeHint")));
+		button(label("testVoice"), 200, 69, WIDTH - 200, () -> {
+			if (mod.selectedVoice != null) listen(mod.readingVoice(mod.selectedVoice, line));
+		}).active = preview == null && mod.selectedVoice != null && learning.voiceVolume() > 0;
+		button(label(learning.pinyin() ? "pinyinOn" : "pinyinOff"), 0, 91, HALF,
 				() -> save(learning.togglePinyin()));
-		button(label(learning.english() ? "englishOn" : "englishOff"), RIGHT, 74, HALF,
+		button(label(learning.english() ? "englishOn" : "englishOff"), RIGHT, 91, HALF,
 				() -> save(learning.toggleEnglish())).setTooltip(Tooltip.create(label("translationHint")));
-		button(label("position"), 0, 98, Voice.PORTABLE ? WIDTH : HALF,
+		button(label("position"), 0, 113, Voice.PORTABLE ? WIDTH : HALF,
 				() -> minecraft.gui.setScreen(new CaptionPositionScreen(mod, this)));
 		if (!Voice.PORTABLE)
-			button(label("voice"), RIGHT, 98, HALF, () -> minecraft.gui.setScreen(new VoiceScreen(mod, this)));
+			button(label("voice"), RIGHT, 113, HALF, () -> minecraft.gui.setScreen(new VoiceScreen(mod, this)));
 		boolean classic = learning.level() == LearningLevel.ORIGINAL;
-		var timing = button(label("paceTitle"), 0, 122, HALF, () -> minecraft.gui.setScreen(new PacingScreen(mod, this)));
+		var timing = button(label("paceTitle"), 0, 135, HALF, () -> minecraft.gui.setScreen(new PacingScreen(mod, this)));
 		timing.active = !classic;
 		timing.setTooltip(Tooltip.create(label(classic ? "originalHint" : "paceHint")));
-		var world = button(label(mod.environment.automatic() ? "autoOn" : "autoOff"), RIGHT, 122, HALF, () -> {
+		var world = button(label(mod.environment.automatic() ? "autoOn" : "autoOff"), RIGHT, 135, HALF, () -> {
 			error = mod.environment.toggle() ? "" : "environmentError";
 			rebuildWidgets();
 		});
 		world.setTooltip(Tooltip.create(label("autoHint")));
 		int pending = mod.anki.state().pending().size();
-		button(label("settings"), 0, 151, pending == 0 ? WIDTH : HALF, () -> open(MandarinScreen.View.SETUP));
-		if (pending > 0) button(label("queue", pending), RIGHT, 151, HALF, () -> open(MandarinScreen.View.PENDING));
-		status(!classic && learning.pace().mode() == Mode.ON_DEMAND ? label("manualHint") : label("savedHint"), 175);
+		button(label("settings"), 0, 157, pending == 0 ? WIDTH : HALF, () -> open(MandarinScreen.View.SETUP));
+		if (pending > 0) button(label("queue", pending), RIGHT, 157, HALF, () -> open(MandarinScreen.View.PENDING));
+		status(!classic && learning.pace().mode() == Mode.ON_DEMAND ? label("manualHint") : label("savedHint"), 179);
+	}
+
+	// Report the value during a drag, but write the profile only when the user lets go.
+	private final class VolumeSlider extends AbstractSliderButton {
+		VolumeSlider() {
+			super(left, top + 69, 196, 20, Component.empty(), learning.voiceVolume() / 100.0);
+			updateMessage();
+		}
+
+		private int percent() { return (int) Math.round(value * 100); }
+
+		@Override protected void updateMessage() { setMessage(label("voiceVolume", percent() + "%")); }
+		@Override protected void applyValue() {}
+
+		private void commit() {
+			int old = learning.voiceVolume();
+			if (old == percent()) return;
+			boolean pending = preview != null;
+			preview = null;
+			if (!mod.setVoiceVolume(percent())) save(false);
+			else if (pending || old == 0 || percent() == 0 || !error.isEmpty()) save(true);
+		}
+
+		@Override public void onRelease(MouseButtonEvent event) {
+			super.onRelease(event);
+			commit();
+		}
+
+		@Override public boolean keyPressed(KeyEvent event) {
+			boolean handled = super.keyPressed(event);
+			commit();
+			return handled;
+		}
 	}
 
 	private void save(boolean success) {

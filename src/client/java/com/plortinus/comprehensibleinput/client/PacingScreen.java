@@ -48,7 +48,7 @@ final class PacingScreen extends LearningMenu {
 		text(label(hint + ".detail"), 64);
 
 		if (pace.mode() == Mode.IMMERSIVE) {
-			var gaps = level == LearningLevel.BEGINNER ? NarrationPace.BEGINNER_GAPS : NarrationPace.GAPS;
+			var gaps = level == LearningLevel.ORIGINAL ? NarrationPace.GAPS : NarrationPace.LEARNER_GAPS;
 			var gap = CycleButton.<Integer>builder(s -> label("paceGap", s == 0 ? label("paceFollow") : label("seconds", s)),
 					NarrationPace.DEFAULT.gapFor(level)).withValues(gaps).displayOnlyValue()
 					.create(left, top + 89, WIDTH, 20, label("nextPrompt"), (b, s) -> save(pace.withGap(level, s)));

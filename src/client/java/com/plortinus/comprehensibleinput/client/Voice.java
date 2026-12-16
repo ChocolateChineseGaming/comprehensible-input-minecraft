@@ -27,11 +27,12 @@ record Voice(String name, String bundledSuffix, int rate) {
 			new Voice("Binbin (Enhanced)", "_binbin"), new Voice("Tingting", "_tingting"));
 
 	static CompletableFuture<List<Voice>> discover() {
-		// The public build has its own recordings, including the original core lines.
-		// Never probe the player's OS for a narrator or require local speech services.
-		if (PORTABLE) return CompletableFuture.completedFuture(List.of());
 		return CompletableFuture.supplyAsync(() -> {
 			try {
+				// Only the first installed Mandarin voice is used for missing recordings.
+				// Do not expose it in the packaged narrator's menu or change the selection.
+				if (PORTABLE) return SystemVoices.installed().stream().limit(1)
+						.map(name -> new Voice(name, null)).toList();
 				// Reuse existing recordings for matching voices instead of spawning a process per sentence.
 				return SystemVoices.installed().stream().map(name -> FALLBACK.stream()
 						.filter(v -> v.name.equals(name)).findFirst().orElseGet(() -> new Voice(name, null))).toList();

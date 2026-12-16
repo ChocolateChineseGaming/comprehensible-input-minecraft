@@ -39,6 +39,18 @@ public final class PackagedSpeech {
 		return rate == SystemVoices.NORMAL_RATE ? PACKS.getOrDefault(voice, Map.of()).get(text) : null;
 	}
 
+	/** Offer a newly recorded line on demand without rewriting a silent occurrence in History. */
+	public static AnkiCard forHistory(AnkiCard card, LearningLevel level) {
+		if (!portable() || !card.voice().isEmpty() || card.audio() != null || card.suffix() != null) return card;
+		// Old text-only entries lost the requested rate. Never substitute a different sentence.
+		for (int rate : new int[]{level.speechRate, card.rate(), LearningLevel.BEGINNER.speechRate,
+				LearningLevel.INTERMEDIATE.speechRate, SystemVoices.NORMAL_RATE}) {
+			String asset = recording(PUBLIC_NARRATOR, card.sentence().chinese(), rate);
+			if (asset != null) return new AnkiCard(card.sentence(), PUBLIC_NARRATOR, asset, null, rate);
+		}
+		return card;
+	}
+
 	public static String soundId(String sentenceId, String suffix) {
 		return suffix.startsWith("pack_") ? suffix : sentenceId + suffix;
 	}

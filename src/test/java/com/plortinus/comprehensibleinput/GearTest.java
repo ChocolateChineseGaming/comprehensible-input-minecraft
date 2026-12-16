@@ -12,8 +12,8 @@ class GearTest {
 	private final Vocabulary vocabulary = new Vocabulary();
 
 	@Test void verbsFollowTheObservedAction() {
-		assertEquals("我戴着铁头盔。", first(WEAR_HEAD, "item/minecraft:iron_helmet"));
-		assertEquals("我穿着铁靴子。", first(WEAR_ARMOR, "item/minecraft:iron_boots"));
+		assertEquals("我戴上了铁头盔。", first(WEAR_HEAD, "item/minecraft:iron_helmet"));
+		assertEquals("我穿上了铁靴子。", first(WEAR_ARMOR, "item/minecraft:iron_boots"));
 		assertEquals("我在用镐挖铁矿石。", first(PICKAXE_MINING, "block/minecraft:iron_ore"));
 		assertEquals("我在用锹挖沙子。", first(SHOVELING, "block/minecraft:sand"));
 		assertEquals("我正举着盾牌。", first(GUARD, "item/minecraft:shield"));

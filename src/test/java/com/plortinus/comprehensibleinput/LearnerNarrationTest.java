@@ -27,15 +27,15 @@ class LearnerNarrationTest {
 	@Test void targetComesFirstAndAnkiKeepsTheExactItem() {
 		var cow = attack("iron_sword", "cow");
 		var zombie = attack("iron_sword", "zombie");
-		assertEquals("我在打这头牛。", study(cow, BEGINNER).chinese());
-		assertEquals("我用剑攻击了这头牛。", study(cow, INTERMEDIATE).chinese());
+		assertEquals("我在砍这头牛。", study(cow, BEGINNER).chinese());
+		assertEquals("我用剑砍这头牛。", study(cow, INTERMEDIATE).chinese());
 		assertEquals("我用铁剑攻击了一头牛。", study(cow, ORIGINAL).chinese());
 		assertEquals("I attacked a cow with an iron sword.", study(cow, ORIGINAL).english());
-		assertEquals("我在打僵尸。", study(zombie, BEGINNER).chinese());
+		assertEquals("我在砍僵尸。", study(zombie, BEGINNER).chinese());
 		var line = study(zombie, INTERMEDIATE);
-		assertEquals("我用剑攻击了僵尸。", line.chinese());
-		assertEquals("Wǒ yòng jiàn gōng jī le jiāng shī", String.join(" ", line.pinyin()));
-		assertEquals("I attacked the zombie with a sword.", line.english());
+		assertEquals("我用剑砍僵尸。", line.chinese());
+		assertEquals("Wǒ yòng jiàn kǎn jiāng shī", String.join(" ", line.pinyin()));
+		assertEquals("I'm slashing at the zombie with a sword.", line.english());
 		assertTrue(new AnkiCard(line, "", null, null).fields().get("English").contains("铁剑 · Iron Sword"));
 		assertNotEquals(line.id(), study(cow, INTERMEDIATE).id());
 		assertNotEquals(line.id(), study(attack("diamond_sword", "zombie"), INTERMEDIATE).id());
@@ -84,7 +84,9 @@ class LearnerNarrationTest {
 					check(line);
 					assertTrue(line.chinese().contains(name) || line.detail() != null && line.detail().contains(name));
 					assertFalse(line.chinese().matches(".*(击中|打中|打到|杀死|打死|击败|击杀|伤害).*"));
-					assertTrue(line.english().contains("attack"));
+					boolean sword = tool.object().endsWith("_sword");
+					assertEquals(sword, line.chinese().contains("砍"));
+					assertTrue(line.english().contains(sword ? "slashing at" : "attack"));
 					assertTrue(line.pinyin().size() <= (level == BEGINNER ? Math.max(6, name.length() + 3) : 9), line.toString());
 				}
 			}
@@ -141,7 +143,7 @@ class LearnerNarrationTest {
 			assertEquals("我把" + familiar + "捡起来了。", study(e, INTERMEDIATE).chinese());
 			assertEquals(WORDS.name(e), study(e, INTERMEDIATE).detail());
 		}
-		assertEquals("我在挖矿石。", study(new Event(PICKAXE_MINING, "block/minecraft:deepslate_iron_ore", 1), BEGINNER).chinese());
+		assertEquals("我在挖铁矿。", study(new Event(PICKAXE_MINING, "block/minecraft:deepslate_iron_ore", 1), BEGINNER).chinese());
 		assertEquals("我在用镐挖铁矿石。", study(new Event(PICKAXE_MINING, "block/minecraft:deepslate_iron_ore", 1), INTERMEDIATE).chinese());
 		assertEquals("我剪下了羊毛。", study(new Event(SHEAR_SHEEP, "item/minecraft:shears", 1), BEGINNER).chinese());
 		assertEquals("我把箱子打开了。", study(new Event(OPEN, "block/minecraft:chest", 1), INTERMEDIATE).chinese());
@@ -159,7 +161,7 @@ class LearnerNarrationTest {
 		assertEquals("I'm digging dirt.", digging.english());
 		assertEquals("草方块 · Grass Block", digging.detail());
 		assertTrue(new AnkiCard(digging, "", null, null).fields().get("English").contains(digging.detail()));
-		assertEquals("我在破坏带草皮的土块。", study(turf, INTERMEDIATE).chinese());
+		assertEquals("我正在挖土。", study(turf, INTERMEDIATE).chinese());
 		assertEquals(WORDS.render(turf, 0), study(turf, ORIGINAL));
 		assertEquals("我放了一块土。", study(new Event(PLACE, turf.object(), 1), BEGINNER).chinese());
 		assertEquals("I placed a block of stone.", study(new Event(PLACE, "block/minecraft:stone", 1), BEGINNER).english());
@@ -326,7 +328,7 @@ class LearnerNarrationTest {
 		assertEquals(WORDS.name(planks), study(planks, BEGINNER).detail());
 		var axes = new Event(CRAFT, "item/minecraft:iron_axe", 1);
 		assertEquals("I made an axe.", study(axes, BEGINNER).english());
-		assertEquals("I made a pickaxe.", study(new Event(CRAFT, "item/minecraft:iron_pickaxe", 1), BEGINNER).english());
+		assertEquals("I made an iron pickaxe.", study(new Event(CRAFT, "item/minecraft:iron_pickaxe", 1), BEGINNER).english());
 		assertEquals("I made some torches.", study(new Event(CRAFT, "item/minecraft:torch", 4), BEGINNER).english());
 		assertEquals("I made some bookshelves.", study(new Event(CRAFT, "item/minecraft:bookshelf", 2), BEGINNER).english());
 		assertEquals("I picked up some wooden doors.", study(new Event(PICKUP, "item/minecraft:oak_door", 3), INTERMEDIATE).english());
@@ -342,6 +344,77 @@ class LearnerNarrationTest {
 					examples.stream().map(Sentence::action).toList());
 			examples.forEach(this::check);
 		}
+	}
+
+	@Test void miningNamesTheDepositAndOnlyPickupsReportAnItem() {
+		for (var kind : List.of("coal_ore", "deepslate_coal_ore")) {
+			var hand = new Event(BREAK_BLOCK, "block/minecraft:" + kind, 1);
+			var tool = new Event(PICKAXE_MINING, hand.object(), 1);
+			var core = LIBRARY.actions().get(MINE_COAL).getFirst();
+			assertEquals("我在挖煤。", LINES.core(core, hand, BEGINNER).chinese());
+			assertEquals("我正在挖煤。", LINES.core(core, hand, INTERMEDIATE).chinese());
+			assertEquals("我在挖煤。", study(hand, BEGINNER).chinese());
+			assertEquals("我在挖煤。", study(tool, BEGINNER).chinese());
+			assertEquals("我在用镐挖煤。", study(tool, INTERMEDIATE).chinese());
+			assertEquals("I'm mining coal.", study(tool, BEGINNER).english());
+			assertEquals(WORDS.name(tool), study(tool, BEGINNER).detail());
+		}
+		assertEquals("我在挖铜矿。", study(new Event(PICKAXE_MINING, "block/minecraft:copper_ore", 1), BEGINNER).chinese());
+		assertEquals("我捡到了煤炭。", study(new Event(PICKUP, "item/minecraft:coal", 1), BEGINNER).chinese());
+		assertEquals("我把煤炭捡起来了。", study(new Event(PICKUP, "item/minecraft:coal", 1), INTERMEDIATE).chinese());
+		assertFalse(study(new Event(BREAK_BLOCK, "block/minecraft:coal_block", 1), BEGINNER).chinese().equals("我在挖煤。"));
+	}
+
+	@Test void hskFourUsesTheObservedVerbAndOnlyMentionsVerifiedIngredients() {
+		var station = new Event(BREAK_BLOCK, "block/minecraft:crafting_table", 1);
+		assertEquals("我在拆工作台。", study(station, BEGINNER).chinese());
+		assertEquals("我正在拆工作台。", study(station, INTERMEDIATE).chinese());
+		assertEquals("Wǒ zhèng zài chāi gōng zuò tái", String.join(" ", study(station, INTERMEDIATE).pinyin()));
+		var sand = new Event(BREAK_BLOCK, "block/minecraft:sand", 1);
+		assertEquals("我正在挖沙子。", study(sand, INTERMEDIATE).chinese());
+		var crafted = new Event(CRAFT, "item/minecraft:stone_pickaxe", 1);
+		var known = crafted.withCraftMaterial();
+		assertEquals("我做了一把石镐。", study(crafted, BEGINNER).chinese());
+		assertEquals("我做了一把石镐。", study(crafted, INTERMEDIATE).chinese());
+		assertEquals("我用石头做了一把镐。", study(known, INTERMEDIATE).chinese());
+		assertEquals("I made a pickaxe out of stone.", study(known, INTERMEDIATE).english());
+		assertEquals("Wǒ yòng shí tou zuò le yì bǎ gǎo", String.join(" ", study(known, INTERMEDIATE).pinyin()));
+		assertNotEquals(study(crafted, INTERMEDIATE).id(), study(known, INTERMEDIATE).id());
+		assertEquals("我捡到了石镐。", study(new Event(PICKUP, crafted.object(), 1), BEGINNER).chinese());
+		assertEquals("石镐", study(new Event(HOTBAR, crafted.object(), 1), BEGINNER).chinese());
+		assertEquals(List.of("mù", "jiàn"), study(new Event(HOTBAR, "item/minecraft:wooden_sword", 1), BEGINNER).pinyin());
+		assertThrows(IllegalArgumentException.class, () -> new Event(PICKUP, crafted.object(), 1).withCraftMaterial());
+	}
+
+	@Test void craftingSandstoneKeepsTheResultDistinctFromGenericStone() {
+		for (var level : List.of(BEGINNER, INTERMEDIATE)) {
+			var one = study(new Event(CRAFT, "item/minecraft:sandstone", 1), level);
+			assertEquals("我做了一块砂岩。", one.chinese());
+			assertEquals("Wǒ zuò le yí kuài shā yán", String.join(" ", one.pinyin()));
+			assertEquals("I made a block of sandstone.", one.english());
+			assertEquals("我做了一块红砂岩。", study(new Event(CRAFT, "item/minecraft:red_sandstone", 1), level).chinese());
+			var more = study(new Event(CRAFT, "item/minecraft:sandstone", 2), level);
+			assertEquals("我做了一些砂岩。", more.chinese());
+			assertNotEquals(one.id(), more.id());
+		}
+	}
+
+	@Test void allNewlyEquippedItemsDescribePuttingThemOn() {
+		var leggings = new Event(WEAR_ARMOR, "item/minecraft:golden_leggings", 1);
+		assertEquals("我穿上了护腿。", study(leggings, BEGINNER).chinese());
+		assertEquals("我把金护腿穿上了。", study(leggings, INTERMEDIATE).chinese());
+		int seen = 0;
+		for (var event : WORDS.gearEvents()) {
+			if (event.action() != WEAR_ARMOR && event.action() != WEAR_HEAD) continue;
+			seen++;
+			for (var level : LearningLevel.values()) {
+				var line = study(event, level);
+				assertTrue(line.chinese().contains(event.action() == WEAR_HEAD ? "戴上了" : "穿上了"));
+				assertTrue(line.english().startsWith("I put on "), line::english);
+				assertTrue(line.id().contains("_put_on"));
+			}
+		}
+		assertEquals(30, seen);
 	}
 
 	private void check(Sentence line) {

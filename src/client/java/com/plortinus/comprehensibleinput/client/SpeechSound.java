@@ -24,10 +24,10 @@ final class SpeechSound extends SimpleSoundInstance implements FabricSoundInstan
 	private volatile int speechTicks = SpeechTiming.UNKNOWN;
 	private int finishAt;
 
-	SpeechSound(Voice voice, String sentenceId, byte[] pcm) {
+	SpeechSound(Voice voice, String sentenceId, byte[] pcm, int volumePercent) {
 		super(Identifier.fromNamespaceAndPath("comprehensible-input",
 						voice.bundledSuffix() == null ? "system_voice" : PackagedSpeech.soundId(sentenceId, voice.bundledSuffix())),
-				SoundSource.VOICE, 1, 1, SoundInstance.createUnseededRandom(), false, 0,
+				SoundSource.VOICE, volumePercent / 100f, 1, SoundInstance.createUnseededRandom(), false, 0,
 				Attenuation.NONE, 0, 0, 0, true);
 		this.pcm = pcm;
 	}

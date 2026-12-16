@@ -10,7 +10,25 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-final class EnvironmentKeys {
+public final class EnvironmentKeys {
+	private static long tabPressed;
+	private static boolean lookup;
+
+	// Observe the physical key without taking it away from the multiplayer list.
+	public static void tab(Minecraft client, int action, int modifiers) {
+		if (client.player == null || client.gui.screen() != null || client.gui.overlay() != null
+				|| !client.isWindowActive() || modifiers != 0) {
+			tabPressed = 0;
+			return;
+		}
+		long now = net.minecraft.util.Util.getMillis();
+		if (action == InputConstants.PRESS) tabPressed = now;
+		if (action == InputConstants.RELEASE) {
+			lookup = tabPressed != 0 && now - tabPressed <= 300;
+			tabPressed = 0;
+		}
+	}
+
 	private enum Reading {
 		CLOCK, WEATHER, HEALTH, FOOD, DAYPART;
 
@@ -57,6 +75,8 @@ final class EnvironmentKeys {
 
 	void reset() {
 		next = remaining = 0;
+		tabPressed = 0;
+		lookup = false;
 		pressed(cycle);
 		pressed(learning);
 		pressed(repeat);
@@ -75,6 +95,13 @@ final class EnvironmentKeys {
 	}
 
 	boolean handle(Minecraft client, ComprehensibleInputClient mod) {
+		if (lookup) {
+			lookup = false;
+			var target = ObjectEvents.pointedObject(client);
+			if (mod.vocabulary.supports(target)) mod.requestReading(mod.remember(mod.vocabulary.lookup(target)));
+			else client.player.sendOverlayMessage(Component.translatable("comprehensible-input.noTarget"));
+			return true;
+		}
 		if (pressed(learning)) {
 			client.gui.setScreen(new LearningScreen(mod, null));
 			return true;

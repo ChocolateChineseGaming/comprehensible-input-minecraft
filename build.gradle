@@ -41,7 +41,16 @@ test {
 
 // A public source snapshot contains no personal audio. Only the files explicitly
 // prepared by tools/release/package.py may supply its sound events and clips.
-def portable = providers.gradleProperty("portable").map { it.toBoolean() }.getOrElse(false)
+// The Serena build and the archived beta must never share staged audio or a version.
+def serena = providers.gradleProperty("serena").map { it.toBoolean() }.getOrElse(false)
+def portable = serena || providers.gradleProperty("portable").map { it.toBoolean() }.getOrElse(false)
+def portableResources = serena ? "serena/resources" : "portable-resources"
+if (serena) {
+	version = "1.0.0-serena.7"
+	test {
+		systemProperty "comprehensibleInput.testSerena", "true"
+	}
+}
 if (portable) {
 	sourceSets.main.resources.exclude("assets/comprehensible-input/sounds/**",
 			"assets/comprehensible-input/sounds.json")
@@ -52,7 +61,7 @@ processResources {
 	inputs.property "version", version
 	// The game and the vocabulary review use the same checked names and readings.
 	if (portable) {
-		from("build/portable-resources")
+		from(layout.buildDirectory.dir(portableResources))
 	} else {
 		from("docs/learning/object-levels.json") {
 			into "assets/comprehensible-input/language"
@@ -83,7 +92,7 @@ jar {
 	inputs.property "projectName", projectName
 
 	if (portable) {
-		def pack = layout.buildDirectory.file("portable-resources/assets/comprehensible-input/offline.json")
+		def pack = layout.buildDirectory.file("${portableResources}/assets/comprehensible-input/offline.json")
 		doFirst {
 			if (!pack.get().asFile.exists()) throw new GradleException("Prepare the portable voice pack first. See tools/release/README.md.")
 		}

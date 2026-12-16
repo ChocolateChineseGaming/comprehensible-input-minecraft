@@ -12,6 +12,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.EnumMap;
+import java.util.function.Consumer;
 
 import static com.plortinus.comprehensibleinput.Action.*;
 
@@ -22,14 +23,16 @@ public final class GearDetector {
 	void reset() { worn.clear(); }
 
 	// Hotbar selection and durability updates never imply a change of armor.
-	Event changedArmor(LocalPlayer player, Vocabulary vocabulary) {
+	Event changedArmor(LocalPlayer player, Vocabulary vocabulary, Consumer<Event> historyOnly) {
 		Event latest = null;
 		for (var slot : ARMOR) {
 			var stack = player.getItemBySlot(slot);
 			var old = worn.put(slot, stack.getItem());
 			if (old == null || old == stack.getItem() || stack.isEmpty() || player.isSpectator()) continue;
 			var event = ObjectEvents.item(slot == EquipmentSlot.HEAD ? WEAR_HEAD : WEAR_ARMOR, stack, 1);
-			if (vocabulary.supports(event)) latest = event;
+			if (!vocabulary.supports(event)) continue;
+			if (latest != null) historyOnly.accept(latest);
+			latest = event;
 		}
 		return latest;
 	}

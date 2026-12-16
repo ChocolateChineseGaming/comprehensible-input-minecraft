@@ -14,9 +14,51 @@ import static org.junit.jupiter.api.Assertions.*;
 class NarrationSchedulerTest {
 	private static final SentenceLibrary LIBRARY = SentenceLibrary.load();
 	private static final Vocabulary WORDS = new Vocabulary();
-	private static final NarrationPace IMMERSIVE = NarrationPace.DEFAULT.withGap(BEGINNER, 12);
+	private static final NarrationPace IMMERSIVE = NarrationPace.DEFAULT.withGap(BEGINNER, 12).withGap(INTERMEDIATE, 12);
 	private static final NarrationPace PRACTICE = NarrationPace.PRACTICE;
 	private final NarrationScheduler scheduler = new NarrationScheduler();
+
+	@Test void rowingCanFollowBoardingButPassengerMotionDoesNotInterrupt() {
+		var narrator = new LearnerNarration(LIBRARY, WORDS);
+		var board = LearnerNarration.vehicleChange(BOARD_BOAT);
+		var rowing = narrator.movement(ROW_BOAT, BEGINNER);
+		assertEquals(SHOW, scheduler.decide(1, BEGINNER, NarrationPace.DEFAULT, board, null, false, false, false));
+		assertEquals(REPLACE, scheduler.decide(10, BEGINNER, NarrationPace.DEFAULT, rowing, null, false, true, false));
+		assertEquals(HISTORY, scheduler.decide(10, BEGINNER, NarrationPace.DEFAULT, core(RIDE_BOAT), null, false, true, false));
+		assertEquals(HISTORY, scheduler.decide(10, BEGINNER, NarrationPace.DEFAULT, rowing, null, true, true, false));
+		for (var action : List.of(BOARD_BOAT, LEAVE_BOAT, MOUNT_HORSE, DISMOUNT_HORSE, MOUNT_CAMEL, DISMOUNT_CAMEL)) {
+			scheduler.reset();
+			var change = LearnerNarration.vehicleChange(action);
+			assertEquals(HISTORY, scheduler.decide(1, INTERMEDIATE, IMMERSIVE.withMode(NarrationPace.Mode.ON_DEMAND),
+					change, null, false, false, false));
+			assertEquals(SHOW, scheduler.decide(2, INTERMEDIATE, IMMERSIVE, change, null, false, false, false));
+			assertEquals(SKIP, scheduler.decide(3, INTERMEDIATE, IMMERSIVE, change, null, false, false, false));
+		}
+	}
+
+	@Test void lifeChangesCanFollowDamageWithoutRepeatingEveryHit() {
+		for (var level : List.of(BEGINNER, INTERMEDIATE)) {
+			scheduler.reset();
+			var hurt = LearnerNarration.playerState(HURT);
+			assertEquals(SHOW, scheduler.decide(0, level, IMMERSIVE, core(CHOPPING), null, false, false, false));
+			assertEquals(SHOW, scheduler.decide(1, level, IMMERSIVE, hurt, null, false, true, false));
+			assertEquals(SKIP, scheduler.decide(15, level, IMMERSIVE, hurt, null, false, true, false));
+			assertEquals(SHOW, scheduler.decide(401, level, IMMERSIVE, hurt, null, false, false, false));
+			for (var action : List.of(DEATH, RESPAWN, WAKE_UP)) {
+				assertEquals(SHOW, scheduler.decide(402, level, IMMERSIVE,
+						LearnerNarration.playerState(action), null, false, true, false));
+			}
+		}
+	}
+
+	@Test void playerEventsRespectOnDemandAndManualReading() {
+		var quiet = IMMERSIVE.withMode(NarrationPace.Mode.ON_DEMAND);
+		for (var action : List.of(HURT, DEATH, RESPAWN, WAKE_UP)) {
+			var line = LearnerNarration.playerState(action);
+			assertEquals(HISTORY, scheduler.decide(1, BEGINNER, quiet, line, null, false, false, false));
+			assertEquals(HISTORY, scheduler.decide(2, BEGINNER, PRACTICE, line, null, true, false, false));
+		}
+	}
 
 	private Sentence core(Action action) { return LIBRARY.actions().get(action).getFirst(); }
 
@@ -91,7 +133,7 @@ class NarrationSchedulerTest {
 	@Test void followProtectsManualRequestsLongAudioAndConfirmedResults() {
 		var pace = NarrationPace.DEFAULT.withReading(7);
 		assertTrue(pace.followsActions(BEGINNER));
-		assertFalse(pace.followsActions(INTERMEDIATE));
+		assertTrue(pace.followsActions(INTERMEDIATE));
 		assertFalse(PRACTICE.followsActions(BEGINNER));
 		assertEquals(HISTORY, follow(0, EAT, "item/minecraft:apple"));
 		assertEquals(SHOW, follow(10, FINISH_EATING, "item/minecraft:apple"));
@@ -124,20 +166,30 @@ class NarrationSchedulerTest {
 		assertEquals(REPLACE, scheduler.decide(421, BEGINNER, auto, line, null, false, true, false));
 	}
 
-	@Test void shortBeginnerWordsFinishFromActualOnsetEvenAcrossTheOldHalfSecondCutoff() {
-		for (int end : List.of(SpeechTiming.UNKNOWN, 0, 18, 20, 51, 80, 100))
+	@Test void switchingFromAWordProtectsOnlyAnAudibleShortTailAndStillChecksHeldInput() {
+		assertEquals(0, NarrationScheduler.wordDelay(1, 21));
+		assertEquals(0, NarrationScheduler.wordDelay(4, SpeechTiming.UNKNOWN));
+		assertEquals(0, NarrationScheduler.wordDelay(4, 25));
+		assertEquals(20, NarrationScheduler.wordDelay(3, 18));
+		assertEquals(7, NarrationScheduler.wordDelay(16, 18));
+		assertEquals(0, NarrationScheduler.wordDelay(23, 18));
+		assertEquals(2, NarrationScheduler.switchDelay(15, false, 2));
+		assertEquals(4, NarrationScheduler.switchDelay(15, true, 2));
+	}
+
+	@Test void shortReadingsLeaveABreathBeforeTheNextSentenceWithinTheExistingBudget() {
+		for (int end : List.of(SpeechTiming.UNKNOWN, 0, 15, 51, 80, 100))
 			assertEquals(20, NarrationScheduler.finishAt(20, end));
-		assertEquals(28, NarrationScheduler.finishAt(20, 27));
-		assertEquals(30, NarrationScheduler.finishAt(20, 29));
-		assertEquals(31, NarrationScheduler.finishAt(20, 30));
-		assertEquals(32, NarrationScheduler.finishAt(20, 31)); // 捡到了木头
-		assertEquals(33, NarrationScheduler.finishAt(20, 32)); // 捡到了苹果
-		assertEquals(39, NarrationScheduler.finishAt(20, 38)); // 吃完金苹果了
-		assertEquals(39, NarrationScheduler.finishAt(31, 38));
-		assertEquals(45, NarrationScheduler.finishAt(20, 44));
-		assertEquals(46, NarrationScheduler.finishAt(30, 45));
-		assertEquals(50, NarrationScheduler.finishAt(20, 50)); // 吃完附魔金苹果了
-		assertEquals(36, NarrationScheduler.finishAt(36, 36));
+		assertEquals(23, NarrationScheduler.finishAt(20, 18));
+		assertEquals(25, NarrationScheduler.finishAt(20, 20));
+		assertEquals(32, NarrationScheduler.finishAt(20, 27));
+		assertEquals(36, NarrationScheduler.finishAt(20, 31));
+		assertEquals(43, NarrationScheduler.finishAt(20, 38));
+		assertEquals(43, NarrationScheduler.finishAt(31, 38));
+		assertEquals(49, NarrationScheduler.finishAt(20, 44));
+		assertEquals(50, NarrationScheduler.finishAt(30, 45));
+		assertEquals(50, NarrationScheduler.finishAt(20, 50));
+		assertEquals(41, NarrationScheduler.finishAt(36, 36));
 	}
 
 	@Test void longReadingsKeepAFinalWordAllowanceOnlyWhenAlreadyClose() {
@@ -150,7 +202,7 @@ class NarrationSchedulerTest {
 		for (int age = 20; age < 100; age++) for (int end = -1; end < 200; end++) {
 			int next = NarrationScheduler.finishAt(age, end);
 			assertTrue(next >= age && next <= Math.max(50, age + 10));
-			if (next > age) assertTrue(next >= end && next <= end + 1);
+			if (next > age) assertTrue(next >= end && next <= end + 5);
 		}
 	}
 
@@ -202,7 +254,28 @@ class NarrationSchedulerTest {
 		assertEquals(HISTORY, scheduler.decide(25, BEGINNER, auto, core(SWIM), null, false, true, false));
 		assertEquals(HISTORY, scheduler.decide(26, BEGINNER, auto, core(TIME_NIGHT), null, false, true, false));
 		assertEquals(REPLACE, scheduler.decide(30, BEGINNER, auto, line, door, false, true, false));
-		assertEquals(HISTORY, scheduler.decide(30, INTERMEDIATE, auto, line, door, false, true, false));
+		assertEquals(REPLACE, scheduler.decide(30, INTERMEDIATE, auto, line, door, false, true, false));
+	}
+
+	@Test void bothLevelsFollowNewTargetsButUseTheirOwnRepeatWindow() {
+		for (var level : List.of(BEGINNER, INTERMEDIATE)) {
+			scheduler.reset();
+			var pace = NarrationPace.DEFAULT;
+			assertEquals(SHOW, scheduler.decide(0, level, pace, core(MINE_COAL), null, false, false, false));
+			assertEquals(REPLACE, scheduler.decide(30, level, pace, core(MINE_IRON), null, false, true, false));
+			assertEquals(HISTORY, scheduler.decide(40, level, pace, core(MINE_IRON), null, true, true, false));
+			assertEquals(level == BEGINNER ? SKIP : HISTORY,
+					scheduler.decide(150, level, pace, core(MINE_COAL), null, false, false, false));
+		}
+	}
+
+	@Test void customGapStillLimitsStartsButDoesNotGroupAllMineralsTogether() {
+		var coal = new Event(PICKAXE_MINING, "block/minecraft:coal_ore", 1);
+		var iron = new Event(PICKAXE_MINING, "block/minecraft:iron_ore", 1);
+		assertEquals(SHOW, scheduler.decide(0, INTERMEDIATE, IMMERSIVE, core(MINE_COAL), coal, false, false, false));
+		assertEquals(HISTORY, scheduler.decide(85, INTERMEDIATE, IMMERSIVE, core(MINE_IRON), iron, false, false, false));
+		assertEquals(SHOW, scheduler.decide(280, INTERMEDIATE, IMMERSIVE, core(MINE_IRON), iron, false, false, false));
+		assertEquals(HISTORY, scheduler.decide(560, INTERMEDIATE, IMMERSIVE, core(MINE_IRON), iron, false, false, false));
 	}
 
 	@Test void rollingMinuteAndGapAreBothStrictAcrossTheMinuteBoundary() {

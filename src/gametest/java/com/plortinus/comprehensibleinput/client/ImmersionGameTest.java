@@ -92,7 +92,7 @@ public final class ImmersionGameTest implements FabricClientGameTest {
 			});
 			done(context);
 			context.runOnClient(c -> {
-				if (!mod.learning.pace().equals(new NarrationPace(NarrationPace.Mode.ON_DEMAND, 12, 7, 20)))
+				if (!mod.learning.pace().equals(new NarrationPace(NarrationPace.Mode.ON_DEMAND, 0, 7, 20)))
 					throw new AssertionError(mod.learning.pace());
 			});
 

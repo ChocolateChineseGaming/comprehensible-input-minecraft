@@ -1,39 +1,25 @@
-# Building the public beta
+# Serena
 
-The public tag is a client-only source snapshot. It contains the runtime dictionary and graded sentences. Audio is available from the release. You can build on Windows, Linux or macOS with Java 25 and Python 3.10 or later. A first Gradle build requires internet access.
+This source snapshot builds Mandarin Immersion 1.0.0-serena.7 for **Minecraft Java Edition 26.4**. To play, follow the [installation instructions](../../README.md#install) instead.
 
-## Reuse the published narrator
+## Rebuild the mod
 
-Download the [beta mod](https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases/download/v1.0.0-beta.1/comprehensible-input-1.0.0-beta.1.jar) to the project root. Run these commands from that directory. Use `gradlew.bat` on Windows.
+Install JDK 25 and Python 3.10 or later. The included Gradle wrapper downloads its dependencies on the first run. The build uses Fabric Loom 1.19.7.
 
-```sh
-python3 tools/release/package.py restore --jar comprehensible-input-1.0.0-beta.1.jar
-./gradlew build -Pportable=true -Pversion=1.0.0-beta.1
-python3 tools/release/package.py bundle
-```
-
-The restore step checks the release SHA-256, copies only the offline sound files and indices, and rebuilds the runtime dictionary from source. It never uses player data or the system speech cache. Run `./gradlew -Pportable=true -PclientTests runClientGameTest` on a machine with a display to exercise the mod in a separate test directory.
-
-## Regenerate spoken content
-
-The recording tool is for maintainers with Apple silicon and Metal. It is not required to play or to rebuild with the released narrator. Use a separate environment with Python 3.12, FFmpeg on the path, `mlx-audio==0.6.11`, `misaki[zh]==0.9.4`, `pypinyin==0.55.0`, NumPy and SoundFile.
-
-Create a local `build/model/` directory and place these files directly inside. Checksums are pinned in [narrate.py](narrate.py).
-
-- [model.safetensors](https://huggingface.co/xun/Kokoro-82M-v1.1-zh-mlx/resolve/26c8c366c30b79517bc79257b31538b2bac46e28/model.safetensors) and [config.json](https://huggingface.co/xun/Kokoro-82M-v1.1-zh-mlx/resolve/26c8c366c30b79517bc79257b31538b2bac46e28/config.json)
-- [zm_010.bin](https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/voices/zm_010.bin)
+1. Download `mandarin-immersion-1.0.0-serena.7.jar` from the [Serena.7 release](https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases/tag/v1.0.0-serena.7) and place it in the project root.
+2. Run these commands from that directory. On Windows use `py -3` and `gradlew.bat`.
 
 ```sh
-python3 tools/release/package.py dictionary
-./gradlew releaseReadings -Pportable=true
-python3 tools/release/narrate.py build/model
-python3 tools/release/package.py prepare
-./gradlew build -Pportable=true -Pversion=1.0.0-beta.1
-python3 tools/release/package.py bundle
+python3 tools/release/package.py restore --jar mandarin-immersion-1.0.0-serena.7.jar
+./gradlew build
 ```
 
-The generator takes the pinyin used in the captions. It applies third-tone sandhi and adjusts tempo after synthesis. Listen to the short item names, particularly single characters, after regenerating them. Synthesis is stochastic and rebuilding from the model may produce different bytes.
+The Python command checks the JAR against [the pinned SHA-256](release.sha256), reads only the sound indexes and 6,794 synthetic recordings, and stages them with the vocabulary and [credits](NOTICE-serena.txt) from source. It replaces the generated directory `build/serena/resources`. Run it again after `clean` or changes to the staged vocabulary or credits. No model or external speech service is needed.
 
-The shareable files are the JAR, MRPACK and SHA256SUMS.txt under `out/releases/1.0.0-beta.1/`. The two installers contain the same JAR. The modpack references the public Fabric API download with SHA-1 and SHA-512 digests. Source archives do not install the mod.
+Gradle compiles the Java sources and runs the unit tests. The resulting mod is `build/libs/comprehensible-input-1.0.0-serena.7.jar`. The internal ID stays `comprehensible-input` for compatibility with existing Minecraft profiles. The release filename uses the new display name.
 
-See [credits](NOTICE.txt) for the code, learning vocabulary and synthetic voice.
+## Client tests
+
+Use `./gradlew -PclientTests gametestClasses` to compile the graphical checks. Running `./gradlew -PclientTests runClientGameTest` requires a desktop and opens a separate Minecraft test client. Some scenarios exercise installed Mandarin speech on macOS. Use an isolated test directory for client tests.
+
+The source includes the reviewed in-game text and vocabulary. The full HSK source data, local development profiles, generated speech library and player history are excluded. The mod JAR is required to restore the recordings.

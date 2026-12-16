@@ -14,32 +14,59 @@ import static com.plortinus.comprehensibleinput.LearningLevel.*;
 
 /** Rephrase an observed fact. The detector, the exact lookup and the saved answer share one registry ID. */
 public final class LearnerNarration {
-	/** The exact observation is kept in session memory only. Comparing levels never queries the current world. */
+	/** Comparing levels uses the recorded observation and never queries the current world. */
 	public record Observation(Sentence original, Event source) {}
 
 	public Sentence describe(Observation observation, LearningLevel level) {
 		var line = observation.original();
+		if (line.action().fixed()) return fact(line.action(), level);
+		if (line.action().playerState() || line.action().vehicleChange()) return line;
 		if (line.action().learnerMovement()) return movement(line.action(), level);
 		return line.action().generated ? event(observation.source(), level, line) : core(line, observation.source(), level);
 	}
 
+	public static Sentence playerState(Action action) {
+		if (!action.playerState()) throw new IllegalArgumentException(action.key());
+		return line(action.key(), 0, action, action.key(), EMPTY, EMPTY, null);
+	}
+
+	public static Sentence vehicleChange(Action action) {
+		if (!action.vehicleChange()) throw new IllegalArgumentException(action.key());
+		return line(action.key(), 0, action, action.key(), EMPTY, EMPTY, null);
+	}
+
 	public Sentence movement(Action action, LearningLevel level) {
 		if (!action.learnerMovement()) throw new IllegalArgumentException(action.key());
-		return line(action.key(), level == BEGINNER ? 0 : 1, action, action.key(), EMPTY, EMPTY, null);
+		return fact(action, level);
+	}
+
+	/** A complete observation with no guessed noun, inventory count or intent. */
+	public static Sentence fact(Action action, LearningLevel level) {
+		if (!action.fixed() && !action.learnerMovement()) throw new IllegalArgumentException(action.key());
+		int variant = level == BEGINNER || FRAMES.get(action.key()).size() == 1 ? 0 : 1;
+		return line(action.key(), variant, action, action.key(), EMPTY, EMPTY, null);
 	}
 
 	private record Names(String original, String beginner, String intermediate, String rule, String use) {}
-	private record Term(List<String> pinyin, String english) {}
+	record Term(List<String> pinyin, String english, String track, String level) {}
 	private record Dictionary(Map<String, Names> entries, Map<String, Term> terms) {}
 	private record Phrase(String zh, String py, String en) {}
 	private record Preferences(Map<String, String> core, Map<String, Integer> variants, Map<String, Phrase> singular) {}
 
 	private static final Dictionary DICTIONARY = Vocabulary.read("object-levels", new TypeToken<>() {});
+	static Term term(String chinese) { return DICTIONARY.terms.get(chinese); }
 	private static final Preferences PREFERRED = Vocabulary.read("beginner", new TypeToken<>() {});
 	private static final Map<String, List<List<String>>> FRAMES = Vocabulary.read("learner", new TypeToken<>() {});
 	private static final Map<String, String> MEASURES = Vocabulary.read("classifiers", new TypeToken<>() {});
 	private static final Set<String> FIXTURES = Set.of("按钮", "拉杆", "灯", "压力板", "红石灯");
 	private static final Phrase EMPTY = new Phrase("", "", "");
+	private static final Map<String, Phrase> MATERIALS = Map.of(
+			"item/minecraft:wooden_pickaxe", new Phrase("木头", "mù tou", "wood"),
+			"item/minecraft:stone_pickaxe", new Phrase("石头", "shí tou", "stone"),
+			"item/minecraft:copper_pickaxe", new Phrase("铜", "tóng", "copper"),
+			"item/minecraft:iron_pickaxe", new Phrase("铁", "tiě", "iron"),
+			"item/minecraft:golden_pickaxe", new Phrase("金子", "jīn zi", "gold"),
+			"item/minecraft:diamond_pickaxe", new Phrase("钻石", "zuàn shí", "diamonds"));
 	private final SentenceLibrary library;
 	private final Vocabulary vocabulary;
 
@@ -98,6 +125,8 @@ public final class LearnerNarration {
 			}
 			return line(key, variant, action, key, EMPTY, EMPTY, null);
 		}
+		if (action == MINE_COAL && block == null)
+			return line("mine_coal", variant, action, action.key(), EMPTY, EMPTY, null);
 		if (action.key().startsWith("mine_") && block != null) {
 			return object(block, action, "mine", level, original);
 		}
@@ -130,6 +159,8 @@ public final class LearnerNarration {
 					name, term.pinyin, term.english, HOTBAR, detail);
 		}
 		if (action == ATTACK) return attack(event, level);
+		if (action == RING_BELL || action == PRESS_BUTTON || action == PULL_LEVER || action == TUNE_NOTE)
+			return vocabulary.render(event, level == BEGINNER ? 0 : 1);
 		if (action == OPEN_DOOR) return object(event, action, "open", level, original);
 		if ((action == EAT || action == FINISH_EATING) && event.object().equals("item/minecraft:beetroot_soup"))
 			return object(event, action, action == EAT ? "drink_soup" : "finish_soup", level, original);
@@ -154,20 +185,20 @@ public final class LearnerNarration {
 		// A wooden button is also a wood_shape. Match its function before its material.
 		if (FIXTURES.contains(noun)) return "remove_fixture";
 		return switch (rule) {
-			case "ground" -> "shoveling";
+			case "ground" -> "dig";
 			case "stone", "ore" -> "mine";
 			case "log", "debarked_log", "solid_wood", "plank" -> "knock";
 			case "leaves" -> "clear";
 			case "station", "wood_shape", "sign", "rail" -> "dismantle";
 			default -> switch (noun) {
-				case "雪", "细雪" -> "shoveling";
+				case "雪", "细雪", "积雪", "雪块" -> "dig";
 				case "冰", "玻璃", "玻璃板", "南瓜", "西瓜" -> "knock";
 				case "草" -> "weeding";
 				case "蜘蛛网", "枯草", "藤蔓", "枯叶堆" -> "clear";
 				case "箱子", "书架", "梯子", "床", "木桶", "门", "栅栏", "营火", "陷阱箱", "末影箱",
 						"潜影盒", "楼梯", "台阶", "墙", "栏杆", "活板门", "脚手架" -> "dismantle";
 				case "火把", "灵魂火把", "灯笼" -> "remove_fixture";
-				default -> "break_block";
+				default -> noun.endsWith("砖块") || noun.endsWith("石砖") ? "knock" : "break_block";
 			};
 		};
 	}
@@ -179,23 +210,62 @@ public final class LearnerNarration {
 		boolean beginner = level == BEGINNER;
 		int index = beginner ? 0 : 1;
 		String key = action.key() + "_" + event.key();
+		if (action == WEAR_HEAD || action == WEAR_ARMOR) key += "_put_on";
+		if (names.rule.equals("ore") && (action == BREAK_BLOCK || action == PICKAXE_MINING || frame.equals("mine"))) {
+			Action ore = Evidence.match("break", event.object().substring("block/".length()), null);
+			if (ore == MINE_COAL) {
+				String coal = action == PICKAXE_MINING ? "pickaxe_coal" : "mine_coal";
+				return line(coal, index, action, key + "_coal", EMPTY, EMPTY, vocabulary.name(event));
+			}
+			if (beginner && ore != null) {
+				// Reuse the reviewed short name (铁矿, 铜矿, …) for hand and tool mining alike.
+				var named = core(library.actions().get(ore).getFirst(), null, BEGINNER);
+				return new Sentence("study_" + key + "_ore", named.chinese(), named.pinyin(),
+						named.english(), action, vocabulary.name(event));
+			}
+		}
 		// Keep the previous sentence IDs available to saved cards and replay history.
 		if (beginner && action == HARVEST) key += "_harvested";
 		if (beginner && (action == TILL || action == PICK_FLOWER)) key += "_one";
 		if (!FRAMES.get(frame).get(index).getFirst().contains("{object}"))
 			return line(frame, index, action, key, EMPTY, EMPTY, null);
 		String name = beginner ? names.beginner : names.intermediate;
+		if (action == FINISH_DIG && names.rule.equals("ore")) name = names.intermediate;
+		// Mooshrooms are cows. Retain the precise type in the card detail.
+		if ((action == FEED || action == DEFEAT) && event.object().equals("entity/minecraft:mooshroom"))
+			name = "牛";
+		if (action == FINISH_REMOVE && names.rule.equals("torch")) frame = "took_down";
+		if (action == DEFEAT && PASSIVE.contains(event.object().substring("entity/minecraft:".length())))
+			frame = "animal_result";
+		// Making sandstone is more specific than the everyday 石头 used when mining stone.
+		// Only describe the result here. A saved result does not establish its ingredients.
+		if (action == CRAFT && (event.object().equals("item/minecraft:sandstone")
+				|| event.object().equals("item/minecraft:red_sandstone"))) {
+			return line("craft_sandstone", event.count() == 1 ? 0 : 1, action, key + "_sandstone",
+					phrase(names.original), EMPTY, null);
+		}
+		if (event.object().endsWith("_pickaxe")) {
+			name = names.intermediate;
+			if (action == CRAFT && event.count() == 1) {
+				var material = event.materialConfirmed() && !beginner ? MATERIALS.get(event.object()) : null;
+				var noun = material == null ? objectPhrase(event, name, frame, names.rule) : material;
+				return line("craft_pickaxe", material == null ? 0 : 1, action, key + "_pickaxe",
+						noun, EMPTY, material != null || !name.equals(names.original) ? vocabulary.name(event) : null);
+			}
+			if (beginner) key += "_material";
+		}
 		// Keep the familiar noun while practising 把. Inventory and comparison views keep the colour.
 		if (event.object().endsWith("_wool")) name = "羊毛";
 		// A grass block has soil under the turf. Short grass is a separate plant.
-		if (action == SHOVELING || beginner && action == BREAK_BLOCK) {
+		if (action == SHOVELING || action == BREAK_BLOCK) {
 			if (event.object().equals("block/minecraft:grass_block")) name = "土";
 			if (event.object().equals("block/minecraft:snow") || beginner && event.object().equals("block/minecraft:snow_block"))
 				name = "雪";
 		}
-		if (beginner && action == BREAK_BLOCK) {
-			if (names.rule.equals("debarked_log") || names.rule.equals("solid_wood")) name = "木头";
-			frame = breakingFrame(names.rule, name);
+		if (action == BREAK_BLOCK) {
+			if (beginner && (names.rule.equals("debarked_log") || names.rule.equals("solid_wood"))) name = "木头";
+			// Classify both levels by the same object. Digging does not prove a shovel was used.
+			frame = breakingFrame(names.rule, beginner ? name : names.beginner);
 		}
 		// A planted crop and the item in the inventory are different observations.
 		if (action == PLACE) {
@@ -224,7 +294,8 @@ public final class LearnerNarration {
 			}
 		}
 		// A new action verb or plural answer must not replace a previously saved Anki card.
-		if ((action == PLACE || action == BREAK_BLOCK) && !frame.equals(action.key())) key += "_" + frame;
+		if ((action == PLACE || action == BREAK_BLOCK) && !frame.equals(action.key()))
+			key += "_" + (beginner && frame.equals("dig") ? "shoveling" : frame);
 		if (action == SHOVELING && !name.equals(beginner ? names.beginner : names.intermediate)) key += "_short";
 		if (event.count() > 1 && countable(event, phrase(name).en, names.rule)) key += "_many";
 		if (!beginner && syllables(frame, index, noun, EMPTY) > level.syllables) index = 0;
@@ -243,7 +314,7 @@ public final class LearnerNarration {
 		String english = (loose ? "" : "the ") + term.en;
 		if (frame.equals("knock")) english = "the " + term.en;
 		if ((frame.equals("plant") || frame.equals("pick_flower")) && name.equals("花")) english = "a flower";
-		if (event.action() == PICKUP || event.action() == DROP || event.action() == CRAFT) {
+		if (event.action() == PICKUP || event.action() == DROP || event.action() == CRAFT || event.action().transfer()) {
 			boolean countable = countable(event, term.en, rule);
 			if (!countable) english = "some " + term.en;
 			else if (event.count() > 1) english = "some " + Vocabulary.plural(term.en);
@@ -252,6 +323,13 @@ public final class LearnerNarration {
 		}
 		return new Phrase(name, term.py, english);
 	}
+
+	// 打败 fits a hostile opponent but sounds odd for a sheep or a fish.
+	private static final Set<String> PASSIVE = Set.of("allay", "armadillo", "axolotl", "bat", "bee", "camel", "cat",
+			"chicken", "cod", "copper_golem", "cow", "dolphin", "donkey", "fox", "frog", "glow_squid", "goat",
+			"happy_ghast", "horse", "llama", "mooshroom", "mule", "nautilus", "ocelot", "panda", "parrot", "pig",
+			"pufferfish", "rabbit", "salmon", "sheep", "skeleton_horse", "sniffer", "snow_golem", "squid", "strider",
+			"tadpole", "trader_llama", "tropical_fish", "turtle", "villager", "wandering_trader", "wolf");
 
 	private static boolean loose(String english, String rule) {
 		return Set.of("log", "debarked_log", "ore", "leaves", "plank").contains(rule)
@@ -285,7 +363,14 @@ public final class LearnerNarration {
 		Phrase tool = EMPTY;
 		String detail = names.original.equals(term.zh) ? null : vocabulary.name(event);
 		String key = event.withoutTool().key();
-		if (!beginner && event.tool() != null) {
+		if (event.tool() != null && event.tool().endsWith("_sword")) {
+			// The attack request proves a swing at the target, not a successful hit.
+			frame = "slash";
+			if (syllables(frame, index, noun, EMPTY) > level.syllables) index = 0;
+			key = event.key() + "_slash";
+			String sword = vocabulary.name(new Event(STRIKE, event.tool(), 1));
+			detail = detail == null ? sword : detail + " / " + sword;
+		} else if (!beginner && event.tool() != null) {
 			var held = new Event(STRIKE, event.tool(), 1);
 			var simple = shortTool(held);
 			// A long name keeps its identifying details. Omit the tool before shortening the target.

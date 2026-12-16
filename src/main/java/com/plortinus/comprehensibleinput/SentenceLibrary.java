@@ -16,13 +16,17 @@ public record SentenceLibrary(Map<Action, List<Sentence>> actions) {
 		}
 
 		public boolean coreAudio() { return !action.generated && !id.startsWith("study_"); }
-		public String punctuation() { return action == Action.HOTBAR ? "" : "。"; }
+		private static boolean word(Action action, String id) {
+			return action == Action.HOTBAR || action == Action.LOOK && id.startsWith("name_");
+		}
+
+		public String punctuation() { return word(action, id) ? "" : "。"; }
 
 		public Sentence {
 			// Pending Anki saves made before action groups were introduced were all chopping.
 			if (action == null) action = Action.CHOPPING;
 			pinyin = List.copyOf(pinyin);
-			boolean word = action == Action.HOTBAR;
+			boolean word = word(action, id);
 			if (!id.matches("[a-z0-9_]+") || english.isBlank()
 					|| (word ? !chinese.matches("[\\p{IsHan}A-Za-z]+") : !chinese.endsWith("。"))
 					|| pinyin.isEmpty() || pinyin.stream().anyMatch(String::isBlank)

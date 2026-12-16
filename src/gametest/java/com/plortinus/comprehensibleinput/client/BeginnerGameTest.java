@@ -200,14 +200,21 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 					var line = mod.caption.current();
 					if (!"草方块 · Grass Block".equals(line.detail())) throw new AssertionError(line);
 				});
-				// Start a different target before the first reading ends. It is still on screen when it qualifies.
+				// Replacing a block or looking at it must not dismiss a reading.
+				// Only the confirmed start of a different action retires the label.
 				world.getServer().runCommand("setblock " + position(target) + " oak_log");
 				context.waitFor(c -> c.level.getBlockState(target).is(Blocks.OAK_LOG));
 				context.waitTicks(72);
+				context.runOnClient(c -> {
+					if (mod.caption.current() == null || !mod.caption.current().chinese().equals("我在挖土。"))
+						throw new AssertionError("Looking at another block retired the card");
+				});
 				start(context, target);
 				context.waitFor(c -> mod.recent.getFirst().sentence().chinese().equals("我在敲木头。"), 12);
 				context.runOnClient(c -> {
-					if (!mod.caption.current().chinese().equals("我在挖土。")) throw new AssertionError("Interrupted reading");
+					if (mod.caption.visible() || !mod.caption.reading())
+						throw new AssertionError("Old block label stayed visible or its handoff clock was lost");
+					System.out.println("Verified looking preserves the old card and digging a different block hides it");
 				});
 				expect(context, mod, "我在敲木头。", "wood");
 				release(context);
@@ -344,6 +351,9 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 				VoiceMenuTest.clickSlot(context, 1);
 				context.waitFor(c -> c.player.inventoryMenu.getSlot(0).getItem().is(Items.OAK_PLANKS));
 				VoiceMenuTest.clickSlot(context, 0);
+				context.waitFor(c -> c.gui.screen() instanceof InventoryScreen && mod.caption.showingCraft()
+						&& c.player.inventoryMenu.getCarried().is(Items.OAK_PLANKS)
+						&& (!voice || heard.size() == 11 && heard.getLast().equals("我做了木板。")), 100);
 				VoiceMenuTest.clickSlot(context, 9);
 				context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 				context.waitFor(c -> c.gui.screen() == null);

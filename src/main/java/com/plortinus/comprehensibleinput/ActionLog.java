@@ -23,7 +23,7 @@ public final class ActionLog implements AutoCloseable {
 	public enum Status { SHOWN, INTERRUPTED, REPLACED, QUIET, MANUAL }
 	public enum Filter { ALL, INTERRUPTED, QUIET }
 
-	public record Entry(long id, long time, AnkiCard card, Observation observation, Status status) {
+	public record Entry(long id, long time, AnkiCard card, Observation observation, Status status, LearningLevel level) {
 		public Entry {
 			Objects.requireNonNull(status);
 			Objects.requireNonNull(card.sentence());
@@ -38,6 +38,12 @@ public final class ActionLog implements AutoCloseable {
 			}
 			// Keep the wording, voice and rate. Audio belongs in the speech cache.
 			if (card.audio() != null || id < 1) throw new IllegalArgumentException("Invalid action log entry");
+		}
+
+		// Old entries only have the saved voice rate. New ones also keep the actual
+		// lesson level, even when a missing recording required a different voice.
+		public boolean beginner() {
+			return level == null ? card.rate() == LearningLevel.BEGINNER.speechRate : level == LearningLevel.BEGINNER;
 		}
 
 		private boolean matches(Filter filter, String query) {
@@ -101,20 +107,24 @@ public final class ActionLog implements AutoCloseable {
 	public boolean failed() { return failed; }
 
 	public long add(AnkiCard card, Observation observation, Status status) {
-		var entry = new Entry(++serial, System.currentTimeMillis(), card, observation, status);
+		return add(card, observation, status, null);
+	}
+
+	public long add(AnkiCard card, Observation observation, Status status, LearningLevel level) {
+		var entry = new Entry(++serial, System.currentTimeMillis(), card, observation, status, level);
 		put(entry);
 		return entry.id();
 	}
 
 	public void status(long id, Status status) {
 		var old = entries.get(id);
-		if (old != null && old.status() != status) put(new Entry(id, old.time(), old.card(), old.observation(), status));
+		if (old != null && old.status() != status) put(new Entry(id, old.time(), old.card(), old.observation(), status, old.level()));
 	}
 
 	public void updateVoice(long id, AnkiCard card) {
 		var old = entries.get(id);
 		if (old != null && old.card().sentence().equals(card.sentence()))
-			put(new Entry(id, old.time(), card, old.observation(), old.status()));
+			put(new Entry(id, old.time(), card, old.observation(), old.status(), old.level()));
 	}
 
 	private void insert(Entry entry) {

@@ -14,6 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
@@ -26,6 +28,7 @@ import net.minecraft.world.phys.HitResult;
 // Only the latest incidental pickup competes for speech. Other items can still be reviewed.
 public final class ObjectEvents {
 	private static Event pending, held;
+	private static final LinkedHashSet<Action> facts = new LinkedHashSet<>();
 	private static final LinkedHashSet<Event> pickups = new LinkedHashSet<>();
 	private static boolean pickupLast;
 	private static LocalPlayer jumper;
@@ -44,6 +47,7 @@ public final class ObjectEvents {
 	}
 
 	public static void submit(Event event) {
+		if (event == null) return;
 		pickupLast = event != null && event.action() == Action.PICKUP;
 		if (pickupLast) pickups.addLast(event);
 		else {
@@ -62,21 +66,47 @@ public final class ObjectEvents {
 		confirmed(player, event, () -> true);
 	}
 
-	static void removedPlant(ServerPlayer player, BlockState before, BooleanSupplier beginner) {
+	public static void fact(Action action) {
+		if (action != null) facts.addLast(action);
+	}
+
+	public static void confirmed(ServerPlayer player, Action action) {
+		if (action != null) local(player, () -> fact(action));
+	}
+
+	static List<Action> takeFacts() {
+		var result = List.copyOf(facts);
+		facts.clear();
+		return result;
+	}
+
+	static void removedBlock(ServerPlayer player, BlockState before, BooleanSupplier beginner) {
 		String object = "block/" + BuiltInRegistries.BLOCK.getKey(before.getBlock());
 		Action action = Vocabulary.removedPlant(object, before.getBlock() instanceof CropBlock crop && crop.isMaxAge(before));
 		if (action != null) confirmed(player, new Event(action, object, 1), beginner);
+		else if ((action = Vocabulary.finishedBlock(object)) != null) confirmed(player, new Event(action, object, 1));
 	}
 
 	private static void confirmed(ServerPlayer player, Event event, BooleanSupplier enabled) {
-		if (event == null) return;
+		if (event != null) local(player, () -> { if (enabled.getAsBoolean()) submit(event); });
+	}
+
+	private static void local(ServerPlayer player, Runnable accepted) {
+		if (player.isSpectator()) return;
 		var server = player.level().getServer();
 		var uuid = player.getUUID();
 		var client = Minecraft.getInstance();
 		client.execute(() -> {
 			if (client.getSingleplayerServer() == server && client.player != null
-					&& client.player.getUUID().equals(uuid) && enabled.getAsBoolean()) submit(event);
+					&& client.player.isAlive() && client.player.getUUID().equals(uuid)) accepted.run();
 		});
+	}
+
+	static Event takeMenu() {
+		if (pending == null || !pending.action().inMenu()) return null;
+		var result = pending;
+		pending = held = null;
+		return result;
 	}
 
 	static void keepLatest() {
@@ -87,6 +117,11 @@ public final class ObjectEvents {
 	}
 
 	static void clear() {
+		facts.clear();
+		clearObjects();
+	}
+
+	private static void clearObjects() {
 		pending = held = null;
 		pickups.clear();
 		pickupLast = false;
@@ -100,9 +135,27 @@ public final class ObjectEvents {
 		// Wheat and seeds often arrive on the same tick. Do not lose one or queue extra audio.
 		for (var earlier : pickups) if (vocabulary.supports(earlier)) historyOnly.accept(earlier);
 		var item = vocabulary.supports(pickup) ? pickup : null;
-		clear();
+		clearObjects();
 		if (event == null) return item == null ? List.of() : List.of(item);
 		return item == null ? List.of(event) : List.of(event, item);
+	}
+
+	// Candidate for local voice preparation only. A pickup is still confirmed
+	// exclusively by PickupMixin and may involve a different number of items.
+	static Event nearbyDrop(Minecraft client) {
+		var player = client.player;
+		ItemEntity closest = null;
+		double distance = 36;
+		for (var drop : client.level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(6, 2, 6))) {
+			double d = player.distanceToSqr(drop);
+			if (drop.isAlive() && d < distance) {
+				closest = drop;
+				distance = d;
+			}
+		}
+		if (closest == null) return null;
+		var stack = closest.getItem();
+		return item(Action.PICKUP, stack, stack.getCount());
 	}
 
 	public static Event item(Action action, ItemStack stack, int count) {
@@ -114,6 +167,30 @@ public final class ObjectEvents {
 			water = contents.is(Potions.WATER);
 		}
 		return new Event(action, "item/" + BuiltInRegistries.ITEM.getKey(stack.getItem()), count, water);
+	}
+
+	public static Event crafted(ItemStack output, CraftingContainer grid) {
+		var event = item(Action.CRAFT, output, output.getCount());
+		if (event == null || event.count() != 1 || !output.is(ItemTags.PICKAXES)) return event;
+		var material = switch (event.object()) {
+			case "item/minecraft:wooden_pickaxe" -> ItemTags.WOODEN_TOOL_MATERIALS;
+			case "item/minecraft:stone_pickaxe" -> ItemTags.STONE_TOOL_MATERIALS;
+			case "item/minecraft:copper_pickaxe" -> ItemTags.COPPER_TOOL_MATERIALS;
+			case "item/minecraft:iron_pickaxe" -> ItemTags.IRON_TOOL_MATERIALS;
+			case "item/minecraft:golden_pickaxe" -> ItemTags.GOLD_TOOL_MATERIALS;
+			case "item/minecraft:diamond_pickaxe" -> ItemTags.DIAMOND_TOOL_MATERIALS;
+			default -> null;
+		};
+		if (material == null) return event;
+		int head = 0, handle = 0;
+		for (var input : grid.getItems()) {
+			if (input.isEmpty()) continue;
+			if (input.is(Items.STICK)) handle++;
+			else if (input.is(material)) head++;
+			else return event;
+		}
+		// Repairing two worn tools also yields a pickaxe but consumes no stone/wood/etc.
+		return head == 3 && handle == 2 ? event.withCraftMaterial() : event;
 	}
 
 	static Event inventory(Inventory inventory, ItemStack held) {
@@ -130,6 +207,29 @@ public final class ObjectEvents {
 	public static Event block(Action action, BlockState state) {
 		if (state.isAir()) return null;
 		return new Event(action, "block/" + BuiltInRegistries.BLOCK.getKey(state.getBlock()), 1);
+	}
+
+	static Event pointedObject(Minecraft client) {
+		// Vanilla picking skips loose item entities. Trace only up to the nearest
+		// solid hit or living target so an item behind it cannot win.
+		var eye = client.player.getEyePosition();
+		double reach = client.player.blockInteractionRange();
+		var hit = client.hitResult;
+		if (hit != null && hit.getType() != HitResult.Type.MISS)
+			reach = Math.min(reach, eye.distanceTo(hit.getLocation()));
+		var end = eye.add(client.player.getLookAngle().scale(reach));
+		ItemEntity nearest = null;
+		double distance = reach * reach;
+		for (var drop : client.level.getEntitiesOfClass(ItemEntity.class,
+				new net.minecraft.world.phys.AABB(eye, end).inflate(.2))) {
+			if (!drop.isAlive() || drop.isInvisible()) continue;
+			var point = drop.getBoundingBox().inflate(.04).clip(eye, end);
+			if (point.isPresent() && point.get().distanceToSqr(eye) < distance) {
+				distance = point.get().distanceToSqr(eye);
+				nearest = drop;
+			}
+		}
+		return nearest == null ? target(client) : item(Action.LOOK, nearest.getItem(), 1);
 	}
 
 	static Event target(Minecraft client) {
