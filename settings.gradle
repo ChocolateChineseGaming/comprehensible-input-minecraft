@@ -1,4 +1,12 @@
 pluginManagement {
+    // Use the same fixed Loom implementation as the published build.
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == 'net.fabricmc.fabric-loom') {
+                useModule("net.fabricmc:fabric-loom:${requested.version}")
+            }
+        }
+    }
 	repositories {
 		maven {
 			name = 'Fabric'

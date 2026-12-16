@@ -1,6 +1,6 @@
 package com.plortinus.comprehensibleinput;
 
-import com.plortinus.comprehensibleinput.SentenceLibrary.Sentence;
+import com.plortinus.comprehensibleinput.VoicePack.Reading;
 import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.*;
@@ -10,10 +10,10 @@ import org.slf4j.LoggerFactory;
 public final class OfflineSpeech {
 	@FunctionalInterface
 	interface Renderer {
-		byte[] render(String voice, String text) throws Exception;
+		byte[] render(String voice, String text, int rate) throws Exception;
 	}
 
-	private record Key(String voice, String text) {}
+	private record Key(String voice, String text, int rate) {}
 	private final SpeechCache cache;
 	private final Renderer renderer;
 	private final Executor io = Executors.newFixedThreadPool(2, Thread.ofPlatform().daemon().name("Mandarin files-", 0).factory());
@@ -22,7 +22,9 @@ public final class OfflineSpeech {
 	private final Map<Key, byte[]> memory = new LinkedHashMap<>(192, 0.75f, true);
 	private final Map<Key, CompletableFuture<byte[]>> active = new HashMap<>();
 
-	public OfflineSpeech(SpeechCache cache) { this(cache, SystemVoices::render); }
+	public OfflineSpeech(SpeechCache cache) {
+		this(cache, SystemVoices::render);
+	}
 
 	OfflineSpeech(SpeechCache cache, Renderer renderer) {
 		this.cache = cache;
@@ -34,31 +36,40 @@ public final class OfflineSpeech {
 		if (memory.size() > 192) memory.remove(memory.keySet().iterator().next());
 	}
 
-	public synchronized CompletableFuture<byte[]> lookup(String voice, String text) {
-		var key = new Key(voice, text);
+	public CompletableFuture<byte[]> lookup(String voice, String text) {
+		return lookup(voice, text, SystemVoices.NORMAL_RATE);
+	}
+
+	public synchronized CompletableFuture<byte[]> lookup(String voice, String text, int rate) {
+		var key = new Key(voice, text, rate);
 		var pcm = memory.get(key);
 		if (pcm != null) return CompletableFuture.completedFuture(pcm);
 		return CompletableFuture.supplyAsync(() -> {
-			byte[] saved = cache.read(voice, text);
+			byte[] saved = cache.read(voice, text, rate);
 			if (saved != null) remember(key, saved);
 			return saved;
 		}, io);
 	}
 
 	public CompletableFuture<byte[]> prepare(String voice, String text) {
-		return lookup(voice, text).thenCompose(pcm -> pcm == null
-				? synthesize(new Key(voice, text), false) : CompletableFuture.completedFuture(pcm));
+		return prepare(voice, text, SystemVoices.NORMAL_RATE);
 	}
 
-	CompletableFuture<List<Sentence>> missing(String voice, List<Sentence> lines) {
+	public CompletableFuture<byte[]> prepare(String voice, String text, int rate) {
+		return lookup(voice, text, rate).thenCompose(pcm -> pcm == null
+				? synthesize(new Key(voice, text, rate), false) : CompletableFuture.completedFuture(pcm));
+	}
+
+	CompletableFuture<List<Reading>> missing(String voice, List<Reading> lines) {
 		return CompletableFuture.supplyAsync(() -> lines.stream()
-				.filter(line -> PackagedSpeech.recording(voice, line.chinese()) == null && cache.read(voice, line.chinese()) == null).toList(), io);
+				.filter(line -> PackagedSpeech.recording(voice, line.chinese(), line.rate()) == null
+						&& cache.read(voice, line.chinese(), line.rate()) == null).toList(), io);
 	}
 
 	// Explicit preparation runs one synthesis at a time, independently of live requests.
-	public CompletableFuture<byte[]> prepareOffline(String voice, Sentence line) {
-		var key = new Key(voice, line.chinese());
-		return CompletableFuture.supplyAsync(() -> cache.read(voice, line.chinese()), io)
+	public CompletableFuture<byte[]> prepareOffline(String voice, Reading line) {
+		var key = new Key(voice, line.chinese(), line.rate());
+		return CompletableFuture.supplyAsync(() -> cache.read(voice, line.chinese(), line.rate()), io)
 				.thenCompose(pcm -> pcm == null ? synthesize(key, true) : CompletableFuture.completedFuture(pcm));
 	}
 
@@ -68,11 +79,11 @@ public final class OfflineSpeech {
 		var future = CompletableFuture.supplyAsync(() -> {
 			try {
 				// Another request could have written the file while this job was waiting.
-				byte[] saved = cache.read(key.voice, key.text);
+				byte[] saved = cache.read(key.voice, key.text, key.rate);
 				if (saved != null) return saved;
-				byte[] pcm = renderer.render(key.voice, key.text);
+				byte[] pcm = renderer.render(key.voice, key.text, key.rate);
 				try {
-					cache.write(key.voice, key.text, pcm);
+					cache.write(key.voice, key.text, pcm, key.rate);
 				} catch (IOException e) {
 					if (offline) throw e;
 					LoggerFactory.getLogger(OfflineSpeech.class).warn("Cannot persist speech, using memory", e);

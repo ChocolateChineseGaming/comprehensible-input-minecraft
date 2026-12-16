@@ -6,7 +6,15 @@ import java.io.*;
 import java.security.*;
 import java.util.*;
 
-public record AnkiCard(Sentence sentence, String voice, String suffix, Audio audio) {
+public record AnkiCard(Sentence sentence, String voice, String suffix, Audio audio, int rate) {
+	public AnkiCard {
+		// Old pending cards have no rate field.
+		if (rate == 0) rate = SystemVoices.NORMAL_RATE;
+	}
+
+	public AnkiCard(Sentence sentence, String voice, String suffix, Audio audio) {
+		this(sentence, voice, suffix, audio, SystemVoices.NORMAL_RATE);
+	}
 	public record Audio(String filename, String base64) {}
 
 	public AnkiCard withAudio(byte[] cached) throws Exception {
@@ -23,7 +31,7 @@ public record AnkiCard(Sentence sentence, String voice, String suffix, Audio aud
 			byte[] pcm = cached;
 			if (pcm == null) {
 				if (!SystemVoices.installed().contains(voice)) throw new IOException("Voice unavailable");
-				pcm = SystemVoices.render(voice, sentence.chinese());
+				pcm = SystemVoices.render(voice, sentence.chinese(), rate);
 			}
 			var bytes = new ByteArrayOutputStream();
 			var format = new AudioFormat(22050, 16, 1, true, false);
@@ -34,7 +42,7 @@ public record AnkiCard(Sentence sentence, String voice, String suffix, Audio aud
 			extension = ".wav";
 		}
 		String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data));
-		return new AnkiCard(sentence, voice, suffix, new Audio("ci_" + hash + extension, Base64.getEncoder().encodeToString(data)));
+		return new AnkiCard(sentence, voice, suffix, new Audio("ci_" + hash + extension, Base64.getEncoder().encodeToString(data)), rate);
 	}
 
 	private static String escape(String text) {
@@ -52,8 +60,9 @@ public record AnkiCard(Sentence sentence, String voice, String suffix, Audio aud
 			ruby.append("<ruby>").append(escape(chars.get(i))).append("<rt>")
 					.append(escape(sentence.pinyin().get(i))).append("</rt></ruby>");
 		}
-		fields.put("Annotated", ruby.append("。").toString());
-		fields.put("English", escape(sentence.english()));
+		fields.put("Annotated", ruby.append(sentence.punctuation()).toString());
+		fields.put("English", escape(sentence.english()) + (sentence.detail() == null ? ""
+				: "<br><small>" + escape(sentence.detail()) + "</small>"));
 		fields.put("Audio", "");
 		fields.put("Action", sentence.action().key());
 		return fields;

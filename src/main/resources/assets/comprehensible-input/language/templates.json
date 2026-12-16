@@ -1,4 +1,68 @@
 {
+  "tame": [
+    ["我驯服了{object}。", "Wǒ xùn fú le", "I tamed {object}."],
+    ["我把{object}驯服了。", "Wǒ bǎ", "I tamed {object}.", "xùn fú le"]
+  ],
+  "store": [
+    ["我放进了{object}。", "Wǒ fàng jìn le", "I put {object} in."],
+    ["我把{object}放进去了。", "Wǒ bǎ", "I put {object} away.", "fàng jìn qù le"]
+  ],
+  "take_out": [
+    ["我拿出了{object}。", "Wǒ ná chū le", "I took {object} out."],
+    ["我把{object}拿出来了。", "Wǒ bǎ", "I took {object} out.", "ná chū lái le"]
+  ],
+  "close_storage": [
+    ["我关上了{object}。", "Wǒ guān shàng le", "I closed {object}."],
+    ["我把{object}关上了。", "Wǒ bǎ", "I closed {object}.", "guān shàng le"]
+  ],
+  "collect_output": [
+    ["我取出了{object}。", "Wǒ qǔ chū le", "I took {object} out."],
+    ["我把{object}取出来了。", "Wǒ bǎ", "I took {object} out.", "qǔ chū lái le"]
+  ],
+  "offhand": [
+    ["我用副手拿{object}。", "Wǒ yòng fù shǒu ná", "I'm holding {object} in my off hand."],
+    ["我把{object}放到了副手。", "Wǒ bǎ", "I put {object} in my off hand.", "fàng dào le fù shǒu"]
+  ],
+  "feed": [
+    ["我喂了{object}。", "Wǒ wèi le", "I fed {object}."],
+    ["我给{object}喂了食物。", "Wǒ gěi", "I fed {object}.", "wèi le shí wù"]
+  ],
+  "defeat": [
+    ["我打败了{object}。", "Wǒ dǎ bài le", "I defeated {object}."],
+    ["我击败了{object}。", "Wǒ jī bài le", "I defeated {object}."]
+  ],
+  "finish_dig": [
+    ["我挖掉了{object}。", "Wǒ wā diào le", "I dug up {object}."],
+    ["我把{object}挖掉了。", "Wǒ bǎ", "I dug up {object}.", "wā diào le"]
+  ],
+  "finish_remove": [
+    ["我拆掉了{object}。", "Wǒ chāi diào le", "I removed {object}."],
+    ["我把{object}拆下来了。", "Wǒ bǎ", "I removed {object}.", "chāi xià lái le"]
+  ],
+  "put_hopper": [
+    ["我放进了{object}。", "Wǒ fàng jìn le", "I put {object} in."],
+    ["我往漏斗里放了{object}。", "Wǒ wǎng lòu dǒu lǐ fàng le", "I put {object} in the hopper."]
+  ],
+  "take_hopper": [
+    ["我拿出了{object}。", "Wǒ ná chū le", "I took {object} out."],
+    ["我从漏斗里拿出了{object}。", "Wǒ cóng lòu dǒu lǐ ná chū le", "I took {object} out of the hopper."]
+  ],
+  "ring_bell": [
+    ["我敲响了钟。","Wǒ qiāo xiǎng le zhōng","I rang the bell."],
+    ["我把钟敲响了。","Wǒ bǎ zhōng qiāo xiǎng le","I rang the bell."]
+  ],
+  "press_button": [
+    ["我按了按钮。","Wǒ àn le àn niǔ","I pressed the button."],
+    ["我按下了按钮。","Wǒ àn xià le àn niǔ","I pressed the button."]
+  ],
+  "pull_lever": [
+    ["我拉了拉杆。","Wǒ lā le lā gǎn","I pulled the lever."],
+    ["我拉动了拉杆。","Wǒ lā dòng le lā gǎn","I pulled the lever."]
+  ],
+  "tune_note": [
+    ["我调了音高。","Wǒ tiáo le yīn gāo","I changed the pitch."],
+    ["我调整了音高。","Wǒ tiáo zhěng le yīn gāo","I adjusted the pitch."]
+  ],
   "look": [
     ["我的准星对着{object}。","Wǒ de zhǔn xīng duì zhe","My crosshair is on {object}."],
     ["我的准星指着{object}。","Wǒ de zhǔn xīng zhǐ zhe","My crosshair points at {object}."]
@@ -31,9 +95,29 @@
     ["我打开了{object}。","Wǒ dǎ kāi le","I opened {object}."],
     ["我把{object}打开了。","Wǒ bǎ","I opened {object}.","dǎ kāi le"]
   ],
+  "open_door": [
+    ["我打开了{object}。","Wǒ dǎ kāi le","I opened {object}."],
+    ["我把{object}打开了。","Wǒ bǎ","I opened {object}.","dǎ kāi le"]
+  ],
+  "close_door": [
+    ["我关上了{object}。","Wǒ guān shàng le","I closed {object}."],
+    ["我把{object}关上了。","Wǒ bǎ","I closed {object}.","guān shàng le"]
+  ],
   "break_block": [
     ["我在破坏{object}。","Wǒ zài pò huài","I'm breaking {object}."],
     ["我正在破坏{object}。","Wǒ zhèng zài pò huài","I'm breaking {object} right now."]
+  ],
+  "clear_grass": [
+    ["我清除了{object}。","Wǒ qīng chú le","I cleared {object}."],
+    ["我把{object}除掉了。","Wǒ bǎ","I cleared {object}.","chú diào le"]
+  ],
+  "pick_flower": [
+    ["我摘了{object}。","Wǒ zhāi le","I picked {object}."],
+    ["我摘下了{object}。","Wǒ zhāi xià le","I picked {object}."]
+  ],
+  "harvest": [
+    ["我收获了{object}。","Wǒ shōu huò le","I harvested {object}."],
+    ["我把{object}收了。","Wǒ bǎ","I harvested {object}.","shōu le"]
   ],
   "drink": [
     ["我在喝{object}。","Wǒ zài hē","I'm drinking {object}."],

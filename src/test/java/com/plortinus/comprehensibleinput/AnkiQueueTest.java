@@ -14,7 +14,13 @@ import static org.junit.jupiter.api.Assertions.*;
 class AnkiQueueTest {
 	private static final Gson JSON = new Gson();
 	private final List<String> calls = new CopyOnWriteArrayList<>();
-	private final AnkiCard card = new AnkiCard(SentenceLibrary.load().actions().get(Action.CHOPPING).get(2), "Yun", "", null);
+	private static AnkiCard bundledExample() {
+		var line = SentenceLibrary.load().actions().get(Action.CHOPPING).get(2);
+		var name = PackagedSpeech.portable() ? PackagedSpeech.PUBLIC_NARRATOR : "Yun";
+		return new AnkiCard(line, name, PackagedSpeech.portable() ? PackagedSpeech.recording(name, line.chinese()) : "", null);
+	}
+
+	private final AnkiCard card = bundledExample();
 	@TempDir Path temp;
 	private HttpServer server;
 	private AnkiQueue queue;
@@ -108,13 +114,41 @@ class AnkiQueueTest {
 		var cache = new SpeechCache(temp.resolve("speech"));
 		var line = new Vocabulary().render(new Vocabulary.Event(Action.PICKUP, "item/minecraft:diamond", 1), 0);
 		cache.write("Test voice", line.chinese(), new byte[22050]);
-		var speech = new OfflineSpeech(cache, (voice, text) -> { throw new AssertionError("Cache was bypassed"); });
+		var speech = new OfflineSpeech(cache, (voice, text, rate) -> { throw new AssertionError("Cache was bypassed"); });
 		queue = new AnkiQueue(temp.resolve("anki.json"), new AnkiConnect(server.getAddress().getPort()), speech);
 		configure();
 		queue.enqueue(new AnkiCard(line, "Test voice", null, null), null);
 		await("added");
 		assertEquals(1, Collections.frequency(calls, "media.store"));
 		assertEquals(line.chinese(), fields.get("Chinese").getAsString());
+	}
+
+	@Test void aGradedReadingKeepsItsRateAndExactNameDuringAnOfflineRetry() throws Exception {
+		var words = new Vocabulary();
+		var event = new Vocabulary.Event(Action.PICKUP, "item/minecraft:oak_log", 1);
+		var line = new LearnerNarration(SentenceLibrary.load(), words)
+				.event(event, LearningLevel.BEGINNER, words.render(event, 0));
+		int rate = LearningLevel.BEGINNER.speechRate;
+		var cache = new SpeechCache(temp.resolve("graded-speech"));
+		cache.write("Test voice", line.chinese(), new byte[22050], rate);
+		var speech = new OfflineSpeech(cache, (v, s, r) -> { throw new AssertionError("Wrong audio cache key"); });
+		queue = new AnkiQueue(temp.resolve("anki.json"), new AnkiConnect(server.getAddress().getPort()), speech);
+		configure();
+		offline = true;
+		queue.enqueue(new AnkiCard(line, "Test voice", null, null, rate), null);
+		await("offline");
+		restart();
+		var pending = queue.state().pending().getFirst();
+		assertEquals(rate, pending.rate());
+		assertTrue(pending.audio().filename().endsWith(".wav"));
+		offline = false;
+		queue.retry(pending);
+		await("added");
+		assertEquals("我捡到了木头。", fields.get("Chinese").getAsString());
+		assertTrue(fields.get("English").getAsString().contains("橡木原木 · Oak Log"));
+		var old = JSON.toJsonTree(card).getAsJsonObject();
+		old.remove("rate");
+		assertEquals(SystemVoices.NORMAL_RATE, JSON.fromJson(old, AnkiCard.class).rate());
 	}
 
 	@Test void lostReplyDoesNotDuplicateNoteOrMedia() throws Exception {

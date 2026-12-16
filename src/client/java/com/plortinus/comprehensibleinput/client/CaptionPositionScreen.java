@@ -4,21 +4,22 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 final class CaptionPositionScreen extends Screen {
 	private final Screen parent;
 	private final ActionCaption caption;
-	private final ActionCaption preview = new ActionCaption();
+	private final ActionCaption preview;
 	private boolean failed;
 
 	CaptionPositionScreen(ComprehensibleInputClient mod, Screen parent) {
 		super(Component.translatable("comprehensible-input.position"));
 		this.parent = parent;
 		caption = mod.caption;
+		preview = new ActionCaption(mod.learning);
 		preview.position = caption.position;
-		preview.show(mod.recent.isEmpty() ? mod.previewLine : mod.recent.getFirst().sentence());
+		var current = mod.currentOrLatest();
+		preview.show(current == null ? mod.narration.sample(mod.learning.level()) : current.sentence());
 	}
 
 	@Override
@@ -36,9 +37,9 @@ final class CaptionPositionScreen extends Screen {
 				rebuildWidgets();
 			}).bounds(left + pos.column * 97, y + (pos.bottom ? 39 : 16), 94, 20).build());
 		}
-		addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose())
+		addRenderableWidget(Button.builder(Component.translatable("comprehensible-input.cancel"), b -> onClose())
 				.bounds(left, y + 63, 142, 20).build());
-		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> {
+		addRenderableWidget(Button.builder(Component.translatable("comprehensible-input.done"), b -> {
 			if (preview.position.save()) {
 				caption.position = preview.position;
 				onClose();

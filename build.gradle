@@ -39,9 +39,34 @@ test {
 	useJUnitPlatform()
 }
 
+// A public source snapshot contains no personal audio. Only the files explicitly
+// prepared by tools/release/package.py may supply its sound events and clips.
+// The Serena build and the archived beta must never share staged audio or a version.
+def serena = providers.gradleProperty("serena").map { it.toBoolean() }.getOrElse(false)
+def portable = serena || providers.gradleProperty("portable").map { it.toBoolean() }.getOrElse(false)
+def portableResources = serena ? "serena/resources" : "portable-resources"
+if (serena) {
+	version = "1.0.0-serena.7"
+	test {
+		systemProperty "comprehensibleInput.testSerena", "true"
+	}
+}
+if (portable) {
+	sourceSets.main.resources.exclude("assets/comprehensible-input/sounds/**",
+			"assets/comprehensible-input/sounds.json")
+}
+
 processResources {
 	def version = project.version
 	inputs.property "version", version
+	// The game and the vocabulary review use the same checked names and readings.
+	if (portable) {
+		from(layout.buildDirectory.dir(portableResources))
+	} else {
+		from("docs/learning/object-levels.json") {
+			into "assets/comprehensible-input/language"
+		}
+	}
 
 	filesMatching("fabric.mod.json") {
 		expand "version": version
@@ -65,6 +90,13 @@ java {
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
+
+	if (portable) {
+		def pack = layout.buildDirectory.file("${portableResources}/assets/comprehensible-input/offline.json")
+		doFirst {
+			if (!pack.get().asFile.exists()) throw new GradleException("Prepare the portable voice pack first. See tools/release/README.md.")
+		}
+	}
 
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
@@ -102,7 +134,7 @@ if (providers.gradleProperty("clientTests").isPresent()) {
 	if (providers.gradleProperty("offlineTest").isPresent()) {
 		tasks.named("processGametestResources") {
 			from(zipTree(file("build/libs/comprehensible-input-${project.version}-offline.jar"))) {
-				include "assets/comprehensible-input/offline.json", "assets/comprehensible-input/sounds/pack_*.ogg",
+				include "assets/comprehensible-input/offline*.json", "assets/comprehensible-input/sounds/pack_*.ogg",
 						"assets/comprehensible-input/sounds.json"
 			}
 		}
@@ -115,4 +147,10 @@ tasks.register("voiceManifest", JavaExec) {
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = "com.plortinus.comprehensibleinput.VoicePackTool"
 	if (providers.gradleProperty("prepareVoices").isPresent()) args "prepare"
+}
+
+tasks.register("releaseReadings", JavaExec) {
+	dependsOn testClasses
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = "com.plortinus.comprehensibleinput.ReleaseReadings"
 }

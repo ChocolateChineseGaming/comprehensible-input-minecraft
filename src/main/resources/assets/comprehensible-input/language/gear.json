@@ -23,15 +23,15 @@
   "wear_head": {
     "kind": "item", "targets": "chainmail_helmet copper_helmet diamond_helmet golden_helmet iron_helmet leather_helmet netherite_helmet turtle_helmet",
     "lines": [
-      ["我戴着{object}。", "Wǒ dài zhe", "I'm wearing {object}."],
-      ["我头上戴着{object}。", "Wǒ tóu shang dài zhe", "I'm wearing {object} on my head."]
+      ["我戴上了{object}。", "Wǒ dài shàng le", "I put on {object}."],
+      ["我把{object}戴上了。", "Wǒ bǎ", "I put on {object}.", "dài shàng le"]
     ]
   },
   "wear_armor": {
     "kind": "item", "targets": "chainmail_boots chainmail_chestplate chainmail_leggings copper_boots copper_chestplate copper_leggings diamond_boots diamond_chestplate diamond_leggings golden_boots golden_chestplate golden_leggings iron_boots iron_chestplate iron_leggings leather_boots leather_chestplate leather_leggings netherite_boots netherite_chestplate netherite_leggings elytra",
     "lines": [
-      ["我穿着{object}。", "Wǒ chuān zhe", "I'm wearing {object}."],
-      ["我现在穿着{object}。", "Wǒ xiàn zài chuān zhe", "I'm wearing {object} now."]
+      ["我穿上了{object}。", "Wǒ chuān shàng le", "I put on {object}."],
+      ["我把{object}穿上了。", "Wǒ bǎ", "I put on {object}.", "chuān shàng le"]
     ]
   },
   "strike": {
@@ -42,7 +42,12 @@
     ]
   },
   "attack": {
-    "kind": "entity", "targets": "cow pig chicken sheep horse wolf cat rabbit villager zombie skeleton spider creeper enderman bee iron_golem bat salmon cod player drowned husk witch slime pillager cave_spider phantom blaze ghast zombified_piglin piglin magma_cube warden wither ender_dragon",
+    "kind": "entity", "targets": "allay armadillo armor_stand axolotl bat bee blaze bogged breeze camel camel_husk cat cave_spider chicken cod copper_golem cow creaking creeper dolphin donkey drowned elder_guardian ender_dragon enderman endermite evoker fox frog frostbite ghast giant glow_squid goat guardian happy_ghast hoglin horse husk illusioner iron_golem llama magma_cube mannequin mooshroom mule nautilus ocelot panda parched parrot phantom pig piglin piglin_brute pillager player polar_bear pufferfish rabbit ravager salmon sheep shulker silverfish skeleton skeleton_horse slime sniffer snow_golem spider squid stray strider sulfur_cube tadpole trader_llama tropical_fish turtle vex villager vindicator wandering_trader warden witch wither wither_skeleton wolf zoglin zombie zombie_horse zombie_nautilus zombie_villager zombified_piglin",
+    "offlineTargets": "cow pig chicken sheep horse wolf cat rabbit villager zombie skeleton spider creeper enderman bee iron_golem bat salmon cod player drowned husk witch slime pillager cave_spider phantom blaze ghast zombified_piglin piglin magma_cube warden wither ender_dragon",
+    "withTool": [
+      ["我用{tool}攻击了{object}。", "Wǒ yòng {tool} gōng jī le", "I attacked {object} with {tool}."],
+      ["我拿{tool}攻击了{object}。", "Wǒ ná {tool} gōng jī le", "I attacked {object} with {tool}."]
+    ],
     "lines": [
       ["我向{object}发起了攻击。", "Wǒ xiàng", "I launched an attack on {object}.", "fā qǐ le gōng jī"],
       ["我攻击了{object}。", "Wǒ gōng jī le", "I attacked {object}."]

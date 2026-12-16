@@ -75,8 +75,102 @@ class ActionSessionTest {
 	}
 
 	@Test
+	void quietMovementKeepsItsOwnThresholdWithoutReservingTimeForSpeech() {
+		session.reading(true);
+		for (int i = 0; i < 29; i++) assertFalse(session.tick(Action.WALK, null, true));
+		assertTrue(session.tick(Action.WALK, null, true));
+		session.reading(false);
+		for (int i = 0; i < 120; i++) assertFalse(session.tick(Action.WALK, null, true));
+		assertTrue(session.tick(Action.JUMP, null, true));
+		for (int i = 0; i < 4; i++) assertFalse(session.tick(Action.CLIMB_LADDER));
+		assertTrue(session.tick(Action.CLIMB_LADDER));
+	}
+
+	@Test
+	void quietMovementDuringAPromptDoesNotImmediatelyRepeatItself() {
+		startChopping();
+		session.reading(true);
+		assertTrue(session.tick(Action.JUMP, null, true));
+		assertTrue(session.instant(new Vocabulary.Event(Action.PICKUP, "item/minecraft:stick", 1), true));
+		session.reading(false);
+		assertFalse(session.tick(Action.JUMP, null, true));
+		assertTrue(session.instant(new Vocabulary.Event(Action.PICKUP, "item/minecraft:stick", 1), true));
+	}
+
+	@Test
+	void onlyAStillObservedTargetCanSpeakAsReadingEnds() {
+		session.reading(true);
+		assertFalse(session.tick(Action.BREAK_BLOCK, "oak_log"));
+		assertTrue(session.tick(Action.BREAK_BLOCK, "oak_log"));
+		for (int i = 0; i < 20; i++) assertFalse(session.tick(Action.BREAK_BLOCK, "oak_log"));
+		session.reading(false);
+		assertTrue(session.tick(Action.BREAK_BLOCK, "oak_log"));
+		assertFalse(session.tick(Action.BREAK_BLOCK, "oak_log"));
+		session.reading(true);
+		assertFalse(session.tick(Action.BREAK_BLOCK, "stone"));
+		assertTrue(session.tick(Action.BREAK_BLOCK, "stone"));
+		assertFalse(session.tick(null));
+		session.reading(false);
+		assertFalse(session.tick(null));
+		assertFalse(session.tick(Action.BREAK_BLOCK, "stone"));
+		assertTrue(session.tick(Action.BREAK_BLOCK, "stone"));
+		session.reading(true);
+		assertFalse(session.tick(Action.BREAK_BLOCK, "chest"));
+		assertTrue(session.tick(Action.BREAK_BLOCK, "chest"));
+		session.reading(false);
+		assertFalse(session.tick(Action.BREAK_BLOCK, "barrel"));
+		assertTrue(session.tick(Action.BREAK_BLOCK, "barrel"));
+	}
+
+	@Test
+	void aHeldActionThatTookOverDoesNotCreateAnotherOccurrenceAtTheEndOfReading() {
+		session.reading(true);
+		startChopping();
+		session.presented(Action.CHOPPING, new Vocabulary.Event(Action.BREAK_BLOCK, "block/minecraft:oak_log", 1));
+		expectSilence(true, 100);
+		session.reading(false);
+		expectSilence(true, 20);
+		session.reading(true);
+		String key = "block/minecraft:glass";
+		assertFalse(session.tick(Action.BREAK_BLOCK, key));
+		assertTrue(session.tick(Action.BREAK_BLOCK, key));
+		session.presented(Action.BREAK_BLOCK, new Vocabulary.Event(Action.BREAK_BLOCK, key, 1));
+		session.reading(false);
+		assertFalse(session.tick(Action.BREAK_BLOCK, key));
+	}
+
+	@Test
+	void aQuietBurstCannotMuteARealEventJustAfterReading() {
+		var event = new Vocabulary.Event(Action.PICKUP, "item/minecraft:wheat_seeds", 1);
+		session.reading(true);
+		assertTrue(session.instant(event, true));
+		session.tick(null);
+		assertFalse(session.instant(event, true));
+		session.reading(false);
+		assertTrue(session.instant(event, true));
+		assertFalse(session.instant(event, true));
+	}
+
+	@Test
+	void rapidInstantActionsCanBeRecognizedAgainWithoutAStop() {
+		var block = new Vocabulary.Event(Action.PLACE, "block/minecraft:dirt", 1);
+		assertTrue(session.instant(block, true));
+		for (int i = 1; i < 30; i++) {
+			session.tick(null);
+			assertFalse(session.instant(block, true));
+		}
+		session.tick(null);
+		assertTrue(session.instant(block, true));
+	}
+
+	@Test
 	void aFewStepsAreSilent() {
 		for (int i = 0; i < 19; i++) assertFalse(session.tick(Action.SPRINT));
 		assertFalse(session.tick(null));
+		for (int i = 0; i < 29; i++) assertFalse(session.tick(Action.WALK));
+		assertFalse(session.tick(null));
+		for (int i = 0; i < 5; i++) assertFalse(session.tick(Action.CROUCH));
+		assertFalse(session.tick(null));
+		assertTrue(session.tick(Action.JUMP));
 	}
 }

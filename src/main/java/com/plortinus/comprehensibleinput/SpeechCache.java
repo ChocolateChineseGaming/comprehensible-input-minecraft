@@ -22,11 +22,19 @@ public final class SpeechCache {
 	}
 
 	Path file(String voice, String text) {
-		return root.resolve(hash(voice)).resolve(hash("say-150-22050-v1\n" + text) + ".wav");
+		return file(voice, text, SystemVoices.NORMAL_RATE);
+	}
+
+	Path file(String voice, String text, int rate) {
+		return root.resolve(hash(voice)).resolve(hash("say-" + rate + "-22050-v1\n" + text) + ".wav");
 	}
 
 	public byte[] read(String voice, String text) {
-		var path = file(voice, text);
+		return read(voice, text, SystemVoices.NORMAL_RATE);
+	}
+
+	byte[] read(String voice, String text, int rate) {
+		var path = file(voice, text, rate);
 		try {
 			if (!Files.isRegularFile(path) || Files.size(path) > 2_000_000) return null;
 			try (var audio = AudioSystem.getAudioInputStream(path.toFile())) {
@@ -40,8 +48,12 @@ public final class SpeechCache {
 	}
 
 	public void write(String voice, String text, byte[] pcm) throws IOException {
+		write(voice, text, pcm, SystemVoices.NORMAL_RATE);
+	}
+
+	void write(String voice, String text, byte[] pcm, int rate) throws IOException {
 		if (pcm.length < 4410 || pcm.length % 2 != 0) throw new IOException("Incomplete voice recording");
-		var path = file(voice, text);
+		var path = file(voice, text, rate);
 		Files.createDirectories(path.getParent());
 		var temp = Files.createTempFile(path.getParent(), "clip-", ".tmp");
 		try {

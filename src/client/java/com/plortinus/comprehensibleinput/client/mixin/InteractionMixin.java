@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,6 +23,7 @@ abstract class InteractionMixin {
 	// This is an attack request against an entity. It proves neither contact nor damage.
 	@Inject(method = "attack", at = @At("HEAD"))
 	private void attackRequested(Player player, Entity target, CallbackInfo ci) {
+		if (target instanceof EnderDragonPart part) target = part.parentMob;
 		if (player != Minecraft.getInstance().player || player.isSpectator() || !(target instanceof LivingEntity)) return;
 		var held = ObjectEvents.item(Action.STRIKE, player.getMainHandItem(), 1);
 		var entity = new Event(Action.ATTACK, "entity/" + BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()), 1);

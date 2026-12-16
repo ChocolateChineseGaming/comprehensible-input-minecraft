@@ -1,5 +1,6 @@
 package com.plortinus.comprehensibleinput.client;
 
+import com.plortinus.comprehensibleinput.AnkiCard;
 import com.plortinus.comprehensibleinput.PackagedSpeech;
 import com.plortinus.comprehensibleinput.SentenceLibrary.Sentence;
 import com.plortinus.comprehensibleinput.SystemVoices;
@@ -13,15 +14,25 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-record Voice(String name, String bundledSuffix) {
+record Voice(String name, String bundledSuffix, int rate) {
+	Voice(String name, String bundledSuffix) { this(name, bundledSuffix, SystemVoices.NORMAL_RATE); }
+
+	Voice(AnkiCard card) { this(card.voice(), card.suffix(), card.rate()); }
+
 	private static final Logger LOGGER = LoggerFactory.getLogger(Voice.class);
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("comprehensible-input-voice.txt");
-	static final List<Voice> FALLBACK = List.of(new Voice("Yun (Premium)", ""),
+	static final boolean PORTABLE = PackagedSpeech.portable();
+	static final List<Voice> FALLBACK = PORTABLE ? List.of(new Voice(PackagedSpeech.PUBLIC_NARRATOR, null))
+			: List.of(new Voice(SystemVoices.DEFAULT_VOICE, ""),
 			new Voice("Binbin (Enhanced)", "_binbin"), new Voice("Tingting", "_tingting"));
 
 	static CompletableFuture<List<Voice>> discover() {
 		return CompletableFuture.supplyAsync(() -> {
 			try {
+				// Only the first installed Mandarin voice is used for missing recordings.
+				// Do not expose it in the packaged narrator's menu or change the selection.
+				if (PORTABLE) return SystemVoices.installed().stream().limit(1)
+						.map(name -> new Voice(name, null)).toList();
 				// Reuse existing recordings for matching voices instead of spawning a process per sentence.
 				return SystemVoices.installed().stream().map(name -> FALLBACK.stream()
 						.filter(v -> v.name.equals(name)).findFirst().orElseGet(() -> new Voice(name, null))).toList();
@@ -33,9 +44,14 @@ record Voice(String name, String bundledSuffix) {
 	}
 
 	Voice forLine(Sentence line) {
+		if (rate != SystemVoices.NORMAL_RATE) return this;
 		String asset = PackagedSpeech.recording(name, line.chinese());
 		if (asset != null) return new Voice(name, asset);
-		return line.action().generated ? new Voice(name, null) : this;
+		return line.coreAudio() ? this : new Voice(name, null);
+	}
+
+	Voice atRate(Sentence line, int requestedRate) {
+		return new Voice(name, PackagedSpeech.recording(name, line.chinese(), requestedRate), requestedRate);
 	}
 
 	static Voice load(List<Voice> voices) {
@@ -43,7 +59,7 @@ record Voice(String name, String bundledSuffix) {
 			try {
 				String value = Files.readString(FILE).strip();
 				String saved = switch (value) {
-					case "yun" -> "Yun (Premium)";
+					case "yun" -> SystemVoices.DEFAULT_VOICE;
 					case "binbin" -> "Binbin (Enhanced)";
 					case "tingting" -> "Tingting";
 					default -> value;
@@ -55,7 +71,10 @@ record Voice(String name, String bundledSuffix) {
 				LOGGER.warn("Could not read voice preference", e);
 			}
 		}
-		return voices.getFirst();
+		// On a Mac without the Yun system voice, the complete offline narrator
+		// can appear after the installed voices. Prefer it on a fresh profile.
+		return voices.stream().filter(v -> v.name.equals(SystemVoices.DEFAULT_VOICE))
+				.findFirst().orElseGet(voices::getFirst);
 	}
 
 	boolean save() {

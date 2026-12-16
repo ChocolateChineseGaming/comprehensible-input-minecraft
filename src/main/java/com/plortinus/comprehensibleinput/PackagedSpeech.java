@@ -7,12 +7,16 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Set;
 
-// Optional, personal offline JAR. Identical Mandarin text shares one sound event per voice.
+// Offline narration. Identical text shares one sound event per voice and rate.
 public final class PackagedSpeech {
-	private static final Map<String, Map<String, String>> PACKS = load();
+	public static final String PUBLIC_NARRATOR = "Mandarin (Offline)";
+	private static final Map<String, Map<String, String>> PACKS = load(SystemVoices.NORMAL_RATE);
+	private static final Map<String, Map<String, String>> BEGINNER = load(LearningLevel.BEGINNER.speechRate);
+	private static final Map<String, Map<String, String>> INTERMEDIATE = load(LearningLevel.INTERMEDIATE.speechRate);
 
-	private static Map<String, Map<String, String>> load() {
-		var stream = PackagedSpeech.class.getResourceAsStream("/assets/comprehensible-input/offline.json");
+	private static Map<String, Map<String, String>> load(int rate) {
+		String file = rate == SystemVoices.NORMAL_RATE ? "offline.json" : "offline-" + rate + ".json";
+		var stream = PackagedSpeech.class.getResourceAsStream("/assets/comprehensible-input/" + file);
 		if (stream == null) return Map.of();
 		try (var reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
 			return new Gson().fromJson(reader, new TypeToken<Map<String, Map<String, String>>>() {});
@@ -23,8 +27,28 @@ public final class PackagedSpeech {
 
 	public static Set<String> voices() { return PACKS.keySet(); }
 
+	public static boolean portable() { return PACKS.containsKey(PUBLIC_NARRATOR); }
+
 	public static String recording(String voice, String text) {
-		return PACKS.getOrDefault(voice, Map.of()).get(text);
+		return recording(voice, text, SystemVoices.NORMAL_RATE);
+	}
+
+	public static String recording(String voice, String text, int rate) {
+		if (rate == LearningLevel.BEGINNER.speechRate) return BEGINNER.getOrDefault(voice, Map.of()).get(text);
+		if (rate == LearningLevel.INTERMEDIATE.speechRate) return INTERMEDIATE.getOrDefault(voice, Map.of()).get(text);
+		return rate == SystemVoices.NORMAL_RATE ? PACKS.getOrDefault(voice, Map.of()).get(text) : null;
+	}
+
+	/** Offer a newly recorded line on demand without rewriting a silent occurrence in History. */
+	public static AnkiCard forHistory(AnkiCard card, LearningLevel level) {
+		if (!portable() || !card.voice().isEmpty() || card.audio() != null || card.suffix() != null) return card;
+		// Old text-only entries lost the requested rate. Never substitute a different sentence.
+		for (int rate : new int[]{level.speechRate, card.rate(), LearningLevel.BEGINNER.speechRate,
+				LearningLevel.INTERMEDIATE.speechRate, SystemVoices.NORMAL_RATE}) {
+			String asset = recording(PUBLIC_NARRATOR, card.sentence().chinese(), rate);
+			if (asset != null) return new AnkiCard(card.sentence(), PUBLIC_NARRATOR, asset, null, rate);
+		}
+		return card;
 	}
 
 	public static String soundId(String sentenceId, String suffix) {

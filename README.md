@@ -1,175 +1,154 @@
-# Comprehensible Input
+# Mandarin Immersion
 
-A client-side Fabric mod for Minecraft Java 26.4. The mod combines 42 core activity groups, 21 tool, equipment and combat groups, and 18 environment and player states with a dictionary of 3,160 vanilla registry entries. It speaks Mandarin and shows a three-line caption at the top center of the screen for three seconds by default.
+<img src="src/main/resources/assets/comprehensible-input/icon.png" align="right" width="88" height="88" alt="Mandarin Immersion, an orange speech bubble with the character 中">
 
-| Wǒ | zài | yòng | fǔ | tou | kǎn | yuán | mù |
-|:--:|:---:|:----:|:--:|:---:|:---:|:----:|:--:|
-| 我 | 在 | 用 | 斧 | 头 | 砍 | 原 | 木。 |
+By **Chocolate Chinese Gaming** · [Support on Patreon](https://patreon.com/ChocolateChineseGaming?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink) · [Watch on YouTube](https://www.youtube.com/@ChocolateChineseCI)
 
-I'm chopping a log with an axe.
+## Learn Chinese with Minecraft · HSK 1–6
 
-Each gold pinyin syllable sits directly above its Chinese character. The English translation is centered underneath. All three lines fade together during the last second.
+You know what you're doing in Minecraft. Now hear how to say it in Mandarin. This client-side Fabric mod pairs short spoken sentences with what you see and do, so you can keep playing without stopping for quizzes.
 
-## Caption position
+| Chop an oak log with an axe | Pick up the dropped log |
+| :---: | :---: |
+| Wǒ zài **kǎn** mù tou | Wǒ **jiǎn dào** le mù tou |
+| 我在**砍**木头。 | 我**捡到**了木头。 |
+| I'm **chopping** wood. | I **picked up** some wood. |
 
-Open **Esc → Mandarin → Caption position** (普通话学习 → 字幕位置). Choose left, center or right along the top or bottom. The preview shows your most recent sentence, or a sample if your history is empty. Bottom positions leave space for the hotbar. Top captions temporarily shift left or shrink to avoid vanilla notifications.
+**Comprehensible Input in action.** Chop from a few blocks away. Let the first caption fade, then walk over the log. You hear **木头** (*wood*) both times. Even if **捡到** is new to you, seeing the log land in your inventory helps you understand the sentence. If you pick it up sooner, find the second line in **K → History → Quiet**.
 
-Choose **Done** to apply the position across worlds and restarts. **Esc** or **Cancel** discards the preview. The setting is stored in `config/comprehensible-input/caption-position.txt`.
+**Inspired by the Direct Method.** Try turning off English under **K → Customize → Translation**. When your hunger bar drops, select an apple in your hotbar and listen for **苹果** (*píng guǒ*). Finish eating it to hear **我吃完苹果了。** The object and the action give you the meaning. Pinyin and English are available independently.
 
-## Time, weather and player condition
+### Choose your HSK level
 
-Press **J** while playing to hear the current in-game time. Tap again within eight seconds to cycle through weather, health, food and time of day. A hint above the hotbar shows the next reading. Unavailable readings are skipped. The shortcut reads live values and keeps the game running.
+**Beginner (HSK 1–3)** uses shorter sentences and slower speech. **Intermediate (HSK 4–6)** adds detail. For the same swing of an axe, compare **我在砍木头。** with **我在用斧头砍木头。** (*I'm chopping wood with an axe.*)
 
-Under **Options → Controls → Key Binds → Mandarin**, change J or assign a separate key to any of the five readings. Individual shortcuts start unbound. These keys work even with automatic announcements off.
+- **Point and listen.** Aim at a block, creature or dropped item and tap **Tab** to hear its name.
+- **Catch a missed line.** Press **Y** to replay the latest line, or find earlier ones in [History](#history-and-anki).
+- **Check a Beginner sentence.** [See HSK levels for grammar and words separately](#review-a-beginner-sentence). A simple pattern can introduce a word from a higher level.
+- **Choose what to review.** Select **Got it** to silence a familiar line and hide its caption. Send a favorite sentence and its audio to [Anki](#connect-once) whenever you like.
 
-**Esc → Mandarin → Environment** (普通话学习 → 环境与状态) still offers the five questions and the automatic narration switch. Values in this menu are sampled when it opens. Both methods show aligned pinyin and English, add the answer to recent sentences and support saving to Anki.
+**Minecraft Java Edition 26.4 · Fabric · Client-side**
 
-| Question | Example | Reading |
-| --- | --- | --- |
-| What time is it? | 现在是下午两点零五分。 | In-game Overworld time, to the minute. Tick 0 is 06:00. |
-| What part of the day is it? | 现在是下午。 | Overworld clock period |
-| What's the weather outside? | 这里正在下雪。 | Precipitation outside at the player's horizontal position |
-| How is my health? | 我的生命值很低。 | Current health compared with maximum health, excluding absorption |
-| How full is my food bar? | 我的饥饿值是满的。 | Food level out of 20, separate from saturation |
+The [Serena build](#offline-mandarin-with-serena) includes 6,794 offline recordings. Try **K → Level → Play example** in a world. Anki is optional.
 
-The display uses 24-hour time. Spoken Mandarin uses the time of day to distinguish morning from afternoon. The seven teaching periods start at 00:00 (凌晨), 05:00 (早上), 09:00 (上午), 12:00 (中午), 13:00 (下午), 18:00 (傍晚) and 19:00 (晚上). The offline edition includes all 24 full hours. Other minutes use local synthesis when available. The other four questions have bundled recordings.
+Upgrading from **Comprehensible Input**? Mandarin Immersion uses the same mod ID and settings. Replace the old mod in your profile and keep only one copy.
 
-Weather uses the biome and precipitation at the surface above a roof or cave, or at the player's altitude when higher. A dry reading means no rain or snow at that location. It makes no claim about sunshine. Clock and weather questions are disabled outside the Overworld. Health and food questions are disabled in Creative and Spectator. Low health means at most 30% of maximum. Low food means 1–6 points. Zero food has its own sentence.
+## Install
 
-**Announce changes** is on by default. It waits for two matching samples about a second apart and gives gameplay captions priority. Automatic reports cover period and weather changes, low or full bars and an empty food bar. They are at least ten seconds apart during play. Switching this off preserves manual questions and saves the choice across restarts.
+Open [Releases](https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases) and choose **1.0.0-serena.7**. Use **one** of these downloads.
 
-## Learn an object
+- **New profile** — Import `mandarin-immersion-1.0.0-serena.7.mrpack` in the Modrinth App. It includes the mod and sets up Fabric for you.
+- **Existing Fabric profile** — Use Minecraft Java Edition **26.4**, Java **25**, Fabric Loader **0.20.1** and Fabric API **0.169.3+26.4**. Place `mandarin-immersion-1.0.0-serena.7.jar` alongside Fabric API in the profile’s `mods` folder. Remove the previous copy of this mod first.
 
-Aim at a block, creature or dropped item, or put an item in your main hand. Open **Esc → Mandarin → Objects**. Choose what your crosshair points at, what you are holding, or what you have in your inventory. The last option counts the selected item type across the inventory. Each selection opens an answer, plays available speech and adds the wording to recent sentences for replay or Anki. Looking around and scrolling the hotbar stay quiet.
+Start a singleplayer world and press **K → Level → Play example** to check the voice. No server mod is required. Some actions, including crafting at a workbench and ringing a bell, need confirmation from the integrated singleplayer server.
 
-| Situation | Example | English |
-| --- | --- | --- |
-| Targeting a cow | 我的准星对着一头牛。 | My crosshair is on a cow. |
-| Counting logs | 我有三块橡木原木。 | I have 3 oak logs. |
-| Counting apples | 我有三个苹果。 | I have 3 apples. |
-| Picking up a diamond | 我捡到了一颗钻石。 | I picked up a diamond. |
-| Finishing a golden apple | 我吃完了一个金苹果。 | I finished eating a golden apple. |
+The optional `SHA256SUMS.txt` lists the checksums for both downloads. GitHub’s source archives are for developers.
 
-The [dictionary](src/main/resources/assets/comprehensible-input/language/objects.json) covers 1,311 blocks, 1,686 items and 163 entity types. Registry kind distinguishes a block from its inventory item. The dictionary uses base names. Water bottles and potions are identified and counted separately. Other component differences, custom names and modded IDs are outside its scope. Some entries such as air cannot be targeted. Numeric inventory answers require a known classifier and a count of 1–99. Other answers omit the number. Pinyin uses dictionary tones, including yī for 一.
+## Learn as you play
 
-The [templates](src/main/resources/assets/comprehensible-input/language/templates.json) also describe placing blocks, picking up items, dropping from the hotbar, taking a crafting result, opening chests, barrels and shulker boxes, and finishing food. Breaking, eating and drinking use the hand-written groups below first and fall back to templates for other known objects. When events overlap, only the latest pending event is shown after menus close. Repeating the same instant event within 1.5 seconds suppresses another caption.
+Start playing with **Beginner**. Press **K** or choose **Esc → Mandarin** to open the same English menu, even when Minecraft runs in Chinese. Rebind shortcuts under **Options → Controls → Key Binds → Mandarin**.
 
-The [classifier audit](docs/classifier-audit.md) explains why logs use 块, sticks use 根 and potted saplings use 盆. Ongoing breaking, eating and drinking omit the Mandarin count.
-
-## Tools, equipment and combat
-
-The [gear library](src/main/resources/assets/comprehensible-input/language/gear.json) pairs each observation with compatible vanilla IDs, Mandarin paraphrases, aligned pinyin and English. Tool-specific lines take priority over generic breaking lines when the block matches. Holding a tool or looking at a creature stays quiet.
-
-| Observed in play | Example |
+| I want to… | From the Mandarin menu |
 | --- | --- |
-| Mining iron ore with a pickaxe | 我在用镐挖铁矿石。 |
-| Digging sand with a shovel | 我在用锹挖沙子。 |
-| Cutting oak leaves with shears | 我在用剪刀剪橡树树叶。 |
-| Newly worn helmet or boots | 我戴着铁头盔。 / 我穿着铁靴子。 |
-| Attack request against a living entity with an iron sword | 我用铁剑发起了攻击。 |
-| Shield in active blocking state | 我正举着盾牌。 |
-| Shield actually reduces damage | 我用盾牌挡住了伤害。 |
-| Drawing a bow, then shooting | 我在拉弓。 / 我用弓射出了一支箭。 |
+| Hear this word or sentence again | **Replay** |
+| Stop automatic prompts for this word or sentence | **Got it**. **Resume** brings it back. |
+| Hear a line that was cut short | **History → Interrupted → Replay** |
+| Find an action that stayed silent | **History → Quiet** |
+| Ask about an item, the weather or my health | **Items & World** |
+| Switch difficulty or listen to examples | **Level** |
+| Change captions, voice, timing, world updates or Anki | **Customize** |
 
-An attack never implies a hit or a kill. The mod also recognizes loading a crossbow, raising a trident, using a spyglass, blowing a goat horn and brushing. The initial armor snapshot and durability changes stay quiet. For attacks without a recognized melee item, the mod names the target when the creature is listed.
+**Level** offers **Beginner · HSK 1–3** and **Intermediate · HSK 4–6**. Choose **Compare** on an observed action or in its **History** entry to hear both levels. The comparison uses the object and tool observed at the time, even if you have moved on. It leaves the selected level, history, understood marks and Anki unchanged.
 
-Confirmed shield blocks, shots, shearing sheep, tilling farmland, making paths and stripping bark require the integrated server in singleplayer. These lines stay silent on remote servers. A crossbow shot does not assume a particular projectile.
+Before your first action, **Play example** and **Next example** let you sample eight scenes. They stay available under **Level**. Choose **Classic** there for the original vocabulary, speech speed, paraphrases and three-second timing.
 
-## Evidence required for narration
+Under **Customize**, toggle **Pinyin** and **Translation** independently. Both start on. The preview updates immediately and the in-game caption shrinks to fit the visible lines. Chinese always stays visible.
 
-The [evidence rules](src/main/resources/assets/comprehensible-input/language/evidence.json) map the observed interaction, vanilla registry ID and any required tool to a hand-written group. Paraphrases must describe the same fact, including the same stage of the action. Never add goals, feelings, causes, timing or outcomes without evidence. If a detailed rule fails, use a supported general description or stay silent.
+Use **K → Customize → Voice volume** to adjust the Mandarin narrator from 0% to 100%. Select **Test voice** to hear the result. At 0%, captions and History still work. Minecraft's **Master** and **Voice/Speech** settings also affect the sound.
 
-| Observation | Supported claim |
-| --- | --- |
-| Attack held, active breaking target and tool match the crosshair | Breaking the targeted block. Only a listed axe and log allow the axe sentence. A log alone says nothing about a tree. |
-| Active use and matching item animation | Eating or drinking. A selected item alone only supports a manual lookup. |
-| Food use finishes | Finished eating. Releasing use early gives no completion. |
-| Pickup packet for the local player | Picking up the given item. Mining alone never implies a drop. |
-| Integrated server accepts placement, creates a dropped item, takes a crafting result or opens the corresponding container menu | The completed action. These four captions are suppressed on remote servers because the integrated server hooks are unavailable. |
-| Movement state and measured displacement | The observed movement only. The destination and purpose are unknown. |
+**Tap Tab** while looking at a block, creature or dropped item to see and hear its exact name. With no valid target, the English hint “Aim at a nearby block, mob, or dropped item.” appears even when the game runs in Chinese. A miss does not add a word to History. The card uses the same pinyin and English switches as the hotbar. Long presses leave the player list alone. Tab is a physical shortcut and works in the world, outside menus and chat. It also works in **On demand**. Press **Y** to hear the result again.
 
-## Gameplay sentences
-
-The [sentence library](src/main/resources/assets/comprehensible-input/sentences.json) has 86 activity lines and 36 environment lines. Each new activity selects a random paraphrase from its own group and skips that group's previous wording. Continuous activity is described once. The activity groups describe ongoing actions. Separate events identify completions and pickups.
-
-| Action | Objects or conditions | Example |
+| What the game detected | Beginner | Intermediate |
 | --- | --- | --- |
-| Chopping | Listed logs with a listed axe | 我在用斧头砍原木。 |
-| Mining | Stone, cobblestone, deepslate, obsidian, coal, iron, gold, copper, diamond, redstone, emerald, lapis and nether quartz ores | 我在开采铁矿。 |
-| Digging | Dirt, sand, gravel, clay and snow | 我在挖沙子。 |
-| Eating | Apples, ordinary golden apples, bread, carrots, potatoes, baked potatoes, steak, cooked chicken, melon slices, sweet berries, cooked cod or salmon, cookies | 我正在吃金苹果。 |
-| Drinking | Water bottles, milk buckets, honey bottles and drinkable potions with effects | 我在喝牛奶。 |
-| Movement | Ground sprint, swimming in water, climbing up a ladder | 我在游泳。 |
-| Riding | Moving horses, camels, boats and minecarts | 我在坐矿车。 |
+| Switching to an iron pickaxe | 铁镐 | 铁镐 |
+| Switching to an iron axe | 斧头 | 铁斧 |
+| Swinging a sword at a zombie | 我在砍僵尸。 | 我用剑砍僵尸。 |
+| Swimming below the surface | 我在潜水。 | 我在水下游泳。 |
+| Ringing a village bell | 我敲响了钟。 | 我把钟敲响了。 |
+| Pressing a button | 我按了按钮。 | 我按下了按钮。 |
+| Pulling a lever | 我拉了拉杆。 | 我拉动了拉杆。 |
+| Tuning a note block | 我调了音高。 | 我调整了音高。 |
+| Same item, different target | 我在打这头牛。 | 我用剑攻击了这头牛。 |
+| Chopping an oak log | 我在砍木头。 | 我在用斧头砍木头。 |
+| Picking up an oak log | 我捡到了木头。 | 我把木头捡起来了。 |
+| Picking up white wool | 我捡到了羊毛。 | 我把羊毛捡起来了。 |
+| Opening an oak door by hand | 我打开了门。 | 我把木门打开了。 |
+| Closing the same door | 我关上了门。 | 我把木门关上了。 |
+| Taking four oak planks from the crafting grid | 我做了木板。 | 我把木板做好了。 |
+| Planting wheat seeds | 我种了小麦。 | 我把小麦种下了。 |
+| Picking up loose wheat | 我捡到了小麦。 | 我把小麦捡起来了。 |
+| Picking up a book | 我捡到了一本书。 | 我把书捡起来了。 |
+| Mining deepslate iron ore with a pickaxe | 我在挖铁矿。 | 我在用镐挖铁矿石。 |
+| Mining coal ore with a pickaxe | 我在挖煤。 | 我在用镐挖煤。 |
+| Breaking a crafting table | 我在拆工作台。 | 我正在拆工作台。 |
+| Crafting a stone pickaxe from cobblestone and sticks | 我做了一把石镐。 | 我用石头做了一把镐。 |
+| Making one sandstone block | 我做了一块砂岩。 | 我做了一块砂岩。 |
+| Putting on gold leggings | 我穿上了护腿。 | 我把金护腿穿上了。 |
+| Paddling a boat | 我在划船。 | 我正在划船。 |
+| Wading through shallow water | 我在水里走。 | 我在水里走路。 |
+| Putting oak logs into a chest | 我放进了木头。 | 我把木头放进去了。 |
+| Taking oak logs out of a chest | 我拿出了木头。 | 我把木头拿出来了。 |
+| Adding fuel to a furnace | 我加了燃料。 | 我把燃料放进去了。 |
+| Taking the iron ingot from the furnace | 我取出了铁锭。 | 我把铁锭取出来了。 |
+| Feeding a cow | 我喂了牛。 | 我给牛喂了食物。 |
+| Catching a fish | 我钓到鱼了。 | 我钓到了一条鱼。 |
+| Completing a trade | 我交易成功了。 | 我完成了一笔交易。 |
 
-Breaking and item use require two consecutive ticks. The same action can trigger again after 15 idle ticks. Using an item takes priority over breaking a block, which takes priority over movement. Movement requires sustained motion (5 ticks climbing, 8 riding, 10 swimming or 20 sprinting). It waits for the previous caption to finish and needs four seconds away from that activity to trigger again.
+These are learning targets. Some verbs and game terms are introduced through the scene before their formal HSK level. [Learner templates](src/main/resources/assets/comprehensible-input/language/learner.json) use the [reviewed names](docs/learning/object-levels.json). [Beginner wording](src/main/resources/assets/comprehensible-input/language/beginner.json) favors familiar spoken phrases that clearly match the action. Six syllables for Beginner and nine for Intermediate are guides. Keep 沙子 in 我在挖沙子, the natural short phrase 挖土, and distinguishing properties such as 有毒的. Explicit object queries and counts retain precise names. When a name is shortened, check **Show answer** or the Anki answer for the original term.
 
-To add another paraphrase, keep the same speaker, action, object and ongoing aspect. Each entry needs a globally unique, permanent ID, Chinese ending in 。, one pinyin syllable per character excluding punctuation, and an English translation. The first chopping entry doubles as the voice preview. New kinds of actions need a matching [action](src/main/java/com/plortinus/comprehensibleinput/Action.java) and [detector](src/client/java/com/plortinus/comprehensibleinput/client/ActionDetector.java).
+### Review a Beginner sentence
 
-After editing, rebuild and restart. For bundled playback, register matching Ogg files in `sounds.json` using the ID with suffixes `_binbin`, `_tingting`, and no suffix for Yun. Regenerate those files when the Chinese wording changes.
+Press **K → History** and select a Beginner entry, including one in **Interrupted** or **Quiet**. Open **Grammar · HSK 1** (the number varies) to see a grammar point and the words in the original reading. In **我在挖沙子。**, **在** marks an action in progress at HSK 1. **挖** is HSK 6 and **沙子** is HSK 5. Each number refers to that part of the reading. The mod uses the New HSK (2025) syllabus and its own reviewed sentence annotations.
 
-## Recent sentences and Anki
+Single item names have a vocabulary label only. **Game vocabulary** and **Everyday word** identify terms outside the list. **Unlisted** indicates a pronunciation or use with no matching entry. **Not yet rated** covers readings without a reviewed match. The guide respects your pinyin and English preferences. Reading it keeps your marks and Anki queue intact.
 
-After any supported action, open **Esc → Mandarin (普通话学习)**. Select a sentence to replay the voice you heard or reveal character-aligned pinyin and English. History keeps the last 20 distinct sentences until you disconnect. Repeats move to the top. Replay works with Anki off.
+## History and Anki
+
+Open **K → History** or **Esc → Mandarin → History**. Search by Chinese, pinyin with or without tone marks, or English. Try **打开**, **dakai** or **opened**. Select a row to see when it happened, reveal character-aligned pinyin and English, compare both levels for a captured event, or save to Anki.
+
+- **All** lists recorded occurrences, newest first. Gold timestamps indicate an early switch. Hover over the sentence for its date and status.
+- **Interrupted** includes both **Voice interrupted** and **Card replaced early**. Press **Replay** on the row to hear the full original sentence from the beginning with its saved voice and speed, when available.
+- **Quiet** shows recognized actions that received no automatic prompt, including repeats. Sentences already marked **Got it** are skipped entirely during automatic play.
+
+Looking up or replaying an entry leaves its position and learning status unchanged. No confirmation or Anki connection is needed. The mod keeps up to **500 recent occurrences** across worlds and restarts in `config/comprehensible-input/action-log.jsonl`. A local writer appends changes and periodically compacts the file. The log stores timestamps, text, voice settings and observed action details. Audio stays in the speech cache. Earlier sessions from before this feature cannot be recovered. To clear this history, close the game and remove only that file.
 
 ### Connect once
 
 1. Open Anki Desktop with the profile you want. Install [AnkiConnect](https://ankiweb.net/shared/info/2055492159) if needed and restart Anki. This integration requires [API v1](https://github.com/FooSoft/anki-connect/blob/master/API_V1.md) on `127.0.0.1:8765`. For an add-on configured with a key, supply `ANKICONNECT_API_KEY` in the Minecraft launch environment. The mod never stores it in its configuration.
-2. In **Esc → Mandarin → Anki settings**, select **Test connection**. This reads the profile and normal decks. Choose an existing deck with the arrows or select **Create Minecraft::Mandarin**.
+2. In **K → Customize → Anki settings**, select **Test connection**. This reads the profile and normal decks. Choose an existing deck with the arrows or select **Create Minecraft::Mandarin**.
 3. Check the profile and deck, then choose **Finish setup**. This creates the requested deck if needed and creates or reuses the **Minecraft Mandarin v1** note type. An incompatible field layout blocks setup. Existing notes and templates are never edited.
-4. Go back, select a sentence, and press **Add to Anki**. Only this wording is saved. The Action field and tag identify the specific activity, for example `action::mine_iron`. The front has Chinese and audio. The answer has pinyin above each character, English, and audio. The first field is a stable sentence key for duplicate checks across decks in the chosen profile. A check mark means the note was confirmed during this session.
+4. Return to **History**, select a sentence, and press **Add to Anki**. Only this wording is saved. The Action field and tag identify the specific activity, for example `action::mine_iron`. The front has Chinese and audio. The answer has pinyin above each character, English, and audio. The first field is a stable sentence key for duplicate checks across decks in the chosen profile. A check mark means the note was confirmed during this session.
 
 ### Offline and privacy
 
-After setup, saving with Anki closed leaves a request under **Pending**. Reopen Anki with the original profile, select the request and choose **Retry**. Review or discard individual requests before changing destinations. Discarding a request leaves any existing Anki note untouched. **Disable** suspends exports and keeps pending items. Testing a connection is always manual.
+After setup, saving with Anki closed leaves a request under **Customize → Pending saves**. This button only appears while requests are pending. Reopen Anki with the original profile, select the request and choose **Retry**. Review or discard individual requests before changing destinations. Discarding a request leaves any existing Anki note untouched. **Disable** suspends exports and keeps pending items. Testing a connection is always manual.
 
 The mod saves settings and up to 100 pending sentences with audio in `config/comprehensible-input/anki.json`. Treat this local file as private. Completed requests are removed. System voices use WAV and bundled voices use Ogg. If a clip cannot be prepared, restore the voice and retry. The mod sends no game screenshots, chat or world details. Anki manages any subsequent sync and review scheduling.
 
-## Choose a voice
+## Offline Mandarin with Serena
 
-In a world, press **Esc** and choose **Mandarin → Voice** (普通话学习 → 语音). Use the arrows to browse, **Preview** to listen, and click a voice name to select it across worlds and restarts. The check mark shows the active voice. Press **Esc** or **Done** to return to recent sentences. Singleplayer stays paused while you choose a voice.
+The Serena build `1.0.0-serena.7` includes 6,794 prerecorded readings. Beginner and Intermediate have separate recordings for shared words and sentences. The Intermediate pace targets learners entering HSK 4. Faster sentences are slowed down without lowering pitch. Hotbar names keep their own timing.
 
-The standard build includes 122 core sentences each for Yun (Premium), Binbin (Enhanced) and Tingting. On macOS, the picker also discovers Mandarin voices available to `/usr/bin/say`. After installing a voice in System Settings, choose **Refresh voices**. Yun is the default when available. Adjust **Voice/Speech** in Minecraft's sound settings.
+Press **K**, open **Level**, choose **Beginner** or **Intermediate** and select **Play example** to hear Serena. Use **K → Customize → Voice volume** to adjust both recorded and synthesized speech. Install only one version of the mod per profile.
 
-### Offline speech
+When the exact Chinese text has no recording, the mod can use an installed Mandarin voice on macOS. This voice may sound different. The first reading can take a moment and is cached locally for replay. A late reading cannot interrupt a newer caption. **K → History** can also replay an older silent entry. Without a supported system voice, missing recordings still have captions and history. No cloud speech service is used.
 
-For a personal installation, place **only one** build in the mods folder. The `-offline.jar` includes 1,964 complete sentences each for Han (Premium) and Yun (Premium). These cover the core library, tools, armor, combat, common Survival actions, selected objects, crafting, small inventory counts and every full hour. Choose Han or Yun in the picker. **Offline ready** means the selected pack is complete.
+At Beginner and Intermediate the mod can prepare a missing pickup recording for the nearest dropped item within six blocks. Only one such job runs at a time. Walking past can cache a sound locally. The card, playback and History entry require an actual pickup. Muting narration or choosing **On demand** prevents new background pickup requests.
 
-On macOS, choose **Prepare offline** to fill missing recordings for an installed voice. You can return to play while it works. Reopen the picker to see the count or pause. Switching voices pauses preparation. After restarting, choose **Prepare offline** again to continue from saved files. Local WAV files persist under `config/comprehensible-input/speech/`, about 160 MiB per full voice. The development client uses `run/config/comprehensible-input/speech/`.
+See [Serena build instructions](tools/release/README.md#serena) and [credits](tools/release/NOTICE-serena.txt).
 
-Captions appear immediately. When a recording is missing, the mod can play the same Mandarin sentence in an available fallback voice while it prepares your preferred voice for next time. Other sentences, such as a new inventory count or an exact minute, may take longer on first use. A newer reading takes priority and late audio for an old caption is discarded. Replay a missed sentence from **Esc → Mandarin**. Without a recording or a supported system voice, captions, history and text-only Anki export still work.
+## Credits
 
-To rebuild the personal offline edition on a Mac with both Premium voices and FFmpeg installed, run the following from the project root. Only the [gear readings](src/main/resources/assets/comprehensible-input/language/gear.json), curated [Survival selection](src/main/resources/assets/comprehensible-input/language/survival.json) and core library enter the pack.
+The mod code is dedicated to the public domain under CC0 1.0. The adapted learning vocabulary uses CC BY-SA 4.0. See the [credits and sources](tools/release/NOTICE-serena.txt) for the New HSK (2025) vocabulary and synthetic Serena recordings.
 
-```sh
-./gradlew build voiceManifest -PprepareVoices
-python3 tools/package_offline.py
-./gradlew -PclientTests -PofflineTest runClientGameTest
-```
-
-## Try it in Survival
-
-Install Fabric Loader 0.20.1 or later and Fabric API for 26.4. Put the [built mod](build/libs/comprehensible-input-1.0.0.jar) in the client’s mods folder.
-
-1. Look at an oak log. Looking alone should produce no caption.
-2. Hold attack with an empty hand. Expect a general sentence about breaking an oak log. Switch to a wooden axe and start again to hear a sentence about chopping a log with an axe.
-3. Keep chopping through several logs. The voice should play only once and the caption should fade without refreshing, even across brief gaps between blocks.
-4. Stop for at least 15 client ticks (about 0.75 seconds), then chop again. The caption should appear again.
-5. Break stone for a mining sentence. Break planks for a generated sentence.
-6. Hold a golden apple, then start eating. Check for separate eating and finished captions. Try drinking milk next.
-
-Chopping works on listed logs whether placed or naturally generated. Stripped logs use the general breaking template. Instant breaks can be too short to trigger detection.
-
-## Development
-
-Set `JAVA_HOME` to JDK 25. Run `./gradlew build` to test and package the mod, or `./gradlew runClient` to launch a development client.
-
-Run `./gradlew -PclientTests runClientGameTest` with a display to test the pause menu, voice picker, recent sentences, replay and answer preview in a separate singleplayer world. A dedicated equipment test checks helmet and boot changes, an idle shield, active guarding, confirmed damage reduction, an attack, stripping a log, drawing and releasing a bow, tilling and shearing sheep. The main gameplay test compares bare-handed and axe interactions with a placed log, mines iron ore, eats a golden apple, drinks milk and checks the resulting history. It compares the dictionary against the live registries and exercises object lookup, inventory counts, breaking, dropping, placement, opening, pickup and crafting. It checks all five environment questions through both the menu and the in-game shortcut, a change to rain and low health. Review the menu and caption screenshots in `build/run/clientGameTest/screenshots/`.
-
-### Updating the dictionary
-
-The JSON is checked in. Normal builds need no Python or network translation service. To update after changing Minecraft versions, run the client game test first. It writes `build/run/clientGameTest/objects-registry.json` before checking coverage. With `pypinyin==0.55.0` installed, run `python3 tools/generate_vocabulary.py`. The generator reads the English and Simplified Chinese files from the default local Fabric Loom cache. Review the changes, adjust [pronunciation overrides](src/main/resources/assets/comprehensible-input/language/pronunciation_overrides.json) or classifier rules as needed, and regenerate. Update the registry count in VocabularyTest when the version changes. Run `./gradlew build -PclientTests runClientGameTest` to verify.
-
-## License
-
-Code is CC0-1.0. The macOS voice recordings are excluded from this dedication.
+Mandarin Immersion is an independent fan project. Mojang and Microsoft have not approved or endorsed it.

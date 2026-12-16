@@ -1,6 +1,6 @@
 package com.plortinus.comprehensibleinput;
 
-import com.plortinus.comprehensibleinput.SentenceLibrary.Sentence;
+import com.plortinus.comprehensibleinput.VoicePack.Reading;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -9,8 +9,8 @@ public final class PackPreparation {
 	private final OfflineSpeech speech;
 	private final VoicePack pack;
 	private String voice;
-	private List<Sentence> missing = List.of();
-	private CompletableFuture<List<Sentence>> scan;
+	private List<Reading> missing = List.of();
+	private CompletableFuture<List<Reading>> scan;
 	private CompletableFuture<byte[]> pending;
 	private int next, failed;
 	private boolean running;
@@ -36,7 +36,7 @@ public final class PackPreparation {
 		running = false;
 		next = failed = 0;
 		pending = null;
-		scan = speech.missing(name, pack.lines(bundledCore));
+		scan = speech.missing(name, pack.readings(bundledCore));
 	}
 
 	public void start(boolean bundledCore) {

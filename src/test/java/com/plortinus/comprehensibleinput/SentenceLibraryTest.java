@@ -56,7 +56,7 @@ class SentenceLibraryTest {
 	}
 
 	@Test
-	void eachLineHasAlignedCharactersAnActionAndThreeBundledClips() throws Exception {
+	void eachLineHasAlignedCharactersAnActionAndAllBundledClips() throws Exception {
 		String root = "/assets/comprehensible-input/";
 		try (var reader = new InputStreamReader(getClass().getResourceAsStream(root + "sounds.json"))) {
 			var sounds = JsonParser.parseReader(reader).getAsJsonObject();
@@ -64,8 +64,10 @@ class SentenceLibraryTest {
 				for (var sentence : lines) {
 					assertEquals(sentence.chinese(), String.join("", sentence.characters()) + "。");
 					assertEquals(sentence.action().key(), new AnkiCard(sentence, "Yun", "", null).fields().get("Action"));
-					for (String suffix : List.of("", "_binbin", "_tingting")) {
-						String key = sentence.id() + suffix;
+					var keys = PackagedSpeech.portable()
+							? List.of(PackagedSpeech.recording(PackagedSpeech.PUBLIC_NARRATOR, sentence.chinese()))
+							: List.of(sentence.id(), sentence.id() + "_binbin", sentence.id() + "_tingting");
+					for (String key : keys) {
 						assertNotNull(getClass().getResource(root + "sounds/" + key + ".ogg"), key);
 						assertEquals("comprehensible-input:" + key, sounds.getAsJsonObject(key)
 								.getAsJsonArray("sounds").get(0).getAsJsonObject().get("name").getAsString());

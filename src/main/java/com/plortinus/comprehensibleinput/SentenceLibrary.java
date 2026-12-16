@@ -10,14 +10,27 @@ import java.util.*;
 import java.util.random.RandomGenerator;
 
 public record SentenceLibrary(Map<Action, List<Sentence>> actions) {
-	public record Sentence(String id, String chinese, List<String> pinyin, String english, Action action) {
+	public record Sentence(String id, String chinese, List<String> pinyin, String english, Action action, String detail) {
+		public Sentence(String id, String chinese, List<String> pinyin, String english, Action action) {
+			this(id, chinese, pinyin, english, action, null);
+		}
+
+		public boolean coreAudio() { return !action.generated && !id.startsWith("study_"); }
+		private static boolean word(Action action, String id) {
+			return action == Action.HOTBAR || action == Action.LOOK && id.startsWith("name_");
+		}
+
+		public String punctuation() { return word(action, id) ? "" : "。"; }
+
 		public Sentence {
 			// Pending Anki saves made before action groups were introduced were all chopping.
 			if (action == null) action = Action.CHOPPING;
 			pinyin = List.copyOf(pinyin);
-			if (!id.matches("[a-z0-9_]+") || english.isBlank() || !chinese.endsWith("。")
+			boolean word = word(action, id);
+			if (!id.matches("[a-z0-9_]+") || english.isBlank()
+					|| (word ? !chinese.matches("[\\p{IsHan}A-Za-z]+") : !chinese.endsWith("。"))
 					|| pinyin.isEmpty() || pinyin.stream().anyMatch(String::isBlank)
-					|| chinese.codePointCount(0, chinese.length()) != pinyin.size() + 1) {
+					|| chinese.codePointCount(0, chinese.length()) != pinyin.size() + (word ? 0 : 1)) {
 				throw new IllegalArgumentException("Invalid sentence or pinyin alignment: " + id);
 			}
 		}

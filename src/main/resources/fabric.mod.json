@@ -2,8 +2,14 @@
 	"schemaVersion": 1,
 	"id": "comprehensible-input",
 	"version": "${version}",
-	"name": "Comprehensible Input",
-	"description": "Mandarin captions for everyday actions in Minecraft.",
+	"name": "Mandarin Immersion",
+	"description": "Learn Chinese with Minecraft through Comprehensible Input. Hear your actions in Mandarin with offline narration inspired by the Direct Method. HSK 1–6, optional pinyin, English and Anki.",
+	"authors": ["Chocolate Chinese Gaming"],
+	"contact": {
+		"homepage": "https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases",
+		"issues": "https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/issues",
+		"sources": "https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft"
+	},
 	"license": "CC0-1.0",
 	"icon": "assets/comprehensible-input/icon.png",
 	"environment": "client",

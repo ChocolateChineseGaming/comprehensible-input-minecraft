@@ -1,55 +1,64 @@
 package com.plortinus.comprehensibleinput.client;
 
 import com.plortinus.comprehensibleinput.Action;
-import com.plortinus.comprehensibleinput.Vocabulary.Event;
+import com.plortinus.comprehensibleinput.ActionLog;
+import com.plortinus.comprehensibleinput.ActionLog.Filter;
 import com.plortinus.comprehensibleinput.AnkiCard;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import com.plortinus.comprehensibleinput.AnkiConnect;
 import com.plortinus.comprehensibleinput.AnkiQueue;
+import com.plortinus.comprehensibleinput.HskGuide;
+import com.plortinus.comprehensibleinput.Vocabulary.Event;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayDeque;
+import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-final class MandarinScreen extends Screen {
-	private enum View { HISTORY, OBJECTS, ENVIRONMENT, DETAIL, SETUP, PENDING }
-	private final ComprehensibleInputClient mod;
-	private final Screen parent;
+/** History, explicit lookups and Anki share a sentence detail view. */
+final class MandarinScreen extends LearningMenu {
+	enum View { HISTORY, LEARNED, LOOKUP, DETAIL, SETUP, PENDING }
+	private static final int PAGE_SIZE = 5;
+	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.ROOT);
+	private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("MMM d, HH:mm:ss", Locale.ENGLISH);
+	private Filter filter = Filter.ALL;
+	private EditBox search;
+	private String query = "";
+	private ActionLog.Entry selectedEntry;
 	private final AnkiQueue queue;
-	private View view = View.HISTORY;
-	private View detailParent = View.HISTORY;
-	private View returnTo = View.HISTORY;
-	private int page, deckIndex, pendingIndex;
+	private final ArrayDeque<View> previous = new ArrayDeque<>();
+	private View view;
+	private int page, learnedPage, deckIndex, pendingIndex;
 	private boolean answer, confirm, busy, showResult;
 	private AnkiCard selected;
 	private AnkiConnect.Setup choices;
 	private CompletableFuture<byte[]> replay;
 	private String feedback = "";
-	private int left, top;
 
-	MandarinScreen(ComprehensibleInputClient mod, Screen parent) {
-		super(label("mandarin"));
-		this.mod = mod;
-		this.parent = parent;
+	MandarinScreen(ComprehensibleInputClient mod, Screen parent, View initial) {
+		super(mod, parent, switch (initial) {
+			case HISTORY -> "recent";
+			case LOOKUP -> "lookup";
+			case SETUP -> "settings";
+			case PENDING -> "pending";
+			default -> throw new IllegalArgumentException("Invalid entry " + initial);
+		});
+		view = initial;
 		queue = mod.anki;
 	}
 
-	private static Component label(String key, Object... args) {
-		return Component.translatable("comprehensible-input." + key, args);
-	}
-
-	private void text(Component message, int y) {
-		int w = Math.min(width - 16, font.width(message));
-		addRenderableWidget(new StringWidget((width - w) / 2, top + y, w, 14, message, font));
-	}
-
-	private Button button(Component message, int x, int y, int w, Runnable click) {
-		return addRenderableWidget(Button.builder(message, b -> click.run()).bounds(left + x, top + y, w, 20).build());
-	}
-
 	private void show(View next) {
+		if (view != next) previous.push(view);
+		display(next);
+	}
+
+	private void display(View next) {
 		view = next;
 		showResult = false;
 		replay = null;
@@ -67,113 +76,174 @@ final class MandarinScreen extends Screen {
 	}
 
 	@Override
-	protected void init() {
-		left = width / 2 - 144;
-		top = (height - 216) / 2;
+	protected void buildMenu() {
 		switch (view) {
 			case HISTORY -> history();
-			case OBJECTS -> objects();
-			case ENVIRONMENT -> environment();
+			case LEARNED -> understoodList();
+			case LOOKUP -> lookup();
 			case DETAIL -> detail();
 			case SETUP -> setup();
 			case PENDING -> pending();
 		}
-		if (view != View.HISTORY) {
+		if (view == View.DETAIL || view == View.SETUP || view == View.PENDING) {
 			String status = feedback;
 			if (queue.busy() || "disk".equals(queue.message()) || (showResult && feedback.isEmpty())) {
 				status = queue.message();
 			}
 			if (!status.isEmpty()) text(label(status), 174);
 		}
-		if (view == View.HISTORY) {
-			button(label("position"), 0, 196, 99, () -> minecraft.gui.setScreen(new CaptionPositionScreen(mod, this)));
-			button(label("objects"), 103, 196, 56, () -> show(View.OBJECTS));
-			button(label("environment"), 163, 196, 76, () -> show(View.ENVIRONMENT));
-			button(CommonComponents.GUI_BACK, 243, 196, 45, this::onClose);
-		} else {
-			button(CommonComponents.GUI_BACK, 0, 196, 288, this::onClose);
-		}
+		if (view == View.HISTORY && !mod.learning.sentences().isEmpty()) {
+			button(label("learnedList", mod.learning.sentences().size()), 0, FOOTER, HALF, () -> {
+				learnedPage = 0;
+				show(View.LEARNED);
+			});
+			button(label("back"), RIGHT, FOOTER, HALF, this::onClose);
+		} else footer();
 	}
 
 	private void history() {
-		text(label("recent"), 0);
-		var state = queue.state();
-		int pages = Math.max(1, Math.ceilDiv(mod.recent.size(), 5));
+		addRenderableWidget(new StringWidget(left, top, 68, 20, label("recent"), font));
+		if (search == null) {
+			search = new EditBox(font, 214, 18, label("search"));
+			search.setHint(label("search"));
+			search.setMaxLength(80);
+			search.setResponder(value -> {
+				if (query.equals(value)) return;
+				query = value;
+				page = 0;
+				feedback = "";
+				rebuildWidgets();
+				setFocused(search);
+			});
+		}
+		search.setX(left + 73);
+		search.setY(top + 1);
+		addRenderableWidget(search);
+		for (Filter tab : Filter.values()) {
+			String key = "log." + tab.name().toLowerCase(Locale.ROOT);
+			button(choice(label(key), filter == tab), tab.ordinal() * 97, 25, 94, () -> {
+				filter = tab;
+				page = 0;
+				show(View.HISTORY);
+			}).setTooltip(Tooltip.create(label(key + "Hint")));
+		}
+		var entries = mod.history.find(filter, query);
+		int pages = Math.max(1, Math.ceilDiv(entries.size(), PAGE_SIZE));
 		page = Math.min(page, pages - 1);
-		if (mod.recent.isEmpty()) text(label("empty"), 62);
-		for (int i = 0; i < 5 && i + page * 5 < mod.recent.size(); i++) {
-			var entry = mod.recent.get(i + page * 5);
-			String id = entry.sentence().id();
-			String prefix = state.contains(id) ? "… " : queue.saved(id) ? "✓ " : "";
-			button(Component.literal(prefix + entry.sentence().chinese()), 0, 19 + 23 * i, 288, () -> {
-				detailParent = View.HISTORY;
-				selected = entry;
-				answer = false;
-				show(View.DETAIL);
+		if (entries.isEmpty()) text(label(!query.isBlank() ? "noMatches" : switch (filter) {
+			case INTERRUPTED -> "noInterruptions";
+			case QUIET -> "noQuiet";
+			case ALL -> "empty";
+		}), 95);
+		for (int i = 0; i < PAGE_SIZE && page * PAGE_SIZE + i < entries.size(); i++)
+			historyRow(entries.get(page * PAGE_SIZE + i), 50 + 23 * i);
+		if (pages > 1) {
+			button(Component.literal("<"), 0, 167, 30, () -> { page--; show(View.HISTORY); }).active = page > 0;
+			button(Component.literal(">"), 258, 167, 30, () -> { page++; show(View.HISTORY); }).active = page + 1 < pages;
+		}
+		if (mod.history.failed()) text(label("logError"), 170);
+		else if (!feedback.isEmpty()) text(label(feedback), 170);
+		else if (pages > 1) text(Component.literal((page + 1) + " / " + pages), 170);
+		else if (!entries.isEmpty()) text(label(filter == Filter.ALL ? "historyHint" : "replayHint"), 170);
+	}
+
+	private static Component description(ActionLog.Entry entry) {
+		var instant = Instant.ofEpochMilli(entry.time()).atZone(ZoneId.systemDefault());
+		return Component.literal(STAMP.format(instant) + "  ·  ")
+				.append(label("log.status." + entry.status().name().toLowerCase(Locale.ROOT)));
+	}
+
+	private void historyRow(ActionLog.Entry entry, int y) {
+		var card = mod.forHistory(entry.card());
+		var line = card.sentence();
+		var time = Instant.ofEpochMilli(entry.time()).atZone(ZoneId.systemDefault());
+		boolean cut = entry.status() == ActionLog.Status.INTERRUPTED || entry.status() == ActionLog.Status.REPLACED;
+		var stamp = Component.literal(TIME.format(time)).withColor(cut ? 0xFFDE85 : 0xCED5DC);
+		addRenderableWidget(new StringWidget(left, top + y, 50, 20, stamp, font));
+		String prefix = queue.state().contains(line.id()) ? "… " : queue.saved(line.id()) ? "✓ " : "";
+		var hint = description(entry);
+		if (entry.beginner()) hint = hint.copy().append("\n").append(HskScreen.summary(HskGuide.analyze(line)));
+		button(Component.literal(prefix + line.chinese()), 53, y, 159, () -> {
+			selectedEntry = entry;
+			selected = card;
+			answer = false;
+			show(View.DETAIL);
+		}).setTooltip(Tooltip.create(hint));
+		if (filter == Filter.ALL) {
+			boolean known = mod.learning.understood(line);
+			button(label(known ? "resumeShort" : "markShort"), 216, y, 72, () -> {
+				feedback = mod.toggleUnderstood(line) ? "" : "learningError";
+				rebuildWidgets();
+			}).setTooltip(Tooltip.create(label(known ? "unmark" : "understood")));
+		} else {
+			var play = button(label("playAgain"), 216, y, 72, () -> {
+				selected = card;
+				replay = mod.prepare(new Voice(card), line);
+				feedback = "preparing";
+				rebuildWidgets();
+			});
+			play.active = !card.voice().isEmpty() && replay == null;
+			if (card.voice().isEmpty()) play.setTooltip(Tooltip.create(label("noSpeech")));
+		}
+	}
+
+	private void understoodList() {
+		var lines = mod.learning.sentences();
+		int pages = Math.max(1, Math.ceilDiv(lines.size(), PAGE_SIZE));
+		learnedPage = Math.min(learnedPage, pages - 1);
+		text(label("learnedList", lines.size()), 0);
+		text(label(lines.isEmpty() ? "learnedEmpty" : "learnedHint"), 17);
+		for (int i = 0; i < PAGE_SIZE && learnedPage * PAGE_SIZE + i < lines.size(); i++) {
+			String line = lines.get(learnedPage * PAGE_SIZE + i);
+			button(label("restoreLine", line), 0, 34 + i * 23, WIDTH, () -> {
+				feedback = mod.learning.restore(line) ? "" : "learningError";
+				rebuildWidgets();
 			});
 		}
 		if (pages > 1) {
-			button(Component.literal("<"), 0, 138, 30, () -> { page--; rebuildWidgets(); }).active = page > 0;
-			text(Component.literal((page + 1) + " / " + pages), 141);
-			button(Component.literal(">"), 258, 138, 30, () -> { page++; rebuildWidgets(); }).active = page + 1 < pages;
-		} else if (state.target() != null && state.enabled()) {
-			text(destination(state), 141);
+			button(Component.literal("<"), 0, 152, 30, () -> { learnedPage--; rebuildWidgets(); }).active = learnedPage > 0;
+			text(Component.literal((learnedPage + 1) + " / " + pages), 155);
+			button(Component.literal(">"), 258, 152, 30, () -> { learnedPage++; rebuildWidgets(); }).active = learnedPage + 1 < pages;
 		}
-		button(label("voice"), 0, 167, 88, () -> minecraft.gui.setScreen(new VoiceScreen(mod, this)));
-		button(label("settings"), 92, 167, 98, this::openSetup);
-		button(label("queue", state.pending().size()), 194, 167, 94, () -> show(View.PENDING))
-				.active = !state.pending().isEmpty();
+		if (!feedback.isEmpty()) text(label(feedback), 176);
 	}
 
-	private void objects() {
-		text(label("objects"), 0);
-		var held = minecraft.player.getMainHandItem();
-		lookup("looking", 25, ObjectEvents.target(minecraft));
-		lookup("holding", 65, ObjectEvents.item(Action.HOLD, held, held.getCount()));
-		lookup("quantity", 105, ObjectEvents.inventory(minecraft.player.getInventory(), held));
-		text(label("objectHint"), 155);
+	private void lookup() {
+		text(label("lookup"), 0);
+		var player = minecraft.player;
+		var held = player.getMainHandItem();
+		object("looking", 19, ObjectEvents.target(minecraft));
+		object("holding", 42, ObjectEvents.item(Action.HOLD, held, held.getCount()));
+		object("quantity", 65, ObjectEvents.inventory(player.getInventory(), held));
+
+		var now = EnvironmentNarrator.read(minecraft);
+		button(label("daypart"), 0, 96, HALF, () -> reveal(mod.remember(now.period()))).active = now.period() != null;
+		button(label("weather"), RIGHT, 96, HALF, () -> reveal(mod.remember(now.weather()))).active = now.weather() != null;
+		button(label("clock"), 0, 119, 170, () -> reveal(mod.remember(now.clock()))).active = now.period() != null;
+		reading(119, now.period() == null ? "—" : now.clockText());
+		button(label("health"), 0, 142, 170, () -> reveal(mod.remember(now.health()))).active = now.health() != null;
+		reading(142, now.health() == null ? "—" : points(player.getHealth()) + " / " + points(player.getMaxHealth()));
+		button(label("food"), 0, 165, 170, () -> reveal(mod.remember(now.food()))).active = now.food() != null;
+		reading(165, now.food() == null ? "—" : player.getFoodData().getFoodLevel() + " / 20");
 	}
 
-	private void lookup(String key, int y, Event event) {
+	private void object(String key, int y, Event event) {
 		boolean available = mod.vocabulary.supports(event);
-		text(available ? Component.literal(mod.vocabulary.name(event)) : label("noObject"), y + 20);
-		button(label(key), 0, y, 288, () -> reveal(mod.remember(event), View.HISTORY)).active = available;
+		var query = button(label(key), 0, y, 170, () -> reveal(mod.remember(event)));
+		query.active = available;
+		if (!available) query.setTooltip(Tooltip.create(label("objectHint")));
+		reading(y, available ? mod.vocabulary.name(event) : "—");
 	}
 
-	private void reveal(AnkiCard entry, View parentView) {
-		detailParent = parentView;
+	private void reveal(AnkiCard entry) {
+		selectedEntry = null;
 		selected = entry;
 		answer = true;
-		page = 0;
 		show(View.DETAIL);
 		if (!selected.voice().isEmpty()) {
-			replay = mod.prepare(new Voice(selected.voice(), selected.suffix()), selected.sentence());
+			replay = mod.prepare(new Voice(selected), selected.sentence());
 			rebuildWidgets();
 		}
-	}
-
-	private void environment() {
-		var now = EnvironmentNarrator.read(minecraft);
-		var player = minecraft.player;
-		text(label("environment"), 0);
-		button(label("daypart"), 0, 20, 288, () -> reveal(mod.remember(now.period()), View.ENVIRONMENT))
-				.active = now.period() != null;
-		button(label("weather"), 0, 44, 288, () -> reveal(mod.remember(now.weather()), View.ENVIRONMENT))
-				.active = now.weather() != null;
-		button(label("clock"), 0, 68, 183, () -> reveal(mod.remember(now.clock()), View.ENVIRONMENT))
-				.active = now.period() != null;
-		reading(68, now.period() == null ? "—" : now.clockText());
-		button(label("health"), 0, 92, 183, () -> reveal(mod.remember(now.health()), View.ENVIRONMENT))
-				.active = now.health() != null;
-		reading(92, now.health() == null ? "—" : points(player.getHealth()) + " / " + points(player.getMaxHealth()));
-		button(label("food"), 0, 116, 183, () -> reveal(mod.remember(now.food()), View.ENVIRONMENT))
-				.active = now.food() != null;
-		reading(116, now.food() == null ? "—" : player.getFoodData().getFoodLevel() + " / 20");
-		button(label(mod.environment.automatic() ? "autoOn" : "autoOff"), 0, 146, 288, () -> {
-			feedback = mod.environment.toggle() ? "" : "environmentError";
-			rebuildWidgets();
-		});
-		if (feedback.isEmpty() && !queue.busy() && !"disk".equals(queue.message())) text(label("snapshot"), 174);
 	}
 
 	private String points(float n) {
@@ -181,8 +251,10 @@ final class MandarinScreen extends Screen {
 	}
 
 	private void reading(int y, String value) {
-		int w = font.width(value);
-		addRenderableWidget(new StringWidget(left + 187 + (101 - w) / 2, top + y, w, 20, Component.literal(value), font));
+		int w = Math.min(110, font.width(value));
+		var entry = addRenderableWidget(new StringWidget(left + 174 + (114 - w) / 2, top + y, w, 20,
+				Component.literal(value), font));
+		if (w < font.width(value)) entry.setTooltip(Tooltip.create(Component.literal(value)));
 	}
 
 	@Override
@@ -190,38 +262,70 @@ final class MandarinScreen extends Screen {
 		super.extractRenderState(graphics);
 		if (view == View.DETAIL && answer) {
 			ActionCaption.drawLine(graphics, selected.sentence(), selected.sentence().characters(),
-					CaptionPosition.TOP_CENTER, top + 18, 255);
+					CaptionPosition.TOP_CENTER, top + 18, 255, true, true);
 		}
 	}
 
 	private void detail() {
 		var line = selected.sentence();
 		var state = queue.state();
-		Voice voice = new Voice(selected.voice(), selected.suffix());
-		text(label(answer ? "backSide" : "frontSide"), 0);
+		Voice voice = new Voice(selected);
+		text(selectedEntry == null ? label(answer ? "backSide" : "frontSide") : description(selectedEntry), 0);
 		if (!answer) text(Component.literal(line.chinese()), 38);
 		boolean audio = !selected.voice().isEmpty();
-		text(audio ? Component.literal(selected.voice()) : label("noSpeech"), 77);
-		button(label("replay"), 0, 96, 142, () -> {
+		text(answer && line.detail() != null ? Component.literal(line.detail())
+				: audio ? Component.literal(selected.voice()) : label("noSpeech"), 62);
+		button(label("replay"), 0, 78, 142, () -> {
 			showResult = false;
 			replay = mod.prepare(voice, line);
 			feedback = "preparing";
 			rebuildWidgets();
 		}).active = audio && replay == null && !queue.busy();
-		button(label(answer ? "question" : "answer"), 146, 96, 142, () -> {
+		button(label(answer ? "question" : "answer"), 146, 78, 142, () -> {
 			answer = !answer;
 			rebuildWidgets();
 		});
+		var observation = selectedEntry == null ? mod.observation(selected) : selectedEntry.observation();
+		if (observation != null) button(label("compare"), 197, 101, 91, () -> {
+			replay = null;
+			feedback = "";
+			minecraft.gui.setScreen(new ComparisonScreen(mod, this, observation));
+		});
+		button(label(mod.learning.understood(line) ? "unmark" : "understood"), 0, 101, observation == null ? 288 : 194, () -> {
+			showResult = false;
+			feedback = mod.toggleUnderstood(line) ? "" : "learningError";
+			rebuildWidgets();
+		});
+		boolean beginner = selectedEntry != null && selectedEntry.beginner();
+		int ankiWidth = beginner ? HALF : WIDTH;
+		if (beginner) {
+			var lesson = HskGuide.analyze(line);
+			var guide = button(HskScreen.summary(lesson), RIGHT, 144, HALF, () -> {
+				replay = null;
+				feedback = "";
+				minecraft.gui.setScreen(new HskScreen(mod, this, line, lesson));
+			});
+			guide.active = lesson.available();
+			guide.setTooltip(Tooltip.create(label(!guide.active ? "hsk.unknownHint"
+					: line.punctuation().isEmpty() ? "hsk.wordHint" : "hsk.hint")));
+		}
 		if (!state.enabled()) {
-			button(label("settings"), 0, 144, 288, this::openSetup);
+			button(label("settings"), 0, 144, ankiWidth, this::openSetup);
 			return;
 		}
 		text(destination(state), 123);
 		boolean pending = state.contains(line.id());
 		boolean saved = queue.saved(line.id());
-		button(label(pending ? "pending" : saved ? "exists" : audio ? "add" : "addText"), 0, 144, 288,
-				() -> run(() -> queue.enqueue(selected, null)))
-				.active = !pending && !saved && !queue.busy() && replay == null;
+		if (pending) {
+			button(label("queue", state.pending().size()), 0, 144, ankiWidth, () -> {
+				pendingIndex = 0;
+				while (!state.pending().get(pendingIndex).sentence().id().equals(line.id())) pendingIndex++;
+				show(View.PENDING);
+			});
+		} else {
+			button(label(saved ? "exists" : audio ? "add" : "addText"), 0, 144, ankiWidth,
+					() -> run(() -> queue.enqueue(selected, null))).active = !saved && !queue.busy() && replay == null;
+		}
 	}
 
 	private Component destination(AnkiQueue.State state) {
@@ -229,7 +333,6 @@ final class MandarinScreen extends Screen {
 	}
 
 	private void openSetup() {
-		returnTo = view;
 		deckIndex = 0;
 		show(View.SETUP);
 	}
@@ -239,9 +342,11 @@ final class MandarinScreen extends Screen {
 		text(label("settings"), 0);
 		text(label("instructions"), 17);
 		text(state.target() == null ? label("disabled") : destination(state), 34);
-		button(label("connect"), 0, 52, 142, () -> run(queue::inspect)).active = !queue.busy();
-		button(label(state.enabled() ? "disable" : "enable"), 146, 52, 142,
-				() -> run(() -> queue.enable(!state.enabled()))).active = state.target() != null && !queue.busy();
+		button(label("connect"), 0, 52, state.target() == null ? WIDTH : HALF, () -> run(queue::inspect)).active = !queue.busy();
+		if (state.target() != null) {
+			button(label(state.enabled() ? "disable" : "enable"), RIGHT, 52, HALF,
+					() -> run(() -> queue.enable(!state.enabled()))).active = !queue.busy();
+		}
 		var setup = queue.setup();
 		if (setup == null || queue.busy()) return;
 		if (choices != setup) {
@@ -271,7 +376,10 @@ final class MandarinScreen extends Screen {
 	private void pending() {
 		var state = queue.state();
 		text(label("queue", state.pending().size()), 0);
-		if (state.pending().isEmpty()) return;
+		if (state.pending().isEmpty()) {
+			text(label("queueEmpty"), 77);
+			return;
+		}
 		pendingIndex = Math.min(pendingIndex, state.pending().size() - 1);
 		var card = state.pending().get(pendingIndex);
 		text(destination(state), 24);
@@ -306,18 +414,14 @@ final class MandarinScreen extends Screen {
 			byte[] clip = replay.getNow(null);
 			replay = null;
 			feedback = clip == null ? "failed" : "";
-			if (clip != null) mod.play(minecraft, new Voice(selected.voice(), selected.suffix()), selected.sentence(), clip);
+			if (clip != null) mod.replay(minecraft, selected, clip);
 			rebuildWidgets();
 		}
 	}
 
 	@Override
 	public void onClose() {
-		switch (view) {
-			case HISTORY -> minecraft.gui.setScreen(parent);
-			case SETUP -> show(returnTo);
-			case DETAIL -> show(detailParent);
-			default -> show(View.HISTORY);
-		}
+		if (previous.isEmpty()) super.onClose();
+		else display(previous.pop());
 	}
 }

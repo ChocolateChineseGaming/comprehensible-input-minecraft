@@ -142,10 +142,10 @@ public final class AnkiQueue {
 		if (card.audio() == null && !card.voice().isEmpty()) {
 			try {
 				if (speech != null && cached == null && card.suffix() == null) {
-					cached = speech.lookup(card.voice(), card.sentence().chinese()).get();
+					cached = speech.lookup(card.voice(), card.sentence().chinese(), card.rate()).get();
 					if (cached == null) {
 						if (!SystemVoices.installed().contains(card.voice())) throw new IOException("Voice unavailable");
-						cached = speech.prepare(card.voice(), card.sentence().chinese()).get();
+						cached = speech.prepare(card.voice(), card.sentence().chinese(), card.rate()).get();
 						if (cached == null) throw new IOException("Speech unavailable");
 					}
 				}

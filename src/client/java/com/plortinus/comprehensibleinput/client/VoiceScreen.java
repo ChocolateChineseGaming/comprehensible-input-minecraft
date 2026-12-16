@@ -1,9 +1,9 @@
 package com.plortinus.comprehensibleinput.client;
 
+import com.plortinus.comprehensibleinput.SentenceLibrary.Sentence;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 final class VoiceScreen extends Screen {
@@ -15,6 +15,7 @@ final class VoiceScreen extends Screen {
 	private int page;
 	private boolean loading;
 	private Voice pending;
+	private Sentence sample;
 	private boolean preview;
 	private boolean saved = true;
 
@@ -79,7 +80,7 @@ final class VoiceScreen extends Screen {
 			updateProgress();
 		}
 		int offset = prepare == null ? 0 : 216;
-		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
+		addRenderableWidget(Button.builder(label("back"), b -> onClose())
 				.bounds(left + offset, y + 25, 288 - offset, 20).build());
 	}
 
@@ -109,7 +110,14 @@ final class VoiceScreen extends Screen {
 	}
 
 	private Component current() {
-		return Component.literal("✓ " + mod.selectedVoice.name() + "   ·   " + mod.previewLine.chinese());
+		return Component.literal("✓ " + mod.selectedVoice.name() + "   ·   " + example(mod.selectedVoice).chinese());
+	}
+
+	private Sentence example(Voice voice) {
+		var sample = mod.narration.sample(mod.learning.level());
+		var reading = mod.readingVoice(voice, sample);
+		return mod.canSynthesize(voice) || reading.name().equals(voice.name()) && reading.bundledSuffix() != null
+				? sample : mod.previewLine;
 	}
 
 	private void changePage(int delta) {
@@ -120,14 +128,15 @@ final class VoiceScreen extends Screen {
 
 	private void choose(Voice voice, boolean preview) {
 		this.preview = preview;
-		pending = voice;
+		sample = example(voice);
+		pending = mod.readingVoice(voice, sample);
 		if (!preview) {
 			if (!voice.equals(mod.selectedVoice)) mod.offline.pause();
 			mod.selectedVoice = voice;
 			saved = voice.save();
 			rebuildWidgets();
 		}
-		previewClip = mod.prepare(voice, mod.previewLine);
+		previewClip = mod.prepare(pending, sample);
 		setStatus(label("preparing"));
 	}
 
@@ -144,7 +153,7 @@ final class VoiceScreen extends Screen {
 		if (clip == null) {
 			setStatus(label("failed"));
 		} else {
-			if (preview) mod.play(minecraft, pending, mod.previewLine, clip);
+			if (preview) mod.play(minecraft, pending, sample, clip);
 			setStatus(saved ? current() : label("unsaved"));
 		}
 		pending = null;

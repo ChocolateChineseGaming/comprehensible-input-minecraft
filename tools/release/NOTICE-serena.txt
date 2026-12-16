@@ -1,0 +1,24 @@
+Mandarin Immersion · Learn Chinese with Minecraft Java
+Chocolate Chinese Gaming
+https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft
+
+The mod code is dedicated to the public domain under CC0 1.0.
+The author's dedication covers the code only.
+
+The offline Mandarin narration is synthetic. All clips were generated
+locally with the Serena preset of Qwen3-TTS-12Hz-1.7B-CustomVoice,
+using the 8-bit MLX conversion. No model weights, operating system
+recordings or player recordings are included.
+https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit
+https://www.apache.org/licenses/LICENSE-2.0
+
+The learning levels draw on New HSK (2025), compiled by Mani.
+The adapted learning vocabulary uses CC BY-SA 4.0. The game-specific names,
+readings, classroom examples and level groupings have been edited for play.
+The original HSK word lists and grammar files are not included.
+https://github.com/krmanik/HSK-3.0/tree/main/New%20HSK%20(2025)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Minecraft names and marks belong to their respective owners.
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

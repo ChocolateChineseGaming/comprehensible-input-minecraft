@@ -10,6 +10,19 @@ class VocabularyTest {
 	private final Vocabulary vocabulary = new Vocabulary();
 
 	@Test
+	void exactItemReadingsKeepTheWordBoundaryUsedByTheNarrator() {
+		for (var entry : java.util.Map.of(
+				"spruce_planks", "yún shān mù bǎn",
+				"spruce_log", "yún shān yuán mù",
+				"granite", "huā gāng yán",
+				"glass", "bō li",
+				"diamond_helmet", "zuàn shí tóu kuī").entrySet()) {
+			var event = new Event(Action.HOTBAR, "item/minecraft:" + entry.getKey(), 1);
+			assertEquals(entry.getValue(), String.join(" ", vocabulary.render(event, 0).pinyin()));
+		}
+	}
+
+	@Test
 	void everySupportedCombinationHasAlignedDistinctVariants() {
 		assertEquals(3160, vocabulary.keys().size());
 		var ids = new HashSet<String>();
@@ -17,7 +30,16 @@ class VocabularyTest {
 			for (Action action : Action.values()) {
 				var event = new Event(action, key, 1);
 				if (!vocabulary.supports(event)) continue;
-				for (int i = 0; i < 2; i++) {
+				if (action == Action.LOOK) {
+					var word = vocabulary.lookup(event);
+					assertEquals(vocabulary.wordFor(event).chinese(), word.chinese());
+					assertEquals("", word.punctuation());
+					assertEquals(word.characters().size(), word.pinyin().size());
+				}
+				int variants = vocabulary.variantCount(event);
+				if (action == Action.HOTBAR) assertEquals(1, variants);
+				else assertTrue(variants >= 2, event.toString());
+				for (int i = 0; i < variants; i++) {
 					var line = vocabulary.render(event, i);
 					assertEquals(line.characters().size(), line.pinyin().size());
 					assertTrue(ids.add(line.id()));

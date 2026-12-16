@@ -2,7 +2,9 @@ package com.plortinus.comprehensibleinput.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.plortinus.comprehensibleinput.Action;
+import com.plortinus.comprehensibleinput.ActionLog;
 import com.plortinus.comprehensibleinput.Environment;
+import com.plortinus.comprehensibleinput.LearningLevel;
 import com.plortinus.comprehensibleinput.PackagedSpeech;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -36,35 +38,62 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.takeScreenshot("pause-menu");
 			var initialPosition = context.computeOnClient(client -> CaptionPosition.load());
 			context.clickScreenButton("comprehensible-input.mandarin");
-			context.waitForScreen(MandarinScreen.class);
-			openPicker(context);
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("Customize");
+
 			var mod = FabricLoader.getInstance().getEntrypoints("client", ClientModInitializer.class).stream()
 					.filter(ComprehensibleInputClient.class::isInstance)
 					.map(ComprehensibleInputClient.class::cast).findFirst().orElseThrow();
-			context.waitFor(c -> !mod.offline.checking());
-			context.waitTicks(2);
-			context.takeScreenshot("voice-picker");
-			if (context.computeOnClient(c -> mod.canSynthesize(mod.selectedVoice) && !mod.offline.complete())) {
-				int ready = context.computeOnClient(c -> mod.offline.ready());
-				clickPack(context, mod, "offlinePrepare");
-				context.waitFor(c -> mod.offline.running(), 20);
-				context.takeScreenshot("offline-progress");
-				context.waitFor(c -> mod.offline.ready() > ready, 320);
-				context.waitTicks(2);
-				clickPack(context, mod, "offlinePause");
+			var previousLevel = context.computeOnClient(c -> mod.learning.level());
+			context.runOnClient(c -> mod.selectLevel(LearningLevel.ORIGINAL));
+			if (Voice.PORTABLE) {
 				context.runOnClient(c -> {
-					if (mod.offline.running()) throw new AssertionError("Voice preparation did not pause");
+					if (mod.voices.size() != 1 || !mod.selectedVoice.equals(Voice.FALLBACK.getFirst())
+							|| mod.canSynthesize(mod.selectedVoice))
+						throw new AssertionError("Expected one self-contained narrator");
+					if (Screens.getWidgets(c.gui.screen()).stream().anyMatch(widget ->
+							widget.getMessage().equals(Component.translatable("comprehensible-input.voice"))))
+						throw new AssertionError("No picker needed for a single built-in narrator");
+					for (var level : java.util.List.of(LearningLevel.BEGINNER, LearningLevel.INTERMEDIATE)) {
+						for (var example : mod.narration.examples(level)) {
+							var chosen = mod.readingVoice(mod.selectedVoice, example, level);
+							if (chosen.rate() != level.speechRate || chosen.bundledSuffix() == null)
+								throw new AssertionError("No graded example " + level + " " + example);
+						}
+					}
 				});
+				context.takeScreenshot("offline-customize");
+			} else {
+				openPicker(context);
+				context.waitFor(c -> !mod.offline.checking());
+				context.runOnClient(c -> {
+					if (PackagedSpeech.voices().contains(mod.selectedVoice.name()) && !mod.offline.complete())
+						throw new AssertionError("Incomplete offline voice " + mod.offline.ready() + "/" + mod.offline.total());
+				});
+				context.waitTicks(2);
+				context.takeScreenshot("voice-picker");
+				if (context.computeOnClient(c -> mod.canSynthesize(mod.selectedVoice) && !mod.offline.complete())) {
+					int ready = context.computeOnClient(c -> mod.offline.ready());
+					clickPack(context, mod, "offlinePrepare");
+					context.waitFor(c -> mod.offline.running(), 20);
+					context.takeScreenshot("offline-progress");
+					context.waitFor(c -> mod.offline.ready() > ready, 320);
+					context.waitTicks(2);
+					clickPack(context, mod, "offlinePause");
+					context.runOnClient(c -> {
+						if (mod.offline.running()) throw new AssertionError("Voice preparation did not pause");
+					});
+				}
+				context.clickScreenButton("Back");
+				context.waitForScreen(LearningScreen.class);
+				openPicker(context);
+				context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+				context.waitForScreen(LearningScreen.class);
 			}
-			context.clickScreenButton("gui.done");
-			context.waitForScreen(MandarinScreen.class);
-			openPicker(context);
-			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-			context.waitForScreen(MandarinScreen.class);
 			context.clickScreenButton("comprehensible-input.settings");
 			context.takeScreenshot("anki-settings");
-			context.clickScreenButton("gui.back");
-			context.clickScreenButton("gui.back");
+			context.clickScreenButton("Back");
+			backToPause(context);
 			context.waitForScreen(PauseScreen.class);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(client -> client.gui.screen() == null && !client.isPaused());
@@ -101,7 +130,9 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
-			context.waitForScreen(MandarinScreen.class);
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("History");
+
 			context.runOnClient(c -> {
 				c.getSoundManager().removeListener(listener);
 				if (heard.isEmpty()) throw new AssertionError("No Mandarin playback for chopping");
@@ -110,30 +141,32 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.takeScreenshot("recent");
 			var rows = context.computeOnClient(client -> Screens.getWidgets(client.gui.screen()).stream()
 					.map(w -> w.getMessage().getString()).filter(s -> s.endsWith("。") && s.startsWith("我")).toList());
-			if (rows.size() != 2 || !rows.getFirst().contains("斧头砍原木") || !rows.getLast().contains("破坏")
-					|| !rows.getLast().contains("破坏橡木原木")) throw new AssertionError(rows);
+			if (context.computeOnClient(c -> mod.recent.size()) != 2 || rows.size() < 2
+					|| !rows.getFirst().contains("斧头砍原木") || !rows.get(1).contains("破坏橡木原木")) throw new AssertionError(rows);
 			context.clickScreenButton(rows.getFirst());
 			context.clickScreenButton("comprehensible-input.replay");
 			context.clickScreenButton("comprehensible-input.answer");
 			context.waitTicks(5);
 			context.takeScreenshot("answer");
-			context.clickScreenButton("gui.back");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("Customize");
 			context.clickScreenButton("comprehensible-input.position");
 			context.waitForScreen(CaptionPositionScreen.class);
 			context.clickScreenButton(initialPosition == CaptionPosition.BOTTOM_RIGHT
 					? "comprehensible-input.position.bottom_left" : "comprehensible-input.position.bottom_right");
 			context.takeScreenshot("position-preview");
-			context.clickScreenButton("gui.cancel");
-			context.waitForScreen(MandarinScreen.class);
+			context.clickScreenButton("Cancel");
+			context.waitForScreen(LearningScreen.class);
 			checkPosition(context, initialPosition);
 			context.clickScreenButton("comprehensible-input.position");
 			context.waitForScreen(CaptionPositionScreen.class);
 			context.clickScreenButton(initialPosition == CaptionPosition.TOP_LEFT
 					? "comprehensible-input.position.top_right" : "comprehensible-input.position.top_left");
-			context.clickScreenButton("gui.done");
-			context.waitForScreen(MandarinScreen.class);
+			context.clickScreenButton("Done");
+			context.waitForScreen(LearningScreen.class);
 			checkPosition(context, initialPosition == CaptionPosition.TOP_LEFT ? CaptionPosition.TOP_RIGHT : CaptionPosition.TOP_LEFT);
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.waitForScreen(PauseScreen.class);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(client -> client.gui.screen() == null);
@@ -168,6 +201,7 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.takeScreenshot("iron");
 			context.runOnClient(client -> client.options.keyAttack.setDown(false));
 			world.getServer().runCommand("setblock " + pos + " air");
+			long beforeEating = context.computeOnClient(c -> lastMatching(mod, "吃完"));
 			world.getServer().runCommand("item replace entity @a weapon.mainhand with golden_apple");
 			context.waitFor(client -> client.player.getMainHandItem().is(Items.GOLDEN_APPLE));
 			context.waitTicks(35);
@@ -182,7 +216,7 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.runOnClient(c -> c.options.keyUse.setDown(false));
 			context.waitFor(c -> !c.player.isUsingItem());
 			context.waitTicks(20);
-			checkAbsent(context, "吃完");
+			checkAbsent(context, mod, "吃完", beforeEating);
 			context.runOnClient(c -> c.options.keyUse.setDown(true));
 			context.waitFor(c -> c.player.isUsingItem(), 30);
 			context.waitFor(client -> client.player.getMainHandItem().isEmpty(), 60);
@@ -203,14 +237,20 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
-			context.waitForScreen(MandarinScreen.class);
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("History");
+
 			context.takeScreenshot("expanded-history");
 			checkHistory(context, "吃完");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("Customize");
 			context.clickScreenButton("comprehensible-input.position");
 			context.waitForScreen(CaptionPositionScreen.class);
 			context.clickScreenButton("comprehensible-input.position.top_center");
-			context.clickScreenButton("gui.done");
-			context.waitForScreen(MandarinScreen.class);
+			context.clickScreenButton("Done");
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("Back");
+			context.clickScreenButton("History");
 			checkPosition(context, CaptionPosition.TOP_CENTER);
 			context.runOnClient(client -> {
 				var history = Screens.getWidgets(client.gui.screen()).stream().map(w -> w.getMessage().getString()).toList();
@@ -219,7 +259,7 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 					throw new AssertionError(history);
 				}
 			});
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(client -> client.gui.screen() == null);
 			world.getServer().runCommand("item replace entity @a weapon.mainhand with oak_log 3");
@@ -227,13 +267,13 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
-			context.clickScreenButton("comprehensible-input.objects");
+			context.clickScreenButton("Items & World");
 			context.clickScreenButton("comprehensible-input.quantity");
 			context.waitTicks(10);
 			context.takeScreenshot("log-count");
-			context.clickScreenButton("gui.back");
+			lookupToHistory(context);
 			checkHistory(context, "三块橡木原木");
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
 			world.getServer().runCommand("setblock " + pos + " bookshelf");
@@ -245,18 +285,19 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
-			context.clickScreenButton("comprehensible-input.objects");
+			context.clickScreenButton("Items & World");
 			context.takeScreenshot("objects");
 			context.clickScreenButton("comprehensible-input.quantity");
 			context.waitTicks(10);
 			context.takeScreenshot("apple-count");
-			context.clickScreenButton("gui.back");
+			lookupToHistory(context);
 			checkHistory(context, "三个苹果");
-			context.clickScreenButton("comprehensible-input.objects");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("Items & World");
 			context.clickScreenButton("comprehensible-input.looking");
-			context.clickScreenButton("gui.back");
+			lookupToHistory(context);
 			checkHistory(context, "书架");
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
 			context.runOnClient(c -> {
@@ -274,9 +315,11 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("History");
 			checkHistory(context, "破坏");
 			checkHistory(context, "一个苹果");
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
 			world.getServer().runCommand("item replace entity @a weapon.mainhand with chest");
@@ -292,10 +335,11 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			String lidPosition = lid.getX() + " " + lid.getY() + " " + lid.getZ();
 			world.getServer().runCommand("setblock " + lidPosition + " stone");
 			context.waitFor(c -> c.level.getBlockState(lid).is(Blocks.STONE));
+			long beforeBlocked = context.computeOnClient(c -> lastMatching(mod, "打开"));
 			context.runOnClient(c -> c.gameMode.useItemOn(c.player, net.minecraft.world.InteractionHand.MAIN_HAND,
 					(net.minecraft.world.phys.BlockHitResult) c.hitResult));
 			context.waitTicks(8);
-			checkAbsent(context, "打开");
+			checkAbsent(context, mod, "打开", beforeBlocked);
 			world.getServer().runCommand("setblock " + lidPosition + " air");
 			context.waitFor(c -> c.level.getBlockState(lid).isAir());
 			context.getInput().lookAt(log);
@@ -314,10 +358,12 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("History");
 			checkHistory(context, "我放");
 			checkHistory(context, "打开了");
 			checkHistory(context, "一颗钻石");
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
 			world.getServer().runCommand("item replace entity @a inventory.0 with oak_log");
@@ -337,13 +383,16 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("History");
 			checkHistory(context, "橡木木板");
 			context.takeScreenshot("history-with-environment");
-			context.clickScreenButton("comprehensible-input.environment");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("Customize");
 			context.clickScreenButton("comprehensible-input.autoOn");
 			context.clickScreenButton("comprehensible-input.autoOff");
-			context.clickScreenButton("gui.back");
-			context.clickScreenButton("gui.back");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("Back");
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
 			world.getServer().runCommand("time pause");
@@ -362,21 +411,25 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("History");
 			for (String zh : new String[]{"下午两点整", "现在是下午。", "没下雨", "生命值", "饥饿值"}) checkHistory(context, zh);
-			context.clickScreenButton("comprehensible-input.environment");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("Items & World");
 			context.takeScreenshot("environment");
 			context.clickScreenButton("comprehensible-input.clock");
 			context.waitTicks(8);
 			context.takeScreenshot("game-clock");
-			context.clickScreenButton("gui.back");
+			context.clickScreenButton("Back");
 			for (String key : new String[]{"daypart", "weather", "health", "food"}) {
 				context.clickScreenButton("comprehensible-input." + key);
 				context.waitTicks(3);
-				context.clickScreenButton("gui.back");
+				context.clickScreenButton("Back");
 			}
-			context.clickScreenButton("gui.back");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("History");
 			for (String zh : new String[]{"下午两点整", "下午", "没下雨", "生命值", "饥饿值"}) checkHistory(context, zh);
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
 			// Let the previous speech and ten-second environment cooldown expire.
@@ -388,8 +441,10 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
+			context.waitForScreen(LearningScreen.class);
+			context.clickScreenButton("History");
 			checkHistory(context, "在下雨。");
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
 			// Isolate base health from the earlier golden apple's absorption hearts.
@@ -400,19 +455,20 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitForScreen(PauseScreen.class);
 			context.clickScreenButton("comprehensible-input.mandarin");
-			context.clickScreenButton("comprehensible-input.environment");
+			context.clickScreenButton("Items & World");
 			context.takeScreenshot("low-health-menu");
 			context.clickScreenButton("comprehensible-input.health");
 			context.waitTicks(4);
 			context.takeScreenshot("low-health");
-			context.clickScreenButton("gui.back");
-			context.clickScreenButton("gui.back");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("Back");
+			context.clickScreenButton("History");
 			checkHistory(context, "生命值很低");
-			context.clickScreenButton("gui.back");
+			backToPause(context);
 			context.waitForScreen(PauseScreen.class);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null && !c.isPaused());
-			boolean packed = PackagedSpeech.voices().contains("Han (Premium)");
+			boolean packed = PackagedSpeech.voices().contains(Voice.FALLBACK.getFirst().name());
 			context.runOnClient(c -> {
 				heard.clear();
 				c.getSoundManager().addListener(listener);
@@ -420,8 +476,9 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 				mod.selectedVoice = Voice.FALLBACK.getFirst();
 				// A pending disk read or synthesis must never speak over the next answer.
 				mod.requestReading(mod.remember(new Environment(843, null, null, null).clock()));
-				if (packed) mod.selectedVoice = new Voice("Han (Premium)", null);
-				mod.requestReading(mod.remember(Action.MINE_STONE));
+				// Exact hours are packaged. A minute-specific answer may need synthesis.
+				if (packed) mod.requestReading(mod.remember(new Environment(780, null, null, null).clock()));
+				else mod.requestReading(mod.remember(Action.MINE_STONE));
 				mod.selectedVoice = original;
 			});
 			context.waitTicks(45);
@@ -430,8 +487,24 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 				if (heard.size() != 1 || !heard.getFirst().contains(packed ? "pack_" : "mine_stone"))
 					throw new AssertionError("Unexpected speech after switching cards " + heard);
 				System.out.println("Latest Mandarin reading " + heard);
+				mod.selectLevel(previousLevel);
 			});
 		}
+	}
+
+	private void backToPause(ClientGameTestContext context) {
+		context.clickScreenButton("Back");
+		context.waitForScreen(LearningScreen.class);
+		context.clickScreenButton("Back");
+		context.waitForScreen(PauseScreen.class);
+	}
+
+	private void lookupToHistory(ClientGameTestContext context) {
+		context.clickScreenButton("Back");
+		context.clickScreenButton("Back");
+		context.waitForScreen(LearningScreen.class);
+		context.clickScreenButton("History");
+		context.waitForScreen(MandarinScreen.class);
 	}
 
 	private void clickPack(ClientGameTestContext context, ComprehensibleInputClient mod, String key) {
@@ -444,20 +517,28 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 		});
 	}
 
-	private void checkAbsent(ClientGameTestContext context, String forbidden) {
+	// History spans worlds. Check every new entry, including Quiet, without
+	// rejecting a valid completion in a previous test that is still on page one.
+	private static long lastMatching(ComprehensibleInputClient mod, String text) {
+		return mod.history.find(ActionLog.Filter.ALL, text).stream().mapToLong(ActionLog.Entry::id).max().orElse(0);
+	}
+
+	private void checkAbsent(ClientGameTestContext context, ComprehensibleInputClient mod, String forbidden, long before) {
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 		context.waitForScreen(PauseScreen.class);
 		context.clickScreenButton("comprehensible-input.mandarin");
+		context.waitForScreen(LearningScreen.class);
+		context.clickScreenButton("History");
 		context.runOnClient(c -> {
-			var rows = Screens.getWidgets(c.gui.screen()).stream().map(w -> w.getMessage().getString()).toList();
-			if (rows.stream().anyMatch(row -> row.contains(forbidden))) throw new AssertionError(rows);
+			if (!(c.gui.screen() instanceof MandarinScreen) || lastMatching(mod, forbidden) > before)
+				throw new AssertionError(mod.history.find(ActionLog.Filter.ALL, forbidden));
 		});
-		context.clickScreenButton("gui.back");
+		backToPause(context);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 		context.waitFor(c -> c.gui.screen() == null);
 	}
 
-	private void clickSlot(ClientGameTestContext context, int slot) {
+	static void clickSlot(ClientGameTestContext context, int slot) {
 		context.runOnClient(c -> c.gameMode.handleContainerInput(c.player.inventoryMenu.containerId, slot, 0,
 				net.minecraft.world.inventory.ContainerInput.PICKUP, c.player));
 		context.waitTicks(3);

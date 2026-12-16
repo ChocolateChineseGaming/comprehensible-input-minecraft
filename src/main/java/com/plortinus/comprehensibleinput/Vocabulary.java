@@ -15,18 +15,32 @@ public final class Vocabulary {
 			this(chinese, pinyin, english, article, category, classifier, null, null);
 		}
 	}
-	public record Event(Action action, String object, int count, boolean water) {
+	// Only the crafting grid can attest to the ingredients. Older history entries default to false.
+	public record Event(Action action, String object, int count, boolean water, String tool, boolean materialConfirmed) {
+		public Event(Action action, String object, int count, boolean water, String tool) {
+			this(action, object, count, water, tool, false);
+		}
+		public Event(Action action, String object, int count, boolean water) { this(action, object, count, water, null); }
 		public Event(Action action, String object, int count) { this(action, object, count, false); }
 		public String key() {
-			return action.key() + "_" + object.replace("/minecraft:", "_") + (water ? "_water" : "");
+			return action.key() + "_" + object.replace("/minecraft:", "_") + (water ? "_water" : "")
+					+ (tool == null ? "" : "_with_" + tool.replace("/minecraft:", "_"));
+		}
+		public Event withoutTool() { return tool == null ? this : new Event(action, object, count, water); }
+		public Event withCraftMaterial() {
+			if (action != Action.CRAFT || count != 1 || !object.endsWith("_pickaxe"))
+				throw new IllegalArgumentException("Expected a single crafted pickaxe");
+			return new Event(action, object, count, water, tool, true);
 		}
 	}
 
 	private final Map<String, Word> words = read("objects", new TypeToken<>() {});
 	private final Map<String, String> measures = read("classifiers", new TypeToken<>() {});
 	private final Map<String, List<List<String>>> templates = read("templates", new TypeToken<>() {});
-	private record GearRule(String kind, String targets, List<List<String>> lines) {}
+	private record GearRule(String kind, String targets, String offlineTargets, List<List<String>> lines,
+			List<List<String>> withTool) {}
 	private final Map<Action, Set<String>> gear = new EnumMap<>(Action.class);
+	private final List<Event> offlineGear = new ArrayList<>();
 
 	public Vocabulary() {
 		Map<String, GearRule> rules = read("gear", new TypeToken<>() {});
@@ -40,18 +54,33 @@ public final class Vocabulary {
 				if (!words.containsKey(object) || !targets.add(object)) throw new IllegalArgumentException(object);
 			}
 			gear.put(action, Collections.unmodifiableSet(targets));
+			if (rule.withTool != null) {
+				if (action != Action.ATTACK || rule.withTool.size() < 2) throw new IllegalArgumentException(name);
+				templates.put("attack_with_tool", rule.withTool);
+			}
+			// Live combinations are composed on demand. Keep existing offline packs usable.
+			for (String key : Objects.requireNonNullElse(rule.offlineTargets, rule.targets).split(" ")) {
+				String object = rule.kind + "/minecraft:" + key;
+				if (!targets.contains(object)) throw new IllegalArgumentException(object);
+				offlineGear.add(new Event(action, object, 1));
+			}
 		});
 	}
 
-	List<Event> gearEvents() {
-		var events = new ArrayList<Event>();
-		gear.forEach((action, keys) -> keys.forEach(key -> events.add(new Event(action, key, 1))));
-		return events;
+	List<Event> gearEvents() { return List.copyOf(offlineGear); }
+
+	public Event attack(Event held, Event target) {
+		if (target == null || target.action != Action.ATTACK || !target.object.startsWith("entity/")
+				|| target.count != 1 || target.water || target.tool != null) return null;
+		boolean namedTool = held != null && held.action == Action.STRIKE && supports(held);
+		// The mixin verifies LivingEntity before handing us an unknown modded type.
+		if (!supports(target)) return namedTool && !words.containsKey(target.object) ? held : null;
+		return namedTool ? new Event(Action.ATTACK, target.object, 1, false, held.object) : target;
 	}
 
 	private final Map<String, Integer> last = new HashMap<>();
 
-	private static <T> T read(String file, TypeToken<T> type) {
+	static <T> T read(String file, TypeToken<T> type) {
 		String path = "/assets/comprehensible-input/language/" + file + ".json";
 		var stream = Objects.requireNonNull(Vocabulary.class.getResourceAsStream(path), path);
 		try (var reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
@@ -61,7 +90,7 @@ public final class Vocabulary {
 		}
 	}
 
-	private Word wordFor(Event event) {
+	Word wordFor(Event event) {
 		if (!event.water) return words.get(event.object);
 		return switch (event.object) {
 			case "item/minecraft:potion" -> new Word("水瓶", List.of("shuǐ", "píng"), "Water Bottle", "a", "drink", "个");
@@ -69,6 +98,13 @@ public final class Vocabulary {
 			case "item/minecraft:lingering_potion" -> new Word("滞留型水瓶", List.of("zhì", "liú", "xíng", "shuǐ", "píng"), "Lingering Water Bottle", "a", "item", "个");
 			default -> null;
 		};
+	}
+
+	public Sentence lookup(Event event) {
+		if (!supports(event) || event.action != Action.LOOK) throw new IllegalArgumentException("Invalid lookup");
+		var word = wordFor(event);
+		return new Sentence("name_" + event.key(), word.chinese, word.pinyin,
+				word.english.toLowerCase(Locale.ROOT).replace("tnt", "TNT"), Action.LOOK);
 	}
 
 	public String name(Event event) {
@@ -79,35 +115,94 @@ public final class Vocabulary {
 	public Set<String> keys() { return Collections.unmodifiableSet(words.keySet()); }
 	public void reset() { last.clear(); }
 
+	static boolean door(String key) {
+		return key.endsWith("_door") || key.endsWith("_trapdoor") || key.endsWith("_fence_gate");
+	}
+
+	// Avoid guessing from a drop. Only the original crop block knows whether it was mature.
+	public static Action removedPlant(String block, boolean mature) {
+		if (!block.startsWith("block/minecraft:")) return null;
+		return switch (block.substring("block/minecraft:".length())) {
+			case "short_grass", "tall_grass" -> Action.CLEAR_GRASS;
+			case "wheat", "potatoes", "carrots", "beetroots" -> mature ? Action.HARVEST : null;
+			case "poppy", "dandelion", "blue_orchid", "allium", "azure_bluet", "cornflower",
+					"lily_of_the_valley", "oxeye_daisy", "red_tulip", "orange_tulip", "pink_tulip",
+					"white_tulip" -> Action.PICK_FLOWER;
+			default -> null;
+		};
+	}
+
 	public boolean supports(Event event) {
 		if (event == null || event.count < 1) return false;
+		if (event.materialConfirmed && (event.action != Action.CRAFT || event.count != 1
+				|| !event.object.endsWith("_pickaxe"))) return false;
+		if (event.tool != null && (event.action != Action.ATTACK || !gear.get(Action.STRIKE).contains(event.tool))) return false;
 		Word word = wordFor(event);
 		if (word == null || Set.of("item/minecraft:air", "block/minecraft:air", "block/minecraft:cave_air",
 				"block/minecraft:void_air").contains(event.object)) return false;
 		if (gear.containsKey(event.action)) return event.count == 1 && !event.water && gear.get(event.action).contains(event.object);
 		if (event.count != 1 && switch (event.action) {
-			case PLACE, BREAK_BLOCK, OPEN, EAT, FINISH_EATING, DRINK -> true;
+			case PLACE, BREAK_BLOCK, OPEN, OPEN_DOOR, CLOSE_DOOR, EAT, FINISH_EATING, DRINK -> true;
 			case LOOK -> !event.object.startsWith("item/");
 			default -> false;
 		}) return false;
 		boolean item = event.object.startsWith("item/");
 		boolean block = event.object.startsWith("block/");
 		return switch (event.action) {
+			case RING_BELL -> event.count == 1 && event.object.equals("block/minecraft:bell");
+			case PRESS_BUTTON -> event.count == 1 && block && event.object.endsWith("_button");
+			case PULL_LEVER -> event.count == 1 && event.object.equals("block/minecraft:lever");
+			case TUNE_NOTE -> event.count == 1 && event.object.equals("block/minecraft:note_block");
 			case LOOK -> true;
-			case HOLD, HAVE, DROP, CRAFT, PICKUP -> item;
+			case HOTBAR -> item && event.count == 1;
+			case HOLD, HAVE, DROP, CRAFT, PICKUP, STORE, TAKE_OUT, COLLECT_OUTPUT, PUT_HOPPER, TAKE_HOPPER -> item;
+			case OFFHAND -> item && event.count == 1;
+			case DEFEAT -> event.count == 1 && gear.get(Action.ATTACK).contains(event.object)
+					&& !Set.of("entity/minecraft:player", "entity/minecraft:armor_stand",
+							"entity/minecraft:mannequin").contains(event.object);
+			case FEED -> event.count == 1 && FEEDABLE.contains(event.object);
+			case TAME -> event.count == 1 && TAMABLE.contains(event.object);
+			case FINISH_DIG, FINISH_REMOVE -> event.count == 1 && finishedBlock(event.object) == event.action;
 			case BREAK_BLOCK, PLACE -> block;
-			case OPEN -> block && (event.object.endsWith("shulker_box") ||
+			case CLEAR_GRASS, PICK_FLOWER, HARVEST -> event.count == 1 && removedPlant(event.object, true) == event.action;
+			case OPEN, CLOSE_STORAGE -> event.count == 1 && block && (event.object.endsWith("shulker_box") || event.object.endsWith("copper_chest") ||
 					Set.of("chest", "trapped_chest", "ender_chest", "barrel")
 							.contains(event.object.substring("block/minecraft:".length())));
+			case OPEN_DOOR, CLOSE_DOOR -> block && !event.object.equals("block/minecraft:iron_door")
+					&& !event.object.equals("block/minecraft:iron_trapdoor")
+					&& door(event.object);
 			case DRINK -> item && word.category.equals("drink") && !event.water;
 			case EAT, FINISH_EATING -> item && word.category.equals("food");
 			default -> false;
 		};
 	}
 
+	private static final Set<String> TAMABLE = Set.of("entity/minecraft:wolf", "entity/minecraft:cat",
+			"entity/minecraft:parrot", "entity/minecraft:horse", "entity/minecraft:donkey", "entity/minecraft:mule",
+			"entity/minecraft:llama", "entity/minecraft:trader_llama", "entity/minecraft:nautilus",
+			"entity/minecraft:zombie_nautilus");
+
+	private static final Set<String> FEEDABLE = Set.of("entity/minecraft:cow", "entity/minecraft:sheep",
+			"entity/minecraft:chicken", "entity/minecraft:pig", "entity/minecraft:rabbit", "entity/minecraft:goat",
+			"entity/minecraft:mooshroom", "entity/minecraft:bee", "entity/minecraft:turtle", "entity/minecraft:frog",
+			"entity/minecraft:sniffer", "entity/minecraft:armadillo");
+
+	public static Action finishedBlock(String object) {
+		if (!object.startsWith("block/minecraft:")) return null;
+		return switch (object.substring("block/minecraft:".length())) {
+			case "sand", "red_sand", "dirt", "gravel", "clay", "mud", "snow", "snow_block", "stone", "deepslate",
+					"cobblestone", "coal_ore", "iron_ore", "gold_ore", "diamond_ore", "copper_ore",
+					"deepslate_coal_ore", "deepslate_iron_ore", "deepslate_diamond_ore" -> Action.FINISH_DIG;
+			case "torch", "wall_torch", "ladder", "crafting_table", "furnace", "chest", "barrel",
+					"smoker", "blast_furnace", "brewing_stand", "bookshelf", "scaffolding" -> Action.FINISH_REMOVE;
+			default -> null;
+		};
+	}
+
 	public Sentence next(Event event, RandomGenerator random) {
 		if (!supports(event)) throw new IllegalArgumentException("Invalid action and object: " + event);
-		var variants = templates.get(event.action.key());
+		if (event.action == Action.HOTBAR) return render(event, 0);
+		var variants = variants(event);
 		int skip = last.getOrDefault(event.key(), -1);
 		int index = random.nextInt(skip < 0 || variants.size() == 1 ? variants.size() : variants.size() - 1);
 		if (skip >= 0 && index >= skip && variants.size() > 1) index++;
@@ -155,8 +250,14 @@ public final class Vocabulary {
 				};
 	}
 
-	private static String plural(String noun) {
+	static String plural(String noun) {
 		if (noun.equals("book and quill")) return "books and quills";
+		if (noun.endsWith("shelf")) return noun.substring(0, noun.length() - 1) + "ves";
+		if (noun.equals("rabbit foot")) return "rabbit feet";
+		if (noun.endsWith("fungus")) return noun.substring(0, noun.length() - 2) + "i";
+		if (noun.equals("cactus")) return "cacti";
+		if (noun.startsWith("bucket containing ")) return "buckets" + noun.substring("bucket".length());
+		if (noun.equals("bottle o' enchanting")) return "bottles o' enchanting";
 		int of = noun.indexOf(" of ");
 		if (of >= 0) return plural(noun.substring(0, of)) + noun.substring(of);
 		int with = noun.indexOf(" with ");
@@ -170,12 +271,29 @@ public final class Vocabulary {
 		return noun + "s";
 	}
 
-	int variantCount(Event event) { return templates.get(event.action.key()).size(); }
+	private List<List<String>> variants(Event event) {
+		return templates.get(event.tool == null ? event.action.key() : "attack_with_tool");
+	}
 
-	Sentence render(Event event, int index) {
+	int variantCount(Event event) { return event.action == Action.HOTBAR ? 1 : variants(event).size(); }
+
+	public Sentence render(Event event, int index) {
 		if (!supports(event)) throw new IllegalArgumentException("Unverified event: " + event);
-		var template = templates.get(event.action.key()).get(index);
+		if (event.action == Action.HOTBAR) {
+			if (index != 0) throw new IndexOutOfBoundsException(index);
+			Word word = wordFor(event);
+			return new Sentence("obj_" + event.key(), word.chinese, word.pinyin,
+					word.english.toLowerCase(Locale.ROOT).replace("tnt", "TNT"), event.action);
+		}
+		var template = variants(event).get(index);
+		if (event.tool != null) {
+			Word tool = words.get(event.tool);
+			template = List.of(template.getFirst().replace("{tool}", tool.chinese),
+					template.get(1).replace("{tool}", String.join(" ", tool.pinyin)),
+					template.get(2).replace("{tool}", tool.article + " " + tool.english.toLowerCase(Locale.ROOT)));
+		}
 		String id = "obj_" + event.key() + "_" + index;
+		if (event.action == Action.WEAR_HEAD || event.action == Action.WEAR_ARMOR) id += "_put_on";
 		if (!template.getFirst().contains("{object}")) {
 			return new Sentence(id, template.getFirst(), List.of(template.get(1).split(" ")), template.get(2), event.action);
 		}

@@ -10,6 +10,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
 public final class SystemVoices {
+	public static final String DEFAULT_VOICE = "Yun (Premium)";
+	public static final int NORMAL_RATE = 150;
 	private static final Pattern ENTRY = Pattern.compile("^(.+?)\\s+(zh[_-](?:CN|TW|SG)|cmn[_-]\\w+)\\s+#");
 	private static final String SAY = "/usr/bin/say";
 
@@ -32,15 +34,19 @@ public final class SystemVoices {
 	}
 
 	private static int priority(String name) {
-		if (name.equals("Yun (Premium)")) return 0;
+		if (name.equals(DEFAULT_VOICE)) return 0;
 		if (name.endsWith("(Premium)")) return 1;
 		return name.endsWith("(Enhanced)") ? 2 : 3;
 	}
 
 	public static byte[] render(String voice, String text) throws IOException, InterruptedException, UnsupportedAudioFileException {
+		return render(voice, text, NORMAL_RATE);
+	}
+
+	public static byte[] render(String voice, String text, int rate) throws IOException, InterruptedException, UnsupportedAudioFileException {
 		var file = Files.createTempFile("mandarin-line-", ".wav");
 		try {
-			run(new ProcessBuilder(SAY, "-v", voice, "-r", "150", "-o", file.toString(),
+			run(new ProcessBuilder(SAY, "-v", voice, "-r", Integer.toString(rate), "-o", file.toString(),
 					"--data-format=LEI16@22050", text));
 			try (var audio = AudioSystem.getAudioInputStream(file.toFile())) {
 				byte[] pcm = audio.readAllBytes();
