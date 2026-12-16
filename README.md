@@ -8,6 +8,8 @@ By **Chocolate Chinese Gaming** · [Support on Patreon](https://patreon.com/Choc
 
 You know what you're doing in Minecraft. Now hear how to say it in Mandarin. This client-side Fabric mod pairs short spoken sentences with what you see and do, so you can keep playing without stopping for quizzes.
 
+[Download and install](#install) · [CurseForge App](#curseforge-app) · [Modrinth App](#modrinth-app)
+
 | Chop an oak log with an axe | Pick up the dropped log |
 | :---: | :---: |
 | Wǒ zài **kǎn** mù tou | Wǒ **jiǎn dào** le mù tou |
@@ -31,16 +33,47 @@ You know what you're doing in Minecraft. Now hear how to say it in Mandarin. Thi
 
 The [Serena build](#offline-mandarin-with-serena) includes 6,794 offline recordings. Try **K → Level → Play example** in a world. Anki is optional.
 
-Upgrading from **Comprehensible Input**? Mandarin Immersion uses the same mod ID and settings. Replace the old mod in your profile and keep only one copy.
-
 ## Install
 
-Open [Releases](https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases) and choose **1.0.0-serena.7**. Use **one** of these downloads.
+Choose **one** download from the [Serena.7 release](https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases/tag/v1.0.0-serena.7) for **Minecraft Java Edition 26.4** and **Java 25**.
 
-- **New profile** — Import `mandarin-immersion-1.0.0-serena.7.mrpack` in the Modrinth App. It includes the mod and sets up Fabric for you.
-- **Existing Fabric profile** — Use Minecraft Java Edition **26.4**, Java **25**, Fabric Loader **0.20.1** and Fabric API **0.169.3+26.4**. Place `mandarin-immersion-1.0.0-serena.7.jar` alongside Fabric API in the profile’s `mods` folder. Remove the previous copy of this mod first.
+| Where you want to play | File to download |
+| --- | --- |
+| [CurseForge App](#curseforge-app) or an [existing Modrinth instance](#modrinth-app) | [Local mod (.jar)][jar] |
+| [New Modrinth instance](#new-modrinth-instance) | [Modpack (.mrpack)][mrpack] |
 
-Start a singleplayer world and press **K → Level → Play example** to check the voice. No server mod is required. Some actions, including crafting at a workbench and ringing a bell, need confirmation from the integrated singleplayer server.
+[jar]: https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases/download/v1.0.0-serena.7/mandarin-immersion-1.0.0-serena.7.jar
+[mrpack]: https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases/download/v1.0.0-serena.7/mandarin-immersion-1.0.0-serena.7.mrpack
+
+**Upgrading?** Close Minecraft and move the old Mandarin Immersion or Comprehensible Input JAR out of `mods` first. Both names use the same mod ID and settings. Keep only one copy per instance.
+
+### CurseForge App
+
+1. Close Minecraft. In CurseForge, open **Minecraft → My Modpacks**. Select a profile or click **Create**. Use **Minecraft 26.4** and **Fabric** as the mod loader (version **0.20.1** or later).
+2. In that profile, choose **Add Content** (sometimes **Add More Content**) and install [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) for **26.4** if it's missing.
+3. Click **⋯** next to **Play** and choose **Open Folder**. Copy [`mandarin-immersion-1.0.0-serena.7.jar`][jar] into that profile’s `mods` folder, alongside Fabric API. Leave the JAR intact.
+4. Return to the same profile and click **Play**.
+
+> **Open Folder does nothing?** Find the [Minecraft Modding Folder](https://support.curseforge.com/support/solutions/articles/9000238895-how-to-move-your-minecraft-modding-folder) path under **Settings → Minecraft**. Paste it into Finder (**Shift + Command + G**) or the File Explorer address bar. Open `Instances/<profile folder>/mods`. If the folder name looks unfamiliar, check the `name` field in the profile’s `minecraftinstance.json` before copying the JAR.
+
+### Modrinth App
+
+#### Install a local JAR
+
+1. Close Minecraft. In **Library**, open an instance with **Minecraft 26.4** and **Fabric Loader 0.20.1 or later**. To create one with those settings, choose **+ → Custom setup**.
+2. Open **Content → Browse content** and install [Fabric API](https://modrinth.com/mod/fabric-api) for **26.4** if needed.
+3. Return to **Content → Upload files** and select [`mandarin-immersion-1.0.0-serena.7.jar`][jar]. You can also drag the JAR onto the **Content** page.
+4. Click **Play** on that instance.
+
+> **Manual option for step 3.** Right-click the instance in **Library**, choose **Open folder** and copy the JAR into `mods`.
+
+#### New Modrinth instance
+
+Choose **+ → Upload a modpack** and select [`mandarin-immersion-1.0.0-serena.7.mrpack`][mrpack]. The pack already contains Mandarin Immersion, so skip the separate JAR. Modrinth sets up Fabric Loader and downloads Fabric API. When installation finishes, click **Play**.
+
+### Check the installation
+
+Start a singleplayer world. Press **K** (or **Esc → Mandarin**) and choose **Level → Play example**. You should hear a Mandarin sentence and see its caption. No server mod is required. Some actions, including crafting at a workbench and ringing a bell, need confirmation from the integrated singleplayer server.
 
 The optional `SHA256SUMS.txt` lists the checksums for both downloads. GitHub’s source archives are for developers.
 
