@@ -4,9 +4,9 @@ import com.plortinus.comprehensibleinput.Action;
 import com.plortinus.comprehensibleinput.LearningLevel;
 import com.plortinus.comprehensibleinput.Vocabulary;
 import com.plortinus.comprehensibleinput.Vocabulary.Event;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -30,14 +30,18 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-// Only the latest incidental pickup competes for speech. Other items can still be reviewed.
+// Each confirmed occurrence owns its context, even when two packets carry identical items.
 public final class ObjectEvents {
-	private static Event pending, held;
+	private record Pending(Event event, Event weapon) {
+		Event resolve(Vocabulary vocabulary) {
+			if (event.action() == Action.ATTACK) return vocabulary.attack(weapon, event);
+			return vocabulary.supports(event) ? event : null;
+		}
+	}
+	private static final ArrayDeque<Pending> pending = new ArrayDeque<>();
 	// Most facts need no object. Keep the actual stack's identity when it changes the words.
 	private static final LinkedHashMap<Action, Event> facts = new LinkedHashMap<>();
 	private static final List<Event> related = new ArrayList<>();
-	private static final LinkedHashSet<Event> pickups = new LinkedHashSet<>();
-	private static boolean pickupLast;
 	private static LocalPlayer jumper;
 	private static double takeoff;
 
@@ -54,18 +58,11 @@ public final class ObjectEvents {
 	}
 
 	public static void submit(Event event) {
-		if (event == null) return;
-		pickupLast = event != null && event.action() == Action.PICKUP;
-		if (pickupLast) pickups.addLast(event);
-		else {
-			pending = event;
-			held = null;
-		}
+		if (event != null) pending.addLast(new Pending(event, null));
 	}
 
 	public static void attack(Event weapon, Event target) {
-		submit(target);
-		held = weapon;
+		if (target != null) pending.addLast(new Pending(target, weapon));
 	}
 
 	// The integrated server can confirm results that a remote client can only predict.
@@ -82,7 +79,10 @@ public final class ObjectEvents {
 	}
 
 	public static void confirmedFact(ServerPlayer player, Action action, Event source) {
-		if (action != null) local(player, () -> facts.putLast(action, source));
+		if (action != null) local(player, () -> {
+			var previous = facts.putLast(action, source);
+			if (previous != null) related.add(previous);
+		});
 	}
 
 	static void confirmedSpear(ServerPlayer player, List<Event> results) {
@@ -136,22 +136,26 @@ public final class ObjectEvents {
 	}
 
 	static Event takeMenu() {
-		if (pending == null || !pending.action().inMenu()) return null;
-		var result = pending;
-		pending = held = null;
-		return result;
+		for (var it = pending.iterator(); it.hasNext();) {
+			var event = it.next().event();
+			if (!event.action().inMenu()) continue;
+			it.remove();
+			return event;
+		}
+		return null;
 	}
 
-	static void keepLatest() {
-		if (pickupLast) {
-			pending = held = null;
-			while (pickups.size() > 1) pickups.removeFirst();
-		} else pickups.clear();
+	// A paused screen or a manual lookup must not accumulate a speech backlog.
+	static void keepLatest(Vocabulary vocabulary, Consumer<Event> historyOnly) {
+		while (pending.size() > 1) {
+			var earlier = pending.removeFirst().resolve(vocabulary);
+			if (earlier != null) historyOnly.accept(earlier);
+		}
 	}
 
 	static void clear() {
 		clearFacts();
-		clearObjects();
+		pending.clear();
 	}
 
 	static void clearFacts() {
@@ -159,23 +163,25 @@ public final class ObjectEvents {
 		related.clear();
 	}
 
-	private static void clearObjects() {
-		pending = held = null;
-		pickups.clear();
-		pickupLast = false;
-	}
-
 	static List<Event> poll(Vocabulary vocabulary, boolean follow, Consumer<Event> historyOnly) {
-		if (!follow) keepLatest();
-		var event = pending != null && pending.action() == Action.ATTACK
-				? vocabulary.attack(held, pending) : vocabulary.supports(pending) ? pending : null;
-		var pickup = pickups.isEmpty() ? null : pickups.removeLast();
-		// Wheat and seeds often arrive on the same tick. Do not lose one or queue extra audio.
-		for (var earlier : pickups) if (vocabulary.supports(earlier)) historyOnly.accept(earlier);
-		var item = vocabulary.supports(pickup) ? pickup : null;
-		clearObjects();
-		if (event == null) return item == null ? List.of() : List.of(item);
-		return item == null ? List.of(event) : List.of(event, item);
+		if (pending.isEmpty()) return List.of();
+		var events = new ArrayList<Event>(pending.size());
+		int primary = -1, pickup = -1;
+		boolean dropped = false;
+		while (!pending.isEmpty()) {
+			var event = pending.removeFirst().resolve(vocabulary);
+			if (event == null) continue;
+			// Only the first drop in a burst can be spoken. In Follow mode keep one
+			// incidental pickup as a fallback if the direct action is already known.
+			if (follow && event.action() == Action.PICKUP) pickup = events.size();
+			else if (event.action() != Action.DROP || !dropped) primary = events.size();
+			if (event.action() == Action.DROP) dropped = true;
+			events.add(event);
+		}
+		for (int i = 0; i < events.size(); i++)
+			if (i != primary && i != pickup) historyOnly.accept(events.get(i));
+		if (primary < 0) return pickup < 0 ? List.of() : List.of(events.get(pickup));
+		return pickup < 0 ? List.of(events.get(primary)) : List.of(events.get(primary), events.get(pickup));
 	}
 
 	// Candidate for local voice preparation only. A pickup is still confirmed

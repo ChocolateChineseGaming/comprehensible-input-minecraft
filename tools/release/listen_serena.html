@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Serena · 中文旁白库</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163932;--pine:#14634d;--warm:#f6f5ee;--line:#d6ded4;--dim:#536c62;--paper:#fffffa;--gold:#ffdf92}
+body{margin:0;background:var(--warm);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1120px;padding:38px 26px;margin:auto}
+header,.row,.foot,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.35;margin:5px 0}
+p{margin:4px 0;color:var(--dim)}
+.brand{font-size:11px;letter-spacing:.18em;font-weight:750;color:var(--pine)}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:11px;padding:9px 14px;background:var(--paper)}
+button{cursor:pointer;font-weight:550;transition:background .12s}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{background:#e8f2e9}
+button:focus-visible,input:focus-visible{outline:3px solid #d59334;outline-offset:2px}
+.primary,button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+button.primary:not(:disabled):hover,button[aria-pressed=true]:hover{background:#0d493b}
+nav{margin:26px 0 16px;justify-content:flex-start;gap:8px}
+nav button{font-size:14px}
+nav span{margin-left:7px;opacity:.78;font-size:12px}
+#search{flex:1;min-width:215px;padding:10px 15px}
+.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:19px;align-items:start}
+.card,.catalog{border-radius:20px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.card{position:sticky;top:15px}
+.hero{background:#113f36;color:#fff;padding:22px 24px}
+.hero .row{color:#d8e9dc;font-size:13px}
+#phrase{min-height:180px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:16px 3px;padding:21px 0}
+#phrase span{display:grid;gap:5px;align-self:center;justify-items:center;min-width:1em;font-size:clamp(26px,3vw,37px);line-height:1.23}
+#phrase b{font-weight:550}
+#phrase small{color:var(--gold);font-size:.46em;line-height:1.2}
+#phrase span:last-child{position:relative}
+#phrase em{position:absolute;font-style:normal;left:100%;bottom:0}
+#phrase.long span{font-size:clamp(21px,2.4vw,29px)}
+.track{height:4px;border-radius:4px;overflow:hidden;background:#477067}
+#progress{height:4px;border-radius:4px;background:var(--gold);width:0}
+#notice{font-size:13px;color:#daeee6;text-align:center;margin:10px 0 0;min-height:22px}
+.panel{padding:18px 20px}
+.controls{flex-wrap:nowrap;gap:8px}
+.controls button{flex:1;white-space:nowrap;padding-inline:10px}
+.controls .primary{flex:1.4}
+#versions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#versions button{flex:1;font-size:14px;padding:10px 6px}
+#flag{width:100%;margin-top:12px;font-size:14px}
+#flag[aria-pressed=true]{background:#f9e3b2;color:#593e0c;border-color:#e1c47f}
+.hint{font-size:13px;color:var(--dim);padding:12px 0 0}
+.catalog>.row,.foot{padding:11px 16px;font-size:13px;color:var(--dim)}
+.catalog>.row{background:#eef1e8}
+#results{min-height:300px}
+.entry{display:flex;align-items:center;text-align:left;width:100%;background:transparent;padding:10px 15px;border-width:0 0 1px;border-radius:0;gap:10px;font-weight:500;line-height:1.5}
+.entry[aria-current=true]{background:#e2f1e5;box-shadow:inset 4px 0 var(--pine);font-weight:700}
+.entry small{color:var(--dim);font-size:11px;white-space:nowrap}
+.entry .icon{color:var(--pine);font-size:12px}
+.entry .name{flex:1}
+.entry i{color:#976400;font-size:12px;font-style:normal}
+.foot button{font-size:13px;padding-block:6px}
+#empty{padding:30px;text-align:center;color:var(--dim)}
+footer{color:var(--dim);font-size:12px;padding:17px 0}
+@media(max-width:800px){main{padding:20px 14px}.grid{grid-template-columns:1fr;gap:14px}.card{position:static}.hero{padding:14px 18px}#phrase{min-height:130px}nav{margin:15px 0 12px;gap:6px}nav button{padding:6px 9px}#search{flex-basis:100%}.panel{padding:14px 12px}.controls button{padding-inline:6px}#phrase.long span{font-size:23px}header{gap:7px}#export{padding:7px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="brand">SERENA　/　MANDARIN AUDIO</div><h1>中文旁白库</h1><p id="stat"></p></div>
+<button id="export" disabled>导出重录清单</button>
+</header>
+<nav aria-label="筛选录音"><input type="search" id="search" aria-label="搜索汉字或拼音" placeholder="搜索汉字或拼音，如小麦、xiao mai"></nav>
+<div class="grid">
+<div class="card">
+<section class="hero" aria-label="正在试听">
+<div class="row"><span id="level"></span><span id="counter"></span></div>
+<div id="phrase"></div>
+<div class="track"><div id="progress"></div></div>
+<p role="status" id="notice"></p>
+</section>
+<div class="panel">
+<div class="controls"><button id="prev">← 上一条</button><button id="play" class="primary">▶ 播放</button><button id="next">下一条 →</button></div>
+<div id="versions"></div>
+<button id="flag" aria-pressed="false">标记重录</button>
+<div class="hint">点击右侧条目或按方向键切换并播放。空格播放或停止。标记只保存在本机浏览器中。</div>
+</div>
+</div>
+<section class="catalog" aria-label="录音列表">
+<div class="row"><strong id="total"></strong><span>点击试听</span></div>
+<div id="results"></div>
+<div class="foot"><button id="back">上一页</button><span id="page"></span><button id="forward">下一页</button></div>
+</section>
+</div>
+<footer>本地无损试听 · 游戏安装包使用同一批录音的 Ogg 版本。历史专用旧句保留原文，部分没有拼音。</footer>
+</main>
+<script type="application/json" id="library">##LIBRARY##</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const labels={0:'全部',15:'初级',50:'中级',150:'常速','-1':'待重录'};
+const details={15:'初级　·　HSK 1–3',50:'中级　·　HSK 4–6',150:'常速　·　原句与查询'};
+const normalize=text=>text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s。]/g,'');
+const rows=JSON.parse(byId('library').textContent).map(([id,text,rate,py,duration])=>(
+  {id,text,rate,py,duration,search:normalize(text+' '+py.join(' '))}));
+const byText=new Map();
+for(const r of rows){
+  if(!byText.has(r.text))byText.set(r.text,[]);
+  byText.get(r.text).push(r);
+}
+const saved='serena-record-again-v1',marked=new Set();
+try{for(const id of JSON.parse(localStorage.getItem(saved)||'[]'))marked.add(id)}catch{}
+const count=()=>rows.filter(r=>marked.has(r.id)).length;
+const pageSize=12;
+let current=rows[0],items=rows,group=0,page=0,player=null;
+function element(tag,text,css){
+  const node=document.createElement(tag);node.textContent=text;
+  if(css)node.className=css;
+  return node;
+}
+function makeButton(text,fn){
+  const b=element('button',text);b.onclick=fn;return b;
+}
+byId('stat').textContent=rows.length.toLocaleString('zh-CN')+' 条录音，'+byText.size.toLocaleString('zh-CN')+' 种中文说法';
+const filters=new Map();
+for(const g of [0,15,50,150,-1]){
+  const b=makeButton(labels[g],()=>{ group=g;refresh() });
+  b.append(element('span',g===-1?'':String(g?rows.filter(r=>r.rate===g).length:rows.length)));
+  filters.set(g,b);byId('search').before(b);
+}
+function stop(message=''){
+  if(player){const old=player;player=null;old.pause()}
+  byId('progress').style.width='0';
+  byId('play').textContent='▶ 播放';byId('notice').textContent=message;
+}
+function start(){
+  stop();
+  const audio=new Audio('masters/'+current.id+'.wav');player=audio;
+  byId('play').textContent='■ 停止';byId('notice').textContent='正在播放　·　'+current.duration.toFixed(2)+' 秒';
+  audio.ontimeupdate=()=>{if(player===audio)byId('progress').style.width=(100*audio.currentTime/current.duration)+'%'};
+  audio.onended=()=>{if(player===audio)stop('播放完毕')};
+  function failed(){if(player===audio)stop('无法播放，请确认 masters 文件夹与本页放在一起。')}
+  audio.onerror=failed;audio.play().catch(failed);
+}
+function list(){
+  const n=count();
+  for(const [g,b] of filters)b.setAttribute('aria-pressed',String(g===group));
+  filters.get(-1).querySelector('span').textContent=String(n);
+  byId('export').disabled=!n;
+  const pages=Math.max(1,Math.ceil(items.length/pageSize));page=Math.min(pages-1,Math.max(0,page));
+  byId('back').disabled=page===0;byId('forward').disabled=page>=pages-1;
+  byId('page').textContent=String(page+1)+' / '+pages;
+  byId('total').textContent='找到 '+items.length+' 条录音';
+  const results=byId('results');results.replaceChildren();
+  if(!items.length){const empty=element('p',group===-1?'没有符合条件的重录标记。':'没有匹配的录音。试试更短的词。');empty.id='empty';results.append(empty)}
+  for(const r of items.slice(page*pageSize,(page+1)*pageSize)){
+    const b=makeButton('',()=>select(r,true));b.className='entry';
+    b.setAttribute('aria-current',String(current===r));
+    b.append(element('span','▶','icon'),element('span',r.text,'name'));
+    if(marked.has(r.id))b.append(element('i','重录'));
+    b.append(element('small',labels[r.rate]+' · '+r.duration.toFixed(2)+' 秒'));results.append(b);
+  }
+}
+function draw(){
+  const box=byId('phrase');box.replaceChildren();byId('versions').replaceChildren();
+  const index=items.indexOf(current);
+  for(const id of ['flag','play'])byId(id).disabled=!current;
+  byId('next').disabled=!current||index===items.length-1;
+  byId('prev').disabled=!current||index===0;
+  byId('flag').setAttribute('aria-pressed',String(Boolean(current&&marked.has(current.id))));
+  byId('flag').textContent=current&&marked.has(current.id)?'已标记重录 · 点击取消':'标记重录';
+  byId('level').textContent=current?details[current.rate]:'Serena';
+  byId('counter').textContent=index>=0?(index+1)+' / '+items.length:'';
+  box.setAttribute('aria-label',current?current.text:'无匹配录音');
+  if(!current){box.textContent='暂无录音';return}
+  const text=current.text.replace(/。$/,'');box.className=text.length>8?'long':'';
+  Array.from(text).forEach((ch,i)=>{
+    const s=element('span','');s.append(element('small',current.py[i]||''),element('b',ch));
+    if(i===text.length-1&&current.text.endsWith('。'))s.append(element('em','。'));
+    box.append(s);
+  });
+  const versions=byText.get(current.text);
+  for(const r of versions)if(r!==current){
+    byId('versions').append(makeButton('听'+labels[r.rate]+'版 · '+r.duration.toFixed(2)+' 秒',()=>{
+      if(!items.includes(r)){group=0;byId('search').value=r.text;filter()}
+      select(r,true);
+    }));
+  }
+}
+function select(r,play){
+  current=r;stop(r?'Serena　·　'+r.duration.toFixed(2)+' 秒':'');
+  if(r)page=Math.floor(items.indexOf(r)/pageSize);
+  draw();list();if(play&&r)start();
+}
+function filter(){
+  const q=normalize(byId('search').value);
+  items=rows.filter(r=>(group===0||(group===-1?marked.has(r.id):r.rate===group))&&r.search.includes(q));
+}
+function refresh(){filter();page=0;select(items[0]||null,false)}
+function step(delta){const r=items[items.indexOf(current)+delta];if(r)select(r,true)}
+byId('search').oninput=refresh;
+byId('back').onclick=()=>{page--;list()};
+byId('forward').onclick=()=>{page++;list()};
+byId('prev').onclick=()=>step(-1);byId('next').onclick=()=>step(1);
+byId('play').onclick=()=>player?stop('已停止'):start();
+byId('flag').onclick=()=>{
+  if(marked.has(current.id))marked.delete(current.id);else marked.add(current.id);
+  try{localStorage.setItem(saved,JSON.stringify([...marked]))}catch{byId('notice').textContent='请在关闭页面前导出标记'}
+  if(group===-1)refresh();else{draw();list()}
+};
+byId('export').onclick=()=>{
+  const text=rows.filter(r=>marked.has(r.id)).map(r=>[labels[r.rate],r.text,r.py.join(' '),r.id].join('\t')).join('\n');
+  const a=document.createElement('a');a.download='Serena-重录清单.txt';
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+document.addEventListener('keydown',e=>{
+  if(e.target===byId('search')||e.ctrlKey||e.altKey||e.metaKey||!current)return;
+  if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='Escape')stop('已停止');
+  else if(e.code==='Space'&&e.target.tagName!=='BUTTON')byId('play').click();
+  else return;
+  e.preventDefault();
+});
+select(current,false);
+</script>
+</body></html>

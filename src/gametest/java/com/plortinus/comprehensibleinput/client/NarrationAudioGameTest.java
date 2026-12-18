@@ -99,8 +99,10 @@ public final class NarrationAudioGameTest implements FabricClientGameTest {
 							|| !mod.selectedVoice.name().equals(PackagedSpeech.PUBLIC_NARRATOR)
 							|| mod.voices.size() != 1) throw new AssertionError("Unexpected local fallback " + card);
 					var silent = new AnkiCard(line, "", null, null);
-					if (!mod.forHistory(silent).equals(card) || !silent.voice().isEmpty())
+					if (!mod.forHistory(silent, null).equals(card) || !silent.voice().isEmpty())
 						throw new AssertionError("Silent History fallback");
+					if (mod.forHistory(silent, LearningLevel.INTERMEDIATE).rate() != LearningLevel.INTERMEDIATE.speechRate)
+						throw new AssertionError("Legacy silent History lost its original level");
 					mod.requestReading(card);
 				});
 				context.waitFor(c -> heard.size() == 2, 600);

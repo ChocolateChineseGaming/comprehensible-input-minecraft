@@ -1,0 +1,21 @@
+.card { font-family: system-ui, sans-serif; text-align:center; font-size:21px; padding:24px; }
+.zh { font-size:40px; line-height:2; margin-bottom:12px; }
+ruby { margin:0 .12em; } rt { font-size:18px; color:#915600; }
+.nightMode rt { color:#ffda8b; }
+
+.zh { line-break:strict; text-wrap:balance; color:inherit; }
+.card { max-width:860px; margin:auto; overflow-wrap:anywhere; }
+.card:not(.nightMode) rt { color:#925200; }
+.nightMode .card rt, .card.nightMode rt { color:#ffda8b; }
+.mi-scene { line-height:1; }
+.mi-phrase { display:inline-block; white-space:nowrap; }
+.mi-phrase ruby { white-space:normal; }
+.mi-scene { margin:14px auto 0; max-width:540px; }
+.mi-scene img { display:block; width:100%; height:auto; max-height:unset; margin:auto; }
+
+@media (max-width:570px) {
+  .card { padding:12px 4px; font-size:18px; }
+  .zh { font-size:clamp(23px,7.7vw,40px); line-height:2.1; }
+  ruby { margin:0 .065em; }
+  rt { font-size:clamp(12px,3.8vw,18px); }
+}

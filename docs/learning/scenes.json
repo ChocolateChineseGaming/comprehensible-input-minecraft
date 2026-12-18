@@ -1,0 +1,1095 @@
+{
+  "edition": "hsk-syllabus-2025",
+  "senses": {
+    "正": [
+      490,
+      2,
+      "副"
+    ],
+    "着": [
+      488,
+      2,
+      "助"
+    ],
+    "关": [
+      651,
+      3,
+      "动"
+    ],
+    "给": [
+      61,
+      2,
+      "介"
+    ],
+    "毛": [
+      767,
+      5,
+      "名"
+    ],
+    "起": [
+      798,
+      3,
+      "动"
+    ],
+    "土": [
+      1753,
+      4,
+      "名"
+    ]
+  },
+  "extensions": {
+    "奶": {
+      "category": "everyday",
+      "english": "milk"
+    },
+    "斧头": {
+      "category": "everyday",
+      "english": "axe"
+    },
+    "羊毛": {
+      "category": "everyday",
+      "english": "wool"
+    },
+    "胡萝卜": {
+      "category": "everyday",
+      "english": "carrot"
+    },
+    "牛排": {
+      "category": "everyday",
+      "english": "steak"
+    },
+    "烤土豆": {
+      "category": "everyday",
+      "english": "baked potato"
+    },
+    "熟鸡肉": {
+      "category": "everyday",
+      "english": "cooked chicken"
+    },
+    "熟鱼": {
+      "category": "everyday",
+      "english": "cooked fish"
+    },
+    "骆驼": {
+      "category": "everyday",
+      "english": "camel"
+    },
+    "沙": {
+      "category": "everyday",
+      "english": "sand"
+    },
+    "顺着": {
+      "category": "everyday",
+      "english": "along"
+    },
+    "雷雨": {
+      "category": "everyday",
+      "english": "thunderstorm"
+    },
+    "原木": {
+      "category": "game",
+      "english": "log"
+    },
+    "圆石": {
+      "category": "game",
+      "english": "cobblestone"
+    },
+    "深板岩": {
+      "category": "game",
+      "english": "deepslate"
+    },
+    "黑曜石": {
+      "category": "game",
+      "english": "obsidian"
+    },
+    "煤矿": {
+      "category": "game",
+      "english": "coal ore"
+    },
+    "铁矿": {
+      "category": "game",
+      "english": "iron ore"
+    },
+    "金矿": {
+      "category": "game",
+      "english": "gold ore"
+    },
+    "铜矿": {
+      "category": "game",
+      "english": "copper ore"
+    },
+    "钻石矿": {
+      "category": "game",
+      "english": "diamond ore"
+    },
+    "红石矿": {
+      "category": "game",
+      "english": "redstone ore"
+    },
+    "绿宝石矿": {
+      "category": "game",
+      "english": "emerald ore"
+    },
+    "青金石矿": {
+      "category": "game",
+      "english": "lapis lazuli ore"
+    },
+    "下界石英矿": {
+      "category": "game",
+      "english": "Nether quartz ore"
+    },
+    "沙砾": {
+      "category": "game",
+      "english": "gravel"
+    },
+    "黏土": {
+      "category": "game",
+      "english": "clay"
+    },
+    "金苹果": {
+      "category": "game",
+      "english": "golden apple"
+    },
+    "甜浆果": {
+      "category": "game",
+      "english": "sweet berries"
+    },
+    "药水": {
+      "category": "game",
+      "english": "potion"
+    },
+    "矿车": {
+      "category": "game",
+      "english": "minecart"
+    },
+    "生命值": {
+      "category": "game",
+      "english": "health points"
+    },
+    "饥饿值": {
+      "category": "game",
+      "english": "hunger points"
+    }
+  },
+  "grammar": {
+    "1.12": [
+      "名量词「个」",
+      "专用名量词",
+      "个"
+    ],
+    "1.15": [
+      "程度副词「很」",
+      "程度副词",
+      "很"
+    ],
+    "1.20": [
+      "否定副词「没」",
+      "否定副词",
+      "没（有）"
+    ],
+    "1.21": [
+      "介词「在」引出处所",
+      "介词",
+      "处所",
+      "在"
+    ],
+    "1.24": [
+      "结构助词「的」",
+      "结构助词",
+      "的1"
+    ],
+    "1.30": [
+      "动宾短语",
+      "基本结构类型",
+      "动宾短语"
+    ],
+    "1.34": [
+      "方位短语「手里」",
+      "方位短语"
+    ],
+    "1.39": [
+      "数量短语修饰名词",
+      "数量短语作定语"
+    ],
+    "1.42": [
+      "动词谓语句",
+      "动词谓语句"
+    ],
+    "1.43": [
+      "形容词谓语句",
+      "形容词谓语句"
+    ],
+    "1.52": [
+      "“是”字句",
+      "等同或类属"
+    ],
+    "1.57": [
+      "用工具做动作",
+      "前一动作是后一动作的方式"
+    ],
+    "1.60": [
+      "并列复句「也」",
+      "并列复句",
+      "也"
+    ],
+    "1.62": [
+      "完成态「了」",
+      "完成态",
+      "了1"
+    ],
+    "1.63": [
+      "变化态「了」",
+      "变化态",
+      "了2"
+    ],
+    "1.64": [
+      "进行态「在 / 正在」",
+      "进行态",
+      "在/正在+动词"
+    ],
+    "1.65": [
+      "进行态「在…呢」",
+      "进行态",
+      "在/正在+动词",
+      "呢"
+    ],
+    "1.66": [
+      "进行态「呢」",
+      "进行态",
+      "……呢"
+    ],
+    "2.5": [
+      "离合词",
+      "离合词",
+      "跑步"
+    ],
+    "2.16": [
+      "时间副词「正」",
+      "时间副词",
+      "正"
+    ],
+    "2.22": [
+      "介词「往」",
+      "方向",
+      "往"
+    ],
+    "2.24": [
+      "介词「给」",
+      "引出对象",
+      "给"
+    ],
+    "2.48": [
+      "结果补语「完」",
+      "结果补语",
+      "/完"
+    ],
+    "2.51": [
+      "趋向补语「起来」",
+      "趋向补语",
+      "起来"
+    ],
+    "2.58": [
+      "“是”字句表特征",
+      "说明或特征"
+    ],
+    "2.72": [
+      "持续的状态「着」",
+      "持续态",
+      "状态的持续"
+    ],
+    "2.73": [
+      "持续的动作「着」",
+      "持续态",
+      "动作的持续"
+    ],
+    "3.12": [
+      "名量词「把」",
+      "专用名量词",
+      "把"
+    ],
+    "3.57": [
+      "结果补语「到 / 上」",
+      "结果补语",
+      "+到",
+      "/上"
+    ],
+    "3.58": [
+      "动作的结果「起 / 下」",
+      "结果意义",
+      "/起",
+      "/下"
+    ],
+    "3.69": [
+      "把 + 宾语 + 动词 + 补语",
+      "“把”字句1",
+      "动词+结果补语"
+    ],
+    "4.56": [
+      "把 + 宾语 + 动词 + 了",
+      "“把”字句2",
+      "宾语+动词+了"
+    ]
+  },
+  "chapters": [
+    {
+      "id": "apple",
+      "zh": "苹果与奶",
+      "en": "An apple and milk",
+      "aim": [
+        "拿着、在吃、吃完，最后换成喝奶。",
+        "Hold an apple, eat it, finish it, then drink milk."
+      ],
+      "lines": [
+        {
+          "photo": "apple",
+          "cue": [
+            "玩家手里拿着一个苹果。数量来自当前手持物品栏。",
+            "There is one apple in the selected slot."
+          ],
+          "kind": "manual",
+          "fact": "HOLD",
+          "forms": [
+            {
+              "words": "我 拿 着 一 个 苹果",
+              "pinyin": "Wǒ ná zhe yí ge píng guǒ",
+              "english": "I’m holding an apple.",
+              "focus": "拿着",
+              "grammar": [
+                "2.72",
+                "1.12",
+                "1.39"
+              ]
+            },
+            {
+              "words": "我 手 里 拿 着 一 个 苹果",
+              "pinyin": "Wǒ shǒu lǐ ná zhe yí ge píng guǒ",
+              "english": "I’m holding an apple in my hand.",
+              "focus": "手里拿着",
+              "grammar": [
+                "2.72",
+                "1.34",
+                "1.12",
+                "1.39"
+              ]
+            }
+          ],
+          "name": "手里的苹果",
+          "keyword": {
+            "words": "苹果",
+            "pinyin": "píng guǒ",
+            "english": "apple"
+          },
+          "title": "Holding an apple"
+        },
+        {
+          "photo": "bite",
+          "subject": "item/minecraft:apple",
+          "cue": [
+            "玩家正在吃苹果。中途松手就跳过完成句。",
+            "The apple moves toward the mouth. Releasing early cancels the completion line."
+          ],
+          "kind": "auto",
+          "fact": "EAT_APPLE",
+          "forms": [
+            {
+              "words": "我 在 吃 苹果",
+              "pinyin": "Wǒ zài chī píng guǒ",
+              "english": "I’m eating an apple.",
+              "focus": "在吃",
+              "grammar": [
+                "1.64"
+              ]
+            },
+            {
+              "words": "我 正在 吃 苹果",
+              "pinyin": "Wǒ zhèng zài chī píng guǒ",
+              "english": "I’m eating an apple.",
+              "focus": "正在吃",
+              "grammar": [
+                "1.64"
+              ]
+            },
+            {
+              "words": "我 正 吃 着 苹果 呢",
+              "pinyin": "Wǒ zhèng chī zhe píng guǒ ne",
+              "english": "I’m eating an apple.",
+              "focus": "正吃着…呢",
+              "grammar": [
+                "2.16",
+                "2.73",
+                "1.66"
+              ]
+            }
+          ],
+          "name": "正在吃苹果",
+          "before": "apple",
+          "cancel": "interrupt",
+          "keyword": {
+            "words": "吃",
+            "pinyin": "chī",
+            "english": "to eat"
+          },
+          "title": "Eating an apple"
+        },
+        {
+          "photo": "eaten",
+          "subject": "item/minecraft:apple",
+          "cue": [
+            "已确认这次进食完成。仅凭手里的苹果消失，无法判定吃完了。",
+            "The player finished eating. An item disappearing from the hand alone would not prove it."
+          ],
+          "kind": "auto",
+          "fact": "FINISH_EATING",
+          "forms": [
+            {
+              "words": "我 吃 完 苹果 了",
+              "pinyin": "Wǒ chī wán píng guǒ le",
+              "english": "I’ve finished eating the apple.",
+              "focus": "吃完…了",
+              "grammar": [
+                "2.48",
+                "1.63"
+              ]
+            },
+            {
+              "words": "我 把 苹果 吃 完 了",
+              "pinyin": "Wǒ bǎ píng guǒ chī wán le",
+              "english": "I’ve finished eating the apple.",
+              "focus": "把…吃完了",
+              "grammar": [
+                "3.69",
+                "2.48",
+                "1.62"
+              ]
+            }
+          ],
+          "name": "吃完苹果",
+          "before": "bite",
+          "keyword": {
+            "words": "吃完",
+            "pinyin": "chī wán",
+            "english": "to finish eating"
+          },
+          "title": "Finished eating"
+        },
+        {
+          "photo": "milk",
+          "subject": "item/minecraft:milk_bucket",
+          "cue": [
+            "玩家正在喝奶。奶桶只能确认里面是奶，无法判断奶的来源或是否喝完。",
+            "The player is drinking milk. The bucket does not identify its source or confirm that the player finished drinking."
+          ],
+          "kind": "auto",
+          "fact": "DRINK_MILK",
+          "forms": [
+            {
+              "words": "我 在 喝 奶",
+              "pinyin": "Wǒ zài hē nǎi",
+              "english": "I’m drinking milk.",
+              "focus": "在喝",
+              "grammar": [
+                "1.64"
+              ]
+            },
+            {
+              "words": "我 正在 喝 奶",
+              "pinyin": "Wǒ zhèng zài hē nǎi",
+              "english": "I’m drinking milk.",
+              "focus": "正在喝",
+              "grammar": [
+                "1.64"
+              ]
+            }
+          ],
+          "name": "喝奶",
+          "keyword": {
+            "words": "奶",
+            "pinyin": "nǎi",
+            "english": "milk"
+          },
+          "title": "Drinking milk"
+        }
+      ],
+      "shortTitle": "Apple & milk",
+      "startAt": "bite"
+    },
+    {
+      "id": "food",
+      "zh": "食物对照",
+      "en": "Food",
+      "shortTitle": "Food",
+      "startAt": "carrot",
+      "aim": [
+        "保留“我在吃”，只换食物。",
+        "Keep 我在吃 and change only the food."
+      ],
+      "lines": [
+        {
+          "photo": "bread",
+          "name": "吃面包",
+          "title": "Eating bread",
+          "before": "bread-held",
+          "fact": "EAT_BREAD",
+          "kind": "auto",
+          "item": "minecraft:bread",
+          "cue": [
+            "玩家正在吃面包。面包是词表中的 HSK 1 词。",
+            "The player is eating bread. 面包 is on the HSK 1 list."
+          ],
+          "keyword": {
+            "words": "面包",
+            "pinyin": "miàn bāo",
+            "english": "bread"
+          },
+          "forms": [
+            {
+              "sourceId": "eat_bread",
+              "words": "我 在 吃 面包",
+              "pinyin": "Wǒ zài chī miàn bāo",
+              "english": "I’m eating bread.",
+              "focus": "面包",
+              "grammar": [
+                "1.64"
+              ]
+            },
+            {
+              "sourceId": "eat_bread__now",
+              "words": "我 正在 吃 面包",
+              "pinyin": "Wǒ zhèng zài chī miàn bāo",
+              "english": "I’m eating bread right now.",
+              "focus": "面包",
+              "grammar": [
+                "1.64"
+              ]
+            }
+          ]
+        },
+        {
+          "photo": "carrot",
+          "name": "吃胡萝卜",
+          "title": "Eating a carrot",
+          "before": "carrot-held",
+          "fact": "EAT_CARROT",
+          "kind": "auto",
+          "item": "minecraft:carrot",
+          "cue": [
+            "玩家正在吃胡萝卜。和面包那句对照，只有食物变了。",
+            "The player is eating a carrot. Compare with bread. Only the food changes."
+          ],
+          "keyword": {
+            "words": "胡萝卜",
+            "pinyin": "hú luó bo",
+            "english": "carrot"
+          },
+          "forms": [
+            {
+              "sourceId": "eat_carrot",
+              "words": "我 在 吃 胡萝卜",
+              "pinyin": "Wǒ zài chī hú luó bo",
+              "english": "I’m eating a carrot.",
+              "focus": "胡萝卜",
+              "grammar": [
+                "1.64"
+              ]
+            },
+            {
+              "sourceId": "eat_carrot__now",
+              "words": "我 正在 吃 胡萝卜",
+              "pinyin": "Wǒ zhèng zài chī hú luó bo",
+              "english": "I’m eating a carrot right now.",
+              "focus": "胡萝卜",
+              "grammar": [
+                "1.64"
+              ]
+            }
+          ]
+        },
+        {
+          "photo": "steak",
+          "name": "吃牛排",
+          "title": "Eating steak",
+          "before": "steak-held",
+          "fact": "EAT_BEEF",
+          "kind": "auto",
+          "item": "minecraft:cooked_beef",
+          "cue": [
+            "玩家正在吃牛排。画面没有显示烹饪过程。",
+            "The player is eating steak. The scene does not show how it was cooked."
+          ],
+          "keyword": {
+            "words": "牛排",
+            "pinyin": "niú pái",
+            "english": "steak"
+          },
+          "forms": [
+            {
+              "sourceId": "eat_beef",
+              "words": "我 在 吃 牛排",
+              "pinyin": "Wǒ zài chī niú pái",
+              "english": "I’m eating steak.",
+              "focus": "牛排",
+              "grammar": [
+                "1.64"
+              ]
+            },
+            {
+              "sourceId": "eat_beef__now",
+              "words": "我 正在 吃 牛排",
+              "pinyin": "Wǒ zhèng zài chī niú pái",
+              "english": "I’m eating steak right now.",
+              "focus": "牛排",
+              "grammar": [
+                "1.64"
+              ]
+            }
+          ]
+        },
+        {
+          "photo": "golden",
+          "name": "吃金苹果",
+          "title": "Eating a golden apple",
+          "before": "golden-held",
+          "fact": "EAT_GOLDEN_APPLE",
+          "kind": "auto",
+          "item": "minecraft:golden_apple",
+          "cue": [
+            "玩家正在吃金苹果。保留完整物品名，区别于普通苹果和附魔金苹果。",
+            "The player is eating a golden apple. The full name distinguishes it from a regular apple and an enchanted golden apple."
+          ],
+          "keyword": {
+            "words": "金苹果",
+            "pinyin": "jīn píng guǒ",
+            "english": "golden apple"
+          },
+          "forms": [
+            {
+              "sourceId": "eat_golden_apple",
+              "words": "我 在 吃 金苹果",
+              "pinyin": "Wǒ zài chī jīn píng guǒ",
+              "english": "I’m eating a golden apple.",
+              "focus": "金苹果",
+              "grammar": [
+                "1.64"
+              ]
+            },
+            {
+              "sourceId": "eat_golden_apple__now",
+              "words": "我 正在 吃 金苹果",
+              "pinyin": "Wǒ zhèng zài chī jīn píng guǒ",
+              "english": "I’m eating a golden apple right now.",
+              "focus": "金苹果",
+              "grammar": [
+                "1.64"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "zh": "林间小屋",
+      "en": "The cottage",
+      "aim": [
+        "分清打开和关上，再把门换成箱子。",
+        "Contrast open and close, then listen for the same verb with a chest."
+      ],
+      "lines": [
+        {
+          "photo": "opened",
+          "subject": "block/minecraft:spruce_door",
+          "observed": {"playerInteracted": true, "wasOpen": false, "open": true},
+          "before": "door",
+          "cue": [
+            "玩家亲手把门从关着变成开着。仅看到开着的门，不能说是自己开的。",
+            "The player opened this door. Seeing an open door alone cannot establish who opened it."
+          ],
+          "kind": "design",
+          "fact": "DOOR_OPEN",
+          "forms": [
+            {
+              "words": "我 打开 了 门",
+              "pinyin": "Wǒ dǎ kāi le mén",
+              "english": "I opened the door.",
+              "focus": "打开了",
+              "grammar": [
+                "1.62"
+              ]
+            },
+            {
+              "words": "我 把 门 打开 了",
+              "pinyin": "Wǒ bǎ mén dǎ kāi le",
+              "english": "I opened the door.",
+              "focus": "把…打开了",
+              "grammar": [
+                "4.56",
+                "1.62"
+              ]
+            }
+          ],
+          "name": "打开门",
+          "keyword": {
+            "words": "打开",
+            "pinyin": "dǎ kāi",
+            "english": "to open"
+          },
+          "title": "Opening the door"
+        },
+        {
+          "photo": "closed",
+          "subject": "block/minecraft:spruce_door",
+          "observed": {"playerInteracted": true, "wasOpen": true, "open": false},
+          "before": "inside",
+          "cue": [
+            "从屋内看，玩家刚把同一扇门关上。",
+            "From inside, the player closed the same door."
+          ],
+          "kind": "design",
+          "fact": "DOOR_CLOSE",
+          "forms": [
+            {
+              "words": "我 关 上 了 门",
+              "pinyin": "Wǒ guān shàng le mén",
+              "english": "I closed the door.",
+              "focus": "关上了",
+              "grammar": [
+                "3.57",
+                "1.62"
+              ]
+            },
+            {
+              "words": "我 把 门 关 上 了",
+              "pinyin": "Wǒ bǎ mén guān shàng le",
+              "english": "I closed the door.",
+              "focus": "把…关上了",
+              "grammar": [
+                "3.69",
+                "3.57",
+                "1.62"
+              ]
+            }
+          ],
+          "name": "关上门",
+          "keyword": {
+            "words": "关上",
+            "pinyin": "guān shàng",
+            "english": "to close"
+          },
+          "title": "Closing the door"
+        },
+        {
+          "photo": "box-open",
+          "subject": "block/minecraft:chest",
+          "observed": {"playerInteracted": true, "wasOpen": false, "open": true},
+          "before": "box",
+          "cue": [
+            "测试中打开了箱子，画面截在关掉界面、箱盖还没落下时。没有证据表明拿了物品。",
+            "The player opened the chest. The picture shows the lid just after the menu closed. No item transfer is assumed."
+          ],
+          "kind": "local",
+          "fact": "OPEN",
+          "forms": [
+            {
+              "words": "我 打开 了 箱子",
+              "pinyin": "Wǒ dǎ kāi le xiāng zi",
+              "english": "I opened the chest.",
+              "focus": "打开了",
+              "grammar": [
+                "1.62"
+              ]
+            },
+            {
+              "words": "我 把 箱子 打开 了",
+              "pinyin": "Wǒ bǎ xiāng zi dǎ kāi le",
+              "english": "I opened the chest.",
+              "focus": "把…打开了",
+              "grammar": [
+                "4.56",
+                "1.62"
+              ]
+            }
+          ],
+          "name": "打开箱子",
+          "keyword": {
+            "words": "箱子",
+            "pinyin": "xiāng zi",
+            "english": "chest"
+          },
+          "title": "Opening a chest"
+        }
+      ],
+      "shortTitle": "Cottage"
+    },
+    {
+      "id": "sheep",
+      "zh": "羊圈里",
+      "en": "In the sheep pen",
+      "aim": [
+        "学“一把剪刀”，分清剪下和捡起。",
+        "Listen for the measure word 把, then distinguish shearing from picking up."
+      ],
+      "lines": [
+        {
+          "photo": "shears",
+          "cue": [
+            "玩家手里有一把剪刀。此时羊身上的毛还在。",
+            "The player is holding shears. The sheep still has its wool."
+          ],
+          "kind": "manual",
+          "fact": "HOLD",
+          "forms": [
+            {
+              "words": "我 拿 着 一 把 剪刀",
+              "pinyin": "Wǒ ná zhe yì bǎ jiǎn dāo",
+              "english": "I’m holding a pair of shears.",
+              "focus": "一把剪刀",
+              "grammar": [
+                "2.72",
+                "3.12",
+                "1.39"
+              ]
+            },
+            {
+              "words": "我 手 里 拿 着 一 把 剪刀",
+              "pinyin": "Wǒ shǒu lǐ ná zhe yì bǎ jiǎn dāo",
+              "english": "I’m holding a pair of shears in my hand.",
+              "focus": "手里拿着",
+              "grammar": [
+                "2.72",
+                "3.12",
+                "1.34",
+                "1.39"
+              ]
+            }
+          ],
+          "name": "拿着剪刀",
+          "keyword": {
+            "words": "剪刀",
+            "pinyin": "jiǎn dāo",
+            "english": "shears"
+          },
+          "title": "Holding shears"
+        },
+        {
+          "photo": "shorn",
+          "subject": "entity/minecraft:sheep",
+          "cue": [
+            "玩家用剪刀剪下了羊毛。此时还没有确认捡起。",
+            "The sheep has been shorn. A pickup has yet to be confirmed."
+          ],
+          "kind": "local",
+          "fact": "SHEAR_SHEEP",
+          "forms": [
+            {
+              "words": "我 用 剪刀 剪 了 羊毛",
+              "pinyin": "Wǒ yòng jiǎn dāo jiǎn le yáng máo",
+              "english": "I used shears to cut the wool.",
+              "focus": "用…剪了",
+              "grammar": [
+                "1.57",
+                "1.62"
+              ]
+            },
+            {
+              "words": "我 用 剪刀 给 羊 剪 了 毛",
+              "pinyin": "Wǒ yòng jiǎn dāo gěi yáng jiǎn le máo",
+              "english": "I cut the wool off the sheep with shears.",
+              "focus": "给羊剪了毛",
+              "grammar": [
+                "1.57",
+                "2.24",
+                "1.62"
+              ]
+            }
+          ],
+          "name": "剪下羊毛",
+          "before": "shears",
+          "keyword": {
+            "words": "羊毛",
+            "pinyin": "yáng máo",
+            "english": "wool"
+          },
+          "title": "Shearing the sheep"
+        },
+        {
+          "photo": "fleeced",
+          "observed": {"pickedUpByPlayer": "item/minecraft:white_wool", "inInventory": "item/minecraft:white_wool", "count": 2},
+          "subject": "item/minecraft:white_wool",
+          "before": "shorn",
+          "cue": [
+            "地上的白色羊毛进入了玩家的物品栏。",
+            "The white wool on the ground entered the player's inventory."
+          ],
+          "kind": "auto",
+          "fact": "PICKUP",
+          "forms": [
+            {
+              "words": "我 捡 起 了 羊毛",
+              "pinyin": "Wǒ jiǎn qǐ le yáng máo",
+              "english": "I picked up the wool.",
+              "focus": "捡起了",
+              "grammar": [
+                "3.58",
+                "1.62"
+              ]
+            },
+            {
+              "words": "我 把 羊毛 捡 起来 了",
+              "pinyin": "Wǒ bǎ yáng máo jiǎn qǐ lai le",
+              "english": "I picked up the wool.",
+              "focus": "把…捡起来了",
+              "grammar": [
+                "3.69",
+                "2.51",
+                "1.62"
+              ]
+            }
+          ],
+          "name": "捡到羊毛",
+          "keyword": {
+            "words": "捡起",
+            "pinyin": "jiǎn qǐ",
+            "english": "to pick up"
+          },
+          "title": "Picking up wool"
+        }
+      ],
+      "shortTitle": "Sheep pen"
+    },
+    {
+      "id": "wood",
+      "zh": "树林里",
+      "en": "In the woods",
+      "aim": [
+        "用熟悉的“木头”练习“用……砍”和“把……捡起来”。",
+        "Keep 木头 and practise naming the tool with 用 and the object with 把."
+      ],
+      "lines": [
+        {
+          "photo": "axe",
+          "cue": [
+            "拿着斧头时，只描述手中的物品。",
+            "The axe is in hand. Chopping has not started."
+          ],
+          "kind": "manual",
+          "fact": "HOLD",
+          "forms": [
+            {
+              "words": "我 拿 着 一 把 斧头",
+              "pinyin": "Wǒ ná zhe yì bǎ fǔ tou",
+              "english": "I’m holding an axe.",
+              "focus": "一把斧头",
+              "grammar": [
+                "2.72",
+                "3.12",
+                "1.39"
+              ]
+            },
+            {
+              "words": "我 手 里 拿 着 一 把 斧头",
+              "pinyin": "Wǒ shǒu lǐ ná zhe yì bǎ fǔ tou",
+              "english": "I’m holding an axe in my hand.",
+              "focus": "手里拿着",
+              "grammar": [
+                "2.72",
+                "3.12",
+                "1.34",
+                "1.39"
+              ]
+            }
+          ],
+          "name": "拿着斧头",
+          "keyword": {
+            "words": "斧头",
+            "pinyin": "fǔ tou",
+            "english": "axe"
+          },
+          "title": "Holding an axe"
+        },
+        {
+          "photo": "cut",
+          "subject": "block/minecraft:oak_log",
+          "cue": [
+            "玩家正用斧头砍一块木头。不能据此判断整棵树是否倒下，或玩家接下来打算做什么。",
+            "The player is chopping wood with an axe. We cannot infer what happened to the whole tree or what the player plans to do."
+          ],
+          "kind": "auto",
+          "fact": "CHOPPING",
+          "forms": [
+            {
+              "words": "我 在 用 斧头 砍 木头",
+              "pinyin": "Wǒ zài yòng fǔ tou kǎn mù tou",
+              "english": "I’m chopping wood with an axe.",
+              "focus": "在用…砍",
+              "grammar": [
+                "1.64",
+                "1.57"
+              ]
+            },
+            {
+              "words": "我 正在 用 斧头 砍 木头",
+              "pinyin": "Wǒ zhèng zài yòng fǔ tou kǎn mù tou",
+              "english": "I’m chopping wood with an axe.",
+              "focus": "正在用…砍",
+              "grammar": [
+                "1.64",
+                "1.57"
+              ]
+            }
+          ],
+          "name": "砍木头",
+          "before": "axe",
+          "keyword": {
+            "words": "砍",
+            "pinyin": "kǎn",
+            "english": "to chop"
+          },
+          "title": "Chopping wood"
+        },
+        {
+          "photo": "log",
+          "observed": {"pickedUpByPlayer": "item/minecraft:oak_log", "inInventory": "item/minecraft:oak_log", "count": 1},
+          "subject": "item/minecraft:oak_log",
+          "before": "wood",
+          "cue": [
+            "已确认玩家捡到了这块木头。只看到地上的木头时，先保持安静。",
+            "The player picked up the wood. Seeing it on the ground alone would not trigger this line."
+          ],
+          "kind": "auto",
+          "fact": "PICKUP",
+          "forms": [
+            {
+              "words": "我 捡 起 了 木头",
+              "pinyin": "Wǒ jiǎn qǐ le mù tou",
+              "english": "I picked up the wood.",
+              "focus": "捡起了",
+              "grammar": [
+                "3.58",
+                "1.62"
+              ]
+            },
+            {
+              "words": "我 把 木头 捡 起来 了",
+              "pinyin": "Wǒ bǎ mù tou jiǎn qǐ lai le",
+              "english": "I picked up the wood.",
+              "focus": "把…捡起来了",
+              "grammar": [
+                "3.69",
+                "2.51",
+                "1.62"
+              ]
+            }
+          ],
+          "name": "捡到木头",
+          "keyword": {
+            "words": "木头",
+            "pinyin": "mù tou",
+            "english": "wood"
+          },
+          "title": "Picking up wood"
+        }
+      ],
+      "shortTitle": "Woods"
+    }
+  ]
+}

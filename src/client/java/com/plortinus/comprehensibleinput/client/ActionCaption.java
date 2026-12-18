@@ -6,11 +6,14 @@ import com.plortinus.comprehensibleinput.LearningSettings;
 import com.plortinus.comprehensibleinput.SentenceLibrary.Sentence;
 import com.plortinus.comprehensibleinput.client.mixin.MenuPositionAccessor;
 import com.plortinus.comprehensibleinput.client.mixin.ToastManagerAccessor;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 
 final class ActionCaption {
 	private final LearningSettings learning;
@@ -131,20 +134,31 @@ final class ActionCaption {
 			if (pinyin) widths[i] = Math.max(widths[i], font.width(sentence.pinyin().get(i)) + 5);
 			total += widths[i];
 		}
-		int half = (Math.max(total + font.width(sentence.punctuation()) * 2, english ? font.width(sentence.english()) : 0) + 1) / 2 + 5;
-		// Vanilla toasts use a 160-pixel column on the right. Keep the saved anchor when it fits.
+		int punctuation = font.width(sentence.punctuation());
 		int width = side > 0 ? side : graphics.guiWidth();
+		int wrapWidth = Math.max(48, side - 20);
+		var rows = side > 0 ? wrap(widths, wrapWidth - punctuation) : List.of(new Row(0, widths.length, total));
+		List<FormattedCharSequence> translation = english && side > 0
+				? font.split(Component.literal(sentence.english()), wrapWidth) : List.of();
+		int contentWidth = side > 0 ? wrapWidth : Math.max(total + 2 * punctuation, english ? font.width(sentence.english()) : 0);
+		for (var row : rows) contentWidth = Math.max(contentWidth, row.width() + punctuation);
+		int half = (contentWidth + 1) / 2 + 5;
+		// Vanilla toasts use a 160-pixel column on the right. Keep the saved anchor when it fits.
 		int available = width;
 		if (menuSpace > 0 || !position.bottom && fixedY < 0) {
 			var toasts = (ToastManagerAccessor) Minecraft.getInstance().gui.toastManager();
 			if (!toasts.comprehensibleInput$occupiedSlots().isEmpty()) available -= 160;
 		}
-		float scale = Math.min(1f, (available - 16f) / (2 * half));
+		int margin = side > 0 ? Math.min(4, side / 4) : 8;
+		float scale = Math.min(1f, (available - 2f * margin) / (2 * half));
 		int chineseY = pinyin ? font.lineHeight + 8 : 5;
-		int height = chineseY + font.lineHeight + (english ? font.lineHeight + 8 : 5);
+		int pitch = chineseY + font.lineHeight + 2;
+		int englishY = (rows.size() - 1) * pitch + chineseY + font.lineHeight + 5;
+		int height = englishY + (english ? Math.max(1, translation.size()) * (font.lineHeight + 2) + 1 : 0);
 		if (menuSpace > 0) scale = Math.min(scale, (float) menuSpace / height);
+		if (side > 0) scale = Math.min(scale, (graphics.guiHeight() - 2f * fixedY) / height);
 		int radius = (int) Math.ceil(half * scale);
-		int center = Math.min(position.centerX(width, radius), available - 8 - radius);
+		int center = Math.min(position.centerX(width, radius), available - margin - radius);
 		int y = fixedY >= 0 ? fixedY : position.topY(graphics.guiHeight(), (int) Math.ceil(height * scale));
 		var pose = graphics.pose();
 		pose.pushMatrix();
@@ -152,17 +166,53 @@ final class ActionCaption {
 		pose.scale(scale, scale);
 		graphics.fill(-half, 0, half, height, (alpha / 2) << 24);
 		int opacity = alpha << 24;
-		int x = -total / 2;
-		for (int i = 0; i < widths.length; i++) {
-			int mid = x + widths[i] / 2;
-			if (pinyin) graphics.centeredText(font, sentence.pinyin().get(i), mid, 5, opacity | 0xFFDE85);
-			graphics.centeredText(font, characters.get(i), mid, chineseY, opacity | 0xFFFFFF);
-			if (i == widths.length - 1 && !sentence.punctuation().isEmpty()) {
-				graphics.text(font, sentence.punctuation(), mid + (font.width(characters.get(i)) + 1) / 2, chineseY, opacity | 0xFFFFFF);
+		int offset = 0;
+		for (var row : rows) {
+			int x = -(row.width() + (side > 0 && row.end() == widths.length ? punctuation : 0)) / 2;
+			for (int i = row.start(); i < row.end(); i++) {
+				int mid = x + widths[i] / 2;
+				if (pinyin) graphics.centeredText(font, sentence.pinyin().get(i), mid, offset + 5, opacity | 0xFFDE85);
+				graphics.centeredText(font, characters.get(i), mid, offset + chineseY, opacity | 0xFFFFFF);
+				if (i == widths.length - 1 && punctuation > 0) {
+					graphics.text(font, sentence.punctuation(), mid + (font.width(characters.get(i)) + 1) / 2,
+							offset + chineseY, opacity | 0xFFFFFF);
+				}
+				x += widths[i];
 			}
-			x += widths[i];
+			offset += pitch;
 		}
-		if (english) graphics.centeredText(font, sentence.english(), 0, chineseY + font.lineHeight + 5, opacity | 0xE2E8F0);
+		if (english && side == 0) graphics.centeredText(font, sentence.english(), 0, englishY, opacity | 0xE2E8F0);
+		for (var line : translation) {
+			graphics.centeredText(font, line, 0, englishY, opacity | 0xE2E8F0);
+			englishY += font.lineHeight + 2;
+		}
 		pose.popMatrix();
+	}
+
+	record Row(int start, int end, int width) {}
+
+	// A character and its pinyin form one cell. Balance adjacent rows so a final
+	// syllable is not left on its own when a phrase fits on two similar lines.
+	static List<Row> wrap(int[] widths, int limit) {
+		var rows = new ArrayList<Row>();
+		for (int start = 0; start < widths.length;) {
+			int end = start + 1, width = widths[start];
+			while (end < widths.length && width + widths[end] <= limit) width += widths[end++];
+			rows.add(new Row(start, end, width));
+			start = end;
+		}
+		for (int i = rows.size() - 1; i > 0; i--) {
+			var left = rows.get(i - 1);
+			var right = rows.get(i);
+			int split = right.start(), a = left.width(), b = right.width();
+			while (split > left.start() + 1 && a - b > widths[split - 1] && b + widths[split - 1] <= limit) {
+				int cell = widths[--split];
+				a -= cell;
+				b += cell;
+			}
+			rows.set(i - 1, new Row(left.start(), split, a));
+			rows.set(i, new Row(split, right.end(), b));
+		}
+		return rows;
 	}
 }

@@ -111,6 +111,10 @@ final class SurvivalSession implements AutoCloseable {
 				.filter(e -> e.card().sentence().action() == action).count());
 	}
 
+	long plays(Action action) {
+		return context.computeOnClient(c -> sounds.stream().filter(s -> s.action() == action).count());
+	}
+
 	void unchanged(Action action, long before) {
 		if (count(action) != before) throw new AssertionError("Unexpected " + action);
 	}

@@ -102,8 +102,10 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 				var expected = follow ? List.of(placed, pickup) : List.of(directFirst ? pickup : placed);
 				var quiet = new ArrayList<Event>();
 				if (!ObjectEvents.poll(mod.vocabulary, follow, quiet::add).equals(expected)
-						|| !ObjectEvents.poll(mod.vocabulary, follow, quiet::add).isEmpty() || !quiet.isEmpty())
+						|| !ObjectEvents.poll(mod.vocabulary, follow, quiet::add).isEmpty()
+						|| !quiet.equals(follow ? List.of() : List.of(directFirst ? placed : pickup)))
 					throw new AssertionError("Wrong order or delayed playback");
+				quiet.clear();
 				var wheat = new Event(Action.PICKUP, "item/minecraft:wheat", 1);
 				var harvest = new Event(Action.HARVEST, "block/minecraft:wheat", 1);
 				var first = directFirst ? wheat : pickup;
@@ -113,7 +115,7 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 				ObjectEvents.submit(last);
 				var primary = ObjectEvents.poll(mod.vocabulary, follow, quiet::add);
 				if (!primary.equals(follow ? List.of(harvest, last) : List.of(last))
-						|| !quiet.equals(follow ? List.of(first) : List.of())
+						|| !quiet.equals(follow ? List.of(first) : List.of(harvest, first))
 						|| !ObjectEvents.poll(mod.vocabulary, follow, quiet::add).isEmpty())
 					throw new AssertionError("Simultaneous wheat and seed pickups " + primary + " / " + quiet);
 			}

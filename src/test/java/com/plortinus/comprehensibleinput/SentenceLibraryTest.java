@@ -60,10 +60,16 @@ class SentenceLibraryTest {
 		String root = "/assets/comprehensible-input/";
 		try (var reader = new InputStreamReader(getClass().getResourceAsStream(root + "sounds.json"))) {
 			var sounds = JsonParser.parseReader(reader).getAsJsonObject();
+			boolean personal = Boolean.getBoolean("comprehensibleInput.testPersonal");
+			if (!personal && !PackagedSpeech.portable()) assertEquals(Set.of("system_voice"), sounds.keySet());
 			for (var lines : library.actions().values()) {
 				for (var sentence : lines) {
 					assertEquals(sentence.chinese(), String.join("", sentence.characters()) + "。");
 					assertEquals(sentence.action().key(), new AnkiCard(sentence, "Yun", "", null).fields().get("Action"));
+					if (!personal && !PackagedSpeech.portable()) {
+						assertNull(getClass().getResource(root + "sounds/" + sentence.id() + ".ogg"));
+						continue;
+					}
 					var keys = PackagedSpeech.portable()
 							? List.of(PackagedSpeech.recording(PackagedSpeech.PUBLIC_NARRATOR, sentence.chinese()))
 							: List.of(sentence.id(), sentence.id() + "_binbin", sentence.id() + "_tingting");

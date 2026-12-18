@@ -51,6 +51,20 @@ class NarrationSchedulerTest {
 		}
 	}
 
+	@Test void classicIgnoresSavedLearningModeButProtectsManualReadingAndTheHurtTimer() {
+		for (var mode : NarrationPace.Mode.values()) {
+			scheduler.reset();
+			var pace = NarrationPace.DEFAULT.withMode(mode);
+			for (var action : List.of(HURT, DEATH, RESPAWN, WAKE_UP)) {
+				var line = LearnerNarration.playerState(action);
+				assertEquals(HISTORY, scheduler.decide(1, ORIGINAL, pace, line, null, true, true, false));
+				assertEquals(SHOW, scheduler.decide(2, ORIGINAL, pace, line, null, false, true, false));
+			}
+			assertEquals(SKIP, scheduler.decide(3, ORIGINAL, pace,
+					LearnerNarration.playerState(HURT), null, false, false, false));
+		}
+	}
+
 	@Test void playerEventsRespectOnDemandAndManualReading() {
 		var quiet = IMMERSIVE.withMode(NarrationPace.Mode.ON_DEMAND);
 		for (var action : List.of(HURT, DEATH, RESPAWN, WAKE_UP)) {

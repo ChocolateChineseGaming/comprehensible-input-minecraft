@@ -43,4 +43,10 @@ logs/
 __pycache__/
 *.pyc
 mandarin-immersion-*.jar
+comprehensible-input-*.jar
 *.mrpack
+
+# Local development recordings. Public builds restore only a verified voice pack.
+/src/main/resources/assets/comprehensible-input/sounds/
+/src/main/resources/assets/comprehensible-input/sounds.json
+/src/main/resources/assets/comprehensible-input/offline*.json

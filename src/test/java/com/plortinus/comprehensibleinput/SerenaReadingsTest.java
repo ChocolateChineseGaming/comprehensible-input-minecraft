@@ -349,6 +349,38 @@ class SerenaReadingsTest {
 	}
 
 	@Test @EnabledIfSystemProperty(named = "comprehensibleInput.testSerena", matches = "true")
+	void silentHistoryKeepsItsRecordedSpeedAcrossLevelChanges() throws Exception {
+		var event = new Event(COLLECT_OUTPUT, "item/minecraft:netherite_scrap", 1);
+		var line = learner.event(event, BEGINNER, vocabulary.render(event, 0));
+		assertEquals("我取出了下界合金碎片。", line.chinese());
+		for (var recorded : List.of(BEGINNER, INTERMEDIATE)) {
+			var silent = new AnkiCard(line, "", null, null, recorded.speechRate);
+			var legacy = new AnkiCard(line, "", null, null);
+			assertEquals(recorded.speechRate, PackagedSpeech.forHistory(legacy, recorded).rate());
+			var asset = PackagedSpeech.recording(PackagedSpeech.PUBLIC_NARRATOR, line.chinese(), recorded.speechRate);
+			assertNotNull(asset);
+			for (var current : LearningLevel.values()) {
+				var replay = PackagedSpeech.forHistory(silent, current);
+				assertSame(line, replay.sentence());
+				assertEquals(recorded.speechRate, replay.rate());
+				assertEquals(asset, replay.suffix());
+				assertNotNull(replay.withAudio(null).audio());
+			}
+			assertNull(silent.suffix());
+		}
+	}
+
+	@Test void historyRateUsesLevelOnlyForLegacySilentCards() {
+		var line = learner.examples(BEGINNER).getFirst();
+		var old = new AnkiCard(line, "", null, null);
+		var normal = new AnkiCard(line, "Test", null, null);
+		var slow = new AnkiCard(line, "", null, null, BEGINNER.speechRate);
+		assertEquals(INTERMEDIATE.speechRate, PackagedSpeech.historyRate(old, INTERMEDIATE));
+		assertEquals(SystemVoices.NORMAL_RATE, PackagedSpeech.historyRate(normal, BEGINNER));
+		assertEquals(BEGINNER.speechRate, PackagedSpeech.historyRate(slow, INTERMEDIATE));
+	}
+
+	@Test @EnabledIfSystemProperty(named = "comprehensibleInput.testSerena", matches = "true")
 	void oldSilentHistoryCanReplayAndExportTheExactNewAudioWithoutChangingItsEntry() throws Exception {
 		var flower = new Event(PICKUP, "item/minecraft:wildflowers", 1);
 		var line = learner.event(flower, BEGINNER, vocabulary.render(flower, 0));

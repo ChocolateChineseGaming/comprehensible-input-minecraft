@@ -472,23 +472,28 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.waitForScreen(PauseScreen.class);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null && !c.isPaused());
-			boolean packed = PackagedSpeech.voices().contains(Voice.FALLBACK.getFirst().name());
-			context.runOnClient(c -> {
+			String expectedSound = context.computeOnClient(c -> {
 				heard.clear();
 				c.getSoundManager().addListener(listener);
 				var original = mod.selectedVoice;
-				mod.selectedVoice = Voice.FALLBACK.getFirst();
+				var narrator = Voice.FALLBACK.getFirst();
+				if (Voice.PORTABLE || narrator.bundledSuffix() != null) mod.selectedVoice = narrator;
 				// A pending disk read or synthesis must never speak over the next answer.
 				mod.requestReading(mod.remember(new Event(Action.HAVE, "item/minecraft:coal", 17)));
-				if (packed) mod.requestReading(mod.remember(Action.TIME_AFTERNOON));
-				else mod.requestReading(mod.remember(Action.MINE_STONE));
+				var latest = mod.remember(Action.TIME_AFTERNOON);
+				mod.requestReading(latest);
 				mod.selectedVoice = original;
+				// Personal packs keep the original IDs for normal-speed core sentences.
+				var line = latest.sentence();
+				String path = Voice.PORTABLE ? PackagedSpeech.recording(narrator.name(), line.chinese())
+						: narrator.bundledSuffix() != null ? line.id() : "system_voice";
+				return "comprehensible-input:" + path;
 			});
 			context.waitTicks(45);
 			context.runOnClient(c -> {
 				c.getSoundManager().removeListener(listener);
-				if (heard.size() != 1 || !heard.getFirst().contains(packed ? "pack_" : "mine_stone"))
-					throw new AssertionError("Unexpected speech after switching cards " + heard);
+				if (heard.size() != 1 || !expectedSound.equals(heard.getFirst()))
+					throw new AssertionError("Expected only " + expectedSound + " after switching cards, got " + heard);
 				System.out.println("Latest Mandarin reading " + heard);
 				mod.selectLevel(previousLevel);
 			});

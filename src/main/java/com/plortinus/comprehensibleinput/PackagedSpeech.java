@@ -48,13 +48,18 @@ public final class PackagedSpeech {
 				&& recording(PUBLIC_NARRATOR, line.chinese(), card.rate()) == null;
 	}
 
+	/** Pre-rate text-only saves default to normal speed. Use the original level when known. */
+	public static int historyRate(AnkiCard card, LearningLevel level) {
+		return card.voice().isEmpty() && card.suffix() == null && card.audio() == null
+				&& card.rate() == SystemVoices.NORMAL_RATE ? level.speechRate : card.rate();
+	}
+
 	/** Resolve audio on demand without overwriting the original History entry. */
 	public static AnkiCard forHistory(AnkiCard card, LearningLevel level) {
 		if (retiredClip(card)) return new AnkiCard(card.sentence(), "", null, null, card.rate());
 		if (!portable() || !card.voice().isEmpty() || card.audio() != null || card.suffix() != null) return card;
-		// Old text-only entries lost the requested rate. Never substitute a different sentence.
-		for (int rate : new int[]{level.speechRate, card.rate(), LearningLevel.BEGINNER.speechRate,
-				LearningLevel.INTERMEDIATE.speechRate, SystemVoices.NORMAL_RATE}) {
+		for (int rate : new int[]{historyRate(card, level), level.speechRate, card.rate(),
+				LearningLevel.BEGINNER.speechRate, LearningLevel.INTERMEDIATE.speechRate, SystemVoices.NORMAL_RATE}) {
 			String asset = recording(PUBLIC_NARRATOR, card.sentence().chinese(), rate);
 			if (asset != null) return new AnkiCard(card.sentence(), PUBLIC_NARRATOR, asset, null, rate);
 		}

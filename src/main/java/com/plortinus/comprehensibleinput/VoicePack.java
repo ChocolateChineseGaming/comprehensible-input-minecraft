@@ -5,6 +5,7 @@ import com.plortinus.comprehensibleinput.LearnerNarration.Observation;
 import com.plortinus.comprehensibleinput.SentenceLibrary.Sentence;
 import com.plortinus.comprehensibleinput.Vocabulary.Event;
 import java.util.*;
+import java.util.function.Function;
 import static com.plortinus.comprehensibleinput.Action.*;
 import static com.plortinus.comprehensibleinput.LearningLevel.BEGINNER;
 
@@ -17,34 +18,39 @@ public final class VoicePack {
 	private final Set<Reading> graded = new LinkedHashSet<>();
 	private final Vocabulary vocabulary;
 	private final LearnerNarration learner;
-	private final LearningLevel studyLevel;
+	private final List<LearningLevel> studyLevels;
 	private final Map<Reading, List<String>> pronunciations;
 
 	public VoicePack(SentenceLibrary library, Vocabulary vocabulary) {
-		this(library, vocabulary, BEGINNER, null);
+		// Traverse the vocabulary once. Both graded speeds share the Classic inventory.
+		this(library, vocabulary, List.of(BEGINNER, LearningLevel.INTERMEDIATE), null);
 	}
 
-	// Release builds can collect both levels with the exact pinyin shown in the HUD.
-	// A normal client still prepares only its existing personal inventory.
+	// Release builds collect one level at a time with the exact pinyin shown in the HUD.
 	VoicePack(SentenceLibrary library, Vocabulary vocabulary, LearningLevel studyLevel,
 			Map<Reading, List<String>> pronunciations) {
-		this.studyLevel = studyLevel;
+		this(library, vocabulary, List.of(studyLevel), pronunciations);
+	}
+
+	private VoicePack(SentenceLibrary library, Vocabulary vocabulary, List<LearningLevel> levels,
+			Map<Reading, List<String>> pronunciations) {
+		this.studyLevels = levels;
 		this.pronunciations = pronunciations;
 		this.vocabulary = vocabulary;
 		learner = new LearnerNarration(library, vocabulary);
 		Selection selection = Vocabulary.read("survival", new TypeToken<>() {});
 		// Prepare action and environment sentences. Lookups use on-demand speech.
 		// Objects and stack sizes can share a reading, but two speech rates cannot.
-		learner.examples(studyLevel).forEach(this::study);
+		for (var level : levels) learner.examples(level).forEach(line -> study(line, level));
 		study(new Event(RING_BELL, "block/minecraft:bell", 1));
 		study(new Event(PRESS_BUTTON, "block/minecraft:stone_button", 1));
 		study(new Event(PULL_LEVER, "block/minecraft:lever", 1));
 		study(new Event(TUNE_NOTE, "block/minecraft:note_block", 1));
 		study(new Event(SHOOT_CROSSBOW, "item/minecraft:crossbow", 3));
 		for (Action action : Action.values()) {
-			if (action.fixed()) study(LearnerNarration.fact(action, studyLevel));
-			if (action.learnerMovement()) study(learner.movement(action, studyLevel));
-			if (action.vehicleChange()) study(LearnerNarration.vehicleChange(action, studyLevel));
+			if (action.fixed()) study(level -> LearnerNarration.fact(action, level));
+			if (action.learnerMovement()) study(level -> learner.movement(action, level));
+			if (action.vehicleChange()) study(level -> LearnerNarration.vehicleChange(action, level));
 			if (action.playerState()) {
 				var state = LearnerNarration.playerState(action);
 				study(state, BEGINNER);
@@ -65,12 +71,12 @@ public final class VoicePack {
 				new Event(ADD_FUEL, "item/minecraft:coal", 1),
 				new Event(THROW_POTION, "item/minecraft:splash_potion", 1),
 				new Event(THROW_POTION, "item/minecraft:splash_potion", 1, true))) {
-			study(LearnerNarration.fact(source.action(), studyLevel, source));
+			study(level -> LearnerNarration.fact(source.action(), level, source));
 		}
 		// Intermediate can choose any short paraphrase. Recording only the first one
 		// makes later occurrences fall back to a faster Classic take.
 		library.actions().values().forEach(group ->
-				group.forEach(original -> study(learner.core(original, null, studyLevel))));
+				group.forEach(original -> study(level -> learner.core(original, null, level))));
 		library.actions().values().forEach(group -> group.forEach(this::add));
 		for (var key : selection.blocks.split(" ")) {
 			String block = "block/minecraft:" + key;
@@ -146,7 +152,7 @@ public final class VoicePack {
 				Action action = Evidence.match("break", key.substring("block/".length()), null);
 				if (action != null) {
 					var original = library.actions().get(action).getFirst();
-					study(learner.core(original, new Event(BREAK_BLOCK, key, 1), studyLevel));
+					study(level -> learner.core(original, new Event(BREAK_BLOCK, key, 1), level));
 				}
 			} else if (key.startsWith("item/")) {
 				for (int count : List.of(1, 2)) {
@@ -167,7 +173,7 @@ public final class VoicePack {
 				if (Vocabulary.attackTarget(key)) {
 					for (var weapon : List.of("iron_sword", "iron_axe", "iron_spear", "mace", "trident"))
 						study(new Event(ATTACK, key, 1, false, "item/minecraft:" + weapon));
-					study(LearnerNarration.fact(SPEAR_HIT, studyLevel, new Event(SPEAR_HIT, key, 1)));
+					study(level -> LearnerNarration.fact(SPEAR_HIT, level, new Event(SPEAR_HIT, key, 1)));
 				}
 			}
 		}
@@ -182,12 +188,13 @@ public final class VoicePack {
 		for (int i = 0; i < vocabulary.variantCount(event); i++) {
 			var original = vocabulary.render(event, i);
 			if (includeOriginal) add(original);
-			study(learner.describe(new Observation(original, event), studyLevel));
+			var observation = new Observation(original, event);
+			study(level -> learner.describe(observation, level));
 		}
 	}
 
-	private void study(Sentence sentence) {
-		study(sentence, studyLevel);
+	private void study(Function<LearningLevel, Sentence> sentence) {
+		for (var level : studyLevels) study(sentence.apply(level), level);
 	}
 
 	private void study(Sentence sentence, LearningLevel level) {

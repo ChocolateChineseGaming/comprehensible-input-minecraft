@@ -35,25 +35,38 @@ dependencies {
 	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
+sourceSets.test.compileClasspath += sourceSets.client.output
+sourceSets.test.runtimeClasspath += sourceSets.client.output
+
 test {
 	useJUnitPlatform()
 }
 
-// A public source snapshot contains no personal audio. Only the files explicitly
-// prepared by tools/release/package.py may supply its sound events and clips.
-// The Serena build and the archived beta must never share staged audio or a version.
+// Local recordings never enter the default build, the public builds or a sources archive.
 def serena = providers.gradleProperty("serena").map { it.toBoolean() }.getOrElse(false)
-def portable = serena || providers.gradleProperty("portable").map { it.toBoolean() }.getOrElse(false)
+def beta = providers.gradleProperty("portable").map { it.toBoolean() }.getOrElse(false)
+def personal = providers.gradleProperty("personal").map { it.toBoolean() }.getOrElse(false)
+if ([serena, beta, personal].count(true) > 1)
+	throw new GradleException("Select only one of -Pserena=true, -Pportable=true or -Ppersonal=true.")
+def portable = serena || beta
 def portableResources = serena ? "serena/resources" : "portable-resources"
+def assets = "assets/comprehensible-input"
+sourceSets.main.resources.exclude("${assets}/sounds/**", "${assets}/sounds.json", "${assets}/offline*.json")
 if (serena) {
-	version = "1.0.0-serena.9"
+	version = project.serena_version
 	test {
 		systemProperty "comprehensibleInput.testSerena", "true"
 	}
-}
-if (portable) {
-	sourceSets.main.resources.exclude("assets/comprehensible-input/sounds/**",
-			"assets/comprehensible-input/sounds.json")
+} else if (beta) {
+	version = project.beta_version
+} else if (personal) {
+	version = "${project.version}-personal"
+	if (!file("src/main/resources/${assets}/sounds.json").isFile() ||
+			!file("src/main/resources/${assets}/sounds/axe_log_0.ogg").isFile())
+		throw new GradleException("The personal build needs the local development recordings. See README.md.")
+	test {
+		systemProperty "comprehensibleInput.testPersonal", "true"
+	}
 }
 
 processResources {
@@ -63,6 +76,13 @@ processResources {
 	if (portable) {
 		from(layout.buildDirectory.dir(portableResources))
 	} else {
+		if (personal) {
+			from("src/main/resources") {
+				include "${assets}/sounds/*.ogg", "${assets}/sounds.json"
+			}
+		} else {
+			from("src/default/resources")
+		}
 		from("docs/learning/object-levels.json") {
 			into "assets/comprehensible-input/language"
 		}
@@ -132,6 +152,7 @@ if (providers.gradleProperty("clientTests").isPresent()) {
 		}
 	}
 	if (providers.gradleProperty("offlineTest").isPresent()) {
+		if (!personal) throw new GradleException("Use -Ppersonal=true for the personal offline test.")
 		tasks.named("processGametestResources") {
 			from(zipTree(file("build/libs/comprehensible-input-${project.version}-offline.jar"))) {
 				include "assets/comprehensible-input/offline*.json", "assets/comprehensible-input/sounds/pack_*.ogg",
@@ -146,7 +167,12 @@ tasks.register("voiceManifest", JavaExec) {
 	dependsOn testClasses, jar
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = "com.plortinus.comprehensibleinput.VoicePackTool"
-	if (providers.gradleProperty("prepareVoices").isPresent()) args "prepare"
+	if (providers.gradleProperty("prepareVoices").isPresent()) {
+		if (!personal) doFirst {
+			throw new GradleException("Use -Ppersonal=true to synthesize the personal offline pack.")
+		}
+		args "prepare"
+	}
 }
 
 tasks.register("releaseReadings", JavaExec) {

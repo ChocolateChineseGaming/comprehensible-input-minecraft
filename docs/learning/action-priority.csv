@@ -1,0 +1,232 @@
+﻿编号,优先级,中文动作,原始条目,分类,本次状态,使用范围,26.4 核对入口,播报标识,依据与边界
+1,场景常用,涂发光墨囊,Apply glow ink,Blocks and tools,待补,—,net.minecraft.world.item.GlowInkSacItem,,只在告示牌文字由普通转为发光时成立。
+2,进阶低频,熄灭蜡烛,Blow out a candle,Blocks and tools,待补,—,net.minecraft.world.level.block.AbstractCandleBlock,,需确认蜡烛由点燃变为熄灭，并排除雨水等外因。
+3,进阶低频,刷出考古物品,Brush out an artifact,Blocks and tools,待补,—,net.minecraft.world.level.block.entity.BrushableBlockEntity,,持刷动作已有提示，物品真正出现才算刷出。
+4,建议安静,中止挖掘,Cancel breaking,Blocks and tools,默认安静,—,net.minecraft.client.multiplayer.MultiPlayerGameMode,,换目标也会打断挖掘，不值得每次单独提示。
+5,场景常用,用桶装生物,Collect a creature in a bucket,Blocks and tools,待补,—,net.minecraft.world.entity.Bucketable,,只看手中出现生物桶无法排除捡到或换手。
+6,日常优先,获得经验,Collect experience,Blocks and tools,已接入,仅单人,net.minecraft.world.entity.ExperienceOrb,GAIN_XP,采矿时常见。经验球用于修补后仍有经验入账才读。
+7,场景常用,给方块染色,Dye a block,Blocks and tools,待补,—,net.minecraft.world.item.DyeItem,,需按方块种类核对颜色变化，不能凭手持染料判断。
+8,日常优先,倒空桶,Empty a bucket,Blocks and tools,部分覆盖,仅单人,net.minecraft.world.item.BucketItem,POUR_WATER POUR_LAVA,建造和灌溉常用。核对水桶或岩浆桶实际倾倒成功。
+9,场景常用,扑灭火焰,Extinguish fire,Blocks and tools,待补,—,net.minecraft.world.level.block.BaseFireBlock,,建筑失火时有用，要区分玩家扑灭和自然熄灭。
+10,日常优先,用桶装液体,Fill a bucket,Blocks and tools,部分覆盖,仅单人,net.minecraft.world.level.block.BucketPickup,FILL_WATER FILL_LAVA,农田和水源附近常用。按实际装入的水或岩浆区分。
+11,场景常用,用桶装满炼药锅,Fill a cauldron,Blocks and tools,已接入,仅单人,net.minecraft.core.cauldron.CauldronInteractions,FILL_CAULDRON,用桶倒入后，方块实际变成预期的满锅才成立。用玻璃瓶加水或重复倒入但锅没变时不触发。
+12,日常优先,挖掉或拆掉方块,Finish breaking a block,Blocks and tools,部分覆盖,仅单人,net.minecraft.server.level.ServerPlayerGameMode,FINISH_DIG FINISH_REMOVE,高频。用完成事件覆盖瞬间拆除，已读过程则安静记入历史。
+13,场景常用,点蜡烛,Light a candle,Blocks and tools,待补,—,net.minecraft.world.level.block.AbstractCandleBlock,,需要核对点燃状态，不能用挥手替代。
+14,场景常用,点火,Light a fire,Blocks and tools,待补,—,net.minecraft.world.item.FlintAndSteelItem,,需区分生火、点燃方块和无效使用。
+15,场景常用,放画或物品展示框,Place a painting or frame,Blocks and tools,部分覆盖,仅单人,net.minecraft.world.item.HangingEntityItem,HANG_PAINTING,成功挂画后才说“我挂了一幅画”。物品展示框和荧光物品展示框暂不播报。两级已静音实测。
+16,进阶低频,给铜除蜡,Remove wax,Blocks and tools,待补,—,net.minecraft.world.level.block.WeatheringCopper,,去蜡与刮除氧化层可能共用工具，应核对前后状态。
+17,场景常用,转动物品展示框里的物品,Rotate a framed item,Blocks and tools,待补,—,net.minecraft.world.entity.decoration.ItemFrame,,非空展示框的旋转角度变化才算转动。
+18,场景常用,装一桶细雪,Scoop powder snow,Blocks and tools,已接入,仅单人,net.minecraft.world.item.BucketItem,SCOOP_SNOW,按返回的细雪桶判断，与装水分开。
+19,进阶低频,刮去铜的氧化层,Scrape oxidation,Blocks and tools,待补,—,net.minecraft.world.level.block.WeatheringCopper,,需核对氧化阶段下降，不能把除蜡当成除锈。
+20,场景常用,使用炼药锅,Use a cauldron,Blocks and tools,部分覆盖,仅单人,net.minecraft.core.cauldron.CauldronInteractions,FILL_CAULDRON WASH_ARMOR WASH_BANNER,覆盖用桶装满和两种清洗结果。舀出和用玻璃瓶倒入不在此范围。
+21,进阶低频,用海绵吸水,Use a sponge to absorb water,Blocks and tools,待补,—,net.minecraft.world.level.block.SpongeBlock,,放置海绵不保证吸到水，需核对海绵变湿。
+22,场景常用,洗掉染料或图案,Wash dyed items,Blocks and tools,部分覆盖,仅单人,net.minecraft.core.cauldron.CauldronInteractions,WASH_ARMOR WASH_BANNER,装备洗掉染料，旗帜一次只洗掉最后一层图案。
+23,进阶低频,给铜上蜡,Wax copper,Blocks and tools,待补,—,net.minecraft.world.item.HoneycombItem,,需确认铜方块变为涂蜡状态。
+24,场景常用,写或修改告示牌,Write or edit a sign,Blocks and tools,待补,—,net.minecraft.world.level.block.entity.SignBlockEntity,,建造时有用。无改动退出应安静，不读取或朗读玩家写的内容。
+25,日常优先,工具损坏,Break a tool,Combat and equipment,部分覆盖,仅单人,net.minecraft.stats.Stats,TOOL_BROKE,采矿常见。只认工具损坏统计，不把收起或切换工具当损坏。
+26,日常优先,确认打中,Confirm a hit,Combat and equipment,部分覆盖,仅单人,net.minecraft.world.entity.player.Player,HIT_TARGET SPEAR_HIT,单人近战伤害为正。矛需确认目标生命值或吸收生命值下降，刺中时可说出目标，不再重复提示“我打中了”。
+27,进阶低频,暴击,Critical hit,Combat and equipment,待补,—,net.minecraft.world.entity.player.Player,,普通命中不足以判断暴击。
+28,日常优先,造成伤害,Deal damage,Combat and equipment,部分覆盖,仅单人,net.minecraft.world.entity.player.Player,HIT_TARGET SPEAR_HIT,单人近战。矛的出招与伤害分开记录，单纯击退不报命中，不读伤害量。
+29,日常优先,击败生物,Defeat a mob,Combat and equipment,部分覆盖,仅单人,net.minecraft.world.entity.player.Player,DEFEAT,使用实际击杀统计中的生物类型，不能从一次攻击推断。
+30,进阶低频,击败玩家,Defeat a player,Combat and equipment,待补,—,net.minecraft.server.level.ServerPlayer,,面向联机，需可靠归属，当前不采集玩家姓名。
+31,日常优先,放入副手,Equip offhand,Combat and equipment,部分覆盖,仅单人,net.minecraft.world.inventory.InventoryMenu,OFFHAND,常用于火把或盾牌。只认副手槽实际收到的物品。
+32,进阶低频,获得袭击之兆,Gain the Raid Omen effect,Combat and equipment,待补,—,net.minecraft.world.effect.MobEffects,,只在特定状态下出现，需确认对应效果。
+33,进阶低频,命中标靶,Hit a target block,Combat and equipment,待补,—,net.minecraft.world.level.block.TargetBlock,,属于专门练习场景，需确认对应玩家和标靶。
+34,建议安静,投射物落地,Projectile lands,Combat and equipment,默认安静,—,net.minecraft.world.entity.projectile.Projectile,,可能在视野外且混有其他来源，逐个提示会打断当前动作。
+35,日常优先,脱下装备,Remove armor,Combat and equipment,部分覆盖,仅单人,net.minecraft.world.inventory.InventoryMenu,REMOVE_HELMET REMOVE_CHESTPLATE REMOVE_LEGGINGS REMOVE_BOOTS,物品栏点击后装备格变空，按原物品区分帽子、头盔、海龟壳、外套、胸甲、裤子和护腿。
+36,建议安静,伤害被减免或吸收,Resist or absorb damage,Combat and equipment,默认安静,—,net.minecraft.world.entity.LivingEntity,,多种被动效果可同时出现，单看血量无法归因。
+37,进阶低频,激流移动,Riptide movement,Combat and equipment,待补,—,net.minecraft.world.entity.LivingEntity,,特定移动方式，仅凭速度无法可靠判断。
+38,进阶低频,用矛刺一下,Special spear attack,Combat and equipment,已接入,客户端,net.minecraft.world.item.component.PiercingWeapon,SPEAR_JAB,七种矛都支持出刺。单人按实际出招确认，联机只描述本地动作。举矛和刺中分开，命中证据见第 26 项。
+39,进阶低频,横扫命中,Sweeping hit,Combat and equipment,待补,—,net.minecraft.world.entity.player.Player,,需要核实命中对象和本次结算，避免重复普通攻击。
+40,建议安静,挥空,Swing at air,Combat and equipment,默认安静,—,net.minecraft.client.multiplayer.MultiPlayerGameMode,,普通挥空继续保持安静。矛有独立的出刺动作，见第 38 项。
+41,场景常用,扔出药水或水瓶,Throw a potion,Combat and equipment,已接入,仅单人,net.minecraft.world.item.ThrowablePotionItem,THROW_POTION,投出时读取实际使用的手和瓶内成分。无法确认内容时只说瓶子，不猜命中或生效。
+42,场景常用,扔雪球或鸡蛋,Throw a snowball or egg,Combat and equipment,已接入,仅单人,net.minecraft.world.item.EggItem,THROW_EGG THROW_SNOWBALL,区分鸡蛋和雪球，不猜测孵化或命中。
+43,场景常用,掷出三叉戟,Throw a trident,Combat and equipment,已接入,仅单人,net.minecraft.world.item.TridentItem,THROW_TRIDENT,单人确认由自己投出的三叉戟实体。提前松手、激流和按 Q 丢下均不算投掷。
+44,进阶低频,触发不死图腾,Use a totem,Combat and equipment,待补,—,net.minecraft.world.entity.LivingEntity,,需要确认图腾已触发，手持图腾不算。
+45,场景常用,扔风弹,Use a wind charge,Combat and equipment,已接入,仅单人,net.minecraft.world.item.WindChargeItem,THROW_WIND,依据风弹使用统计，无需推断后续位移。
+46,进阶低频,激活潮涌核心,Activate a conduit,Exploration and progression,待补,—,net.minecraft.world.level.block.entity.ConduitBlockEntity,,多方块结构可能由其他玩家建成。
+47,进阶低频,激活末地传送门,Activate an End portal,Exploration and progression,待补,—,net.minecraft.world.level.block.EndPortalFrameBlock,,需要确认传送门形成，不能从单次放入末影之眼推断。
+48,建议安静,避开振动,Avoid a vibration,Exploration and progression,默认安静,—,net.minecraft.world.level.gameevent.GameEvent,,很难把没有发出振动解释为玩家主动躲避。
+49,进阶低频,给指南针绑定磁石,Bind a compass to a lodestone,Exploration and progression,待补,—,net.minecraft.world.item.CompassItem,,需要核对绑定结果和目标。
+50,场景常用,拆掉蜂巢,Break a bee nest,Exploration and progression,待补,—,net.minecraft.world.level.block.BeehiveBlock,,有采集场景价值，不能据此推断得到了蜂巢物品。
+51,进阶低频,建好信标,Build a beacon,Exploration and progression,待补,—,net.minecraft.world.level.block.entity.BeaconBlockEntity,,多方块结构与放下一块信标不同。
+52,进阶低频,收集龙息,Capture a dragon breath cloud,Exploration and progression,待补,—,net.minecraft.world.item.BottleItem,,特定首领场景，需核对装瓶结果。
+53,进阶低频,缩放地图,Change a map scale,Exploration and progression,待补,—,net.minecraft.world.inventory.CartographyTableMenu,,需要验证新地图比例，打开制图台本身不够。
+54,进阶低频,给重生锚充能,Charge a respawn anchor,Exploration and progression,待补,—,net.minecraft.world.level.block.RespawnAnchorBlock,,只看方块变化无法排除他人的操作。
+55,进阶低频,完成试炼,Complete a trial,Exploration and progression,待补,—,net.minecraft.world.level.block.entity.trialspawner.TrialSpawner,,需要辨明试炼范围和参与者。
+56,场景常用,复制地图,Copy a map,Exploration and progression,待补,—,net.minecraft.world.inventory.CartographyTableMenu,,制图时常见，要检查实际取出的结果。
+57,场景常用,创建地图,Create a map,Exploration and progression,已接入,仅单人,net.minecraft.world.item.EmptyMapItem,MAKE_MAP,只认空地图实际使用，不把展开已有地图当作创建。
+58,场景常用,发现建筑,Discover a structure,Exploration and progression,待补,—,net.minecraft.world.level.StructureManager,,有探索价值，进入建筑不一定是首次发现。
+59,场景常用,取得进度,Earn an advancement,Exploration and progression,待补,—,net.minecraft.server.PlayerAdvancements,,原版已有提示。后续只考虑玩家可见的新进度。
+60,建议安静,进入生物群系,Enter a biome,Exploration and progression,默认安静,—,net.minecraft.world.level.biome.Biome,,边界可反复穿越，宜留给按需环境查询。
+61,场景常用,进入传送门,Enter a portal,Exploration and progression,待补,—,net.minecraft.world.entity.PortalProcessor,,接触不保证传送成功，当前只说实际到达的维度。
+62,进阶低频,给盔甲架穿装备,Equip an armor stand,Exploration and progression,待补,—,net.minecraft.world.entity.decoration.ArmorStand,,要核实变化发生在盔甲架上。
+63,场景常用,放烟花,Launch a firework rocket,Exploration and progression,部分覆盖,仅单人,net.minecraft.world.item.FireworkRocketItem,LAUNCH_FIREWORK,按烟花使用确认，不推断用途或是否爆炸。
+64,进阶低频,锁定地图,Lock a map,Exploration and progression,待补,—,net.minecraft.world.inventory.CartographyTableMenu,,需要检查输出地图的锁定标志。
+65,场景常用,放置盔甲架,Place an armor stand,Exploration and progression,待补,—,net.minecraft.world.item.ArmorStandItem,,装饰时使用，需确认实体已生成。
+66,进阶低频,放置末地水晶,Place an end crystal,Exploration and progression,待补,—,net.minecraft.world.item.EndCrystalItem,,专门的进阶操作。
+67,进阶低频,在地图上标记旗帜,Set a waypoint with a banner,Exploration and progression,待补,—,net.minecraft.world.item.MapItem,,需区分添加标记和取消标记。
+68,进阶低频,触发袭击,Start a raid,Exploration and progression,待补,—,net.minecraft.world.entity.raid.Raid,,只在特定条件下成立，不能仅凭身处村庄判断。
+69,进阶低频,召唤首领,Summon a boss,Exploration and progression,待补,—,net.minecraft.advancements.triggers.SummonedEntityTrigger,,需要确定生成来源和玩家归属。
+70,进阶低频,召唤傀儡,Summon a golem,Exploration and progression,待补,—,net.minecraft.world.level.block.CarvedPumpkinBlock,,放南瓜也可能是普通建造，须有实际生成结果。
+71,场景常用,扔末影珍珠,Throw an ender pearl,Exploration and progression,已接入,仅单人,net.minecraft.world.item.EnderpearlItem,THROW_PEARL,只说扔出，不提前说传送完成。
+72,场景常用,扔末影之眼,Throw an eye of ender,Exploration and progression,已接入,仅单人,net.minecraft.world.item.EnderEyeItem,THROW_EYE,只认实际投出，向传送门框放置时不应误报。
+73,场景常用,跨维度旅行,Travel between dimensions,Exploration and progression,部分覆盖,客户端,net.minecraft.world.level.Level,ENTER_NETHER ENTER_OVERWORLD ENTER_END,探索阶段常用。只报到达目的地，排除初次登录和死亡重生。
+74,建议安静,地图更新,Update a map,Exploration and progression,默认安静,—,net.minecraft.world.item.MapItem,,玩家移动时不断刷新，逐次读会干扰探索。
+75,场景常用,扔附魔之瓶,Use a bottle of enchanting,Exploration and progression,已接入,仅单人,net.minecraft.world.item.ExperienceBottleItem,THROW_EXPERIENCE,区分扔出瓶子和后来获得经验。
+76,进阶低频,使用幽匿感测体,Use a sculk sensor,Exploration and progression,待补,—,net.minecraft.world.level.block.SculkSensorBlock,,可能由其他实体或机关触发。
+77,进阶低频,赢得袭击,Win a raid,Exploration and progression,待补,—,net.minecraft.world.entity.raid.Raid,,团队或村庄事件，需核验参与者。
+78,场景常用,给坐骑装箱子,Attach a chest to a mount,Farming and animals,待补,—,net.minecraft.world.entity.animal.equine.AbstractChestedHorse,,需核实箱子装在坐骑上，不是打开普通箱子。
+79,场景常用,用拴绳牵动物,Attach a lead,Farming and animals,待补,—,net.minecraft.world.entity.Leashable,,需要确认新牵引关系属于本地玩家。
+80,场景常用,与猪灵以物易物,Barter,Farming and animals,待补,—,net.minecraft.world.entity.monster.piglin.Piglin,,交付金锭不一定已经换到物品。
+81,场景常用,使动物繁殖,Breed animals,Farming and animals,已接入,仅单人,net.minecraft.world.entity.animal.Animal,BREED,按繁殖统计确认，不把每次喂食都说成繁殖，也不假设一定产下幼崽。
+82,进阶低频,刷犰狳,Brush an armadillo,Farming and animals,待补,—,net.minecraft.world.entity.animal.armadillo.Armadillo,,要核实对应互动，刷方块的动作不能替代。
+83,日常优先,抛出鱼线,Cast a fishing line,Farming and animals,已接入,仅单人,net.minecraft.world.item.FishingRodItem,CAST_LINE,钓鱼的起点，单独与收线和渔获区分。
+84,日常优先,钓到鱼,Catch a fish,Farming and animals,已接入,仅单人,net.minecraft.world.entity.projectile.FishingHook,CATCH_FISH,只在实际渔获触发钓鱼统计时成立，垃圾和宝藏不算鱼。
+85,场景常用,收蜂蜜,Collect honey,Farming and animals,待补,—,net.minecraft.world.level.block.BeehiveBlock,,需要核对蜂巢互动与蜂蜜瓶结果。
+86,场景常用,取蜜脾,Collect honeycomb,Farming and animals,待补,—,net.minecraft.world.level.block.BeehiveBlock,,剪蜂巢和剪羊毛不是同一件事。
+87,进阶低频,向哞菇取汤,Collect stew from a mooshroom,Farming and animals,待补,—,net.minecraft.world.entity.animal.cow.MushroomCow,,需区分碗和桶，不能按挤奶处理。
+88,日常优先,完成交易,Complete a trade,Farming and animals,已接入,仅单人,net.minecraft.world.inventory.MerchantResultSlot,TRADE,以商人扣除成本并完成交易为准，仅看报价不算。
+89,进阶低频,治好僵尸村民,Cure a zombie villager,Farming and animals,待补,—,net.minecraft.world.entity.monster.zombie.ZombieVillager,,延迟转化，不能从使用物品就推断完成。
+90,场景常用,雕刻南瓜,Cut a pumpkin,Farming and animals,待补,—,net.minecraft.world.level.block.PumpkinBlock,,需确认普通南瓜变为雕刻南瓜。
+91,场景常用,给羊染色,Dye wool on a sheep,Farming and animals,待补,—,net.minecraft.world.entity.animal.sheep.Sheep,,要核实羊毛颜色确实变化。
+92,进阶低频,给狼穿上盔甲,Equip wolf armor,Farming and animals,待补,—,net.minecraft.world.entity.animal.wolf.Wolf,,需区分玩家自身装备和狼的装备。
+93,日常优先,喂动物,Feed an animal,Farming and animals,部分覆盖,仅单人,net.minecraft.world.entity.animal.Animal,FEED,只在动物实际接受食物时触发，手持小麦靠近不算。
+94,日常优先,用骨粉施肥,Fertilize with bone meal,Farming and animals,已接入,仅单人,net.minecraft.world.item.BoneMealItem,FERTILIZE,按骨粉成功使用判断，不保证作物已成熟。
+95,进阶低频,给悦灵物品,Give an item to an allay,Farming and animals,待补,—,net.minecraft.world.entity.animal.allay.Allay,,需观察悦灵实际接收。
+96,场景常用,让宠物坐下或站起,Make a pet sit or stand,Farming and animals,待补,—,net.minecraft.world.entity.TamableAnimal,,需要区分玩家发出的命令和宠物的实际姿势。
+97,日常优先,挤奶,Milk an animal,Farming and animals,部分覆盖,仅单人,net.minecraft.world.entity.animal.cow.AbstractCow,MILK,成年牛的挤奶交互实际产生结果才读，其他动物单独处理。
+98,场景常用,给生物取名,Name a mob,Farming and animals,待补,—,net.minecraft.world.item.NameTagItem,,需确认命名生效，不朗读自定义名称。
+99,场景常用,摘浆果,Pick berries,Farming and animals,已接入,仅单人,net.minecraft.world.level.block.SweetBerryBushBlock,PICK_BERRIES,同一丛甜浆果采摘后生长阶段回退，或洞穴藤蔓不再有果实。
+100,场景常用,把植物种进花盆,Pot a plant,Farming and animals,已接入,仅单人,net.minecraft.world.level.block.FlowerPotBlock,POT_FLOWER,核对原来的空盆、操作所用植物和盆中实际内容。17 种小型花说“种了一盆花”，其他植物保留通用句。
+101,日常优先,收回鱼线,Reel in a line,Farming and animals,已接入,仅单人,net.minecraft.world.entity.projectile.FishingHook,REEL_IN,收线不保证有收获，有鱼时先读结果。
+102,场景常用,放出桶里的动物,Release an animal from a bucket,Farming and animals,部分覆盖,仅单人,net.minecraft.world.item.MobBucketItem,RELEASE_FISH,确认玩家从桶里放出了鳕鱼、鲑鱼、热带鱼或河豚。其他生物和发射器放鱼不触发。两级已静音实测。
+103,场景常用,解开拴绳,Remove a lead,Farming and animals,待补,—,net.minecraft.world.entity.Leashable,,需要区分主动解开与距离过远自动断开。
+104,进阶低频,脱下狼铠,Remove wolf armor,Farming and animals,待补,—,net.minecraft.world.entity.animal.wolf.Wolf,,只在装备实际移除时成立。
+105,进阶低频,修理狼铠,Repair wolf armor,Farming and animals,待补,—,net.minecraft.world.entity.animal.wolf.Wolf,,需核对耐久变化以及修理来源。
+106,进阶低频,给哞菇剪毛,Shear a mooshroom,Farming and animals,待补,—,net.minecraft.world.entity.animal.cow.MushroomCow,,特殊转化，不能用普通剪羊毛代替。
+107,日常优先,与村民交谈,Talk to a villager,Farming and animals,已接入,仅单人,net.minecraft.world.entity.npc.villager.Villager,TALK_VILLAGER,用村民实际互动确认，流浪商人不算村民。
+108,场景常用,驯服动物,Tame an animal,Farming and animals,部分覆盖,仅单人,net.minecraft.advancements.triggers.TameAnimalTrigger,TAME,触发驯服结果才成立，不从喂食或骑乘猜测。
+109,场景常用,把绳子拴到栅栏,Tie a lead to a fence,Farming and animals,待补,—,net.minecraft.world.item.LeadItem,,需确认牵引关系转到栅栏结。
+110,日常优先,身上着火,Burn,Food and survival,已接入,客户端,net.minecraft.world.entity.Entity,ON_FIRE,仅报告由未着火到着火的变化，站在火旁不算。
+111,场景常用,溺水,Drown,Food and survival,待补,—,net.minecraft.world.entity.LivingEntity,,水下缺氧与实际受到溺水伤害不同，暂不推断伤害来源。
+112,场景常用,吃一块蛋糕,Eat a slice of cake,Food and survival,已接入,仅单人,net.minecraft.world.level.block.CakeBlock,EAT_CAKE,以游戏的切片统计判断，不能把普通食用动画套给蛋糕。
+113,日常优先,下水,Enter water,Food and survival,部分覆盖,客户端,net.minecraft.client.player.LocalPlayer,ENTER_WATER,连续接触水后再读，直接潜入时让位给潜水。
+114,日常优先,喝完饮品,Finish drinking,Food and survival,部分覆盖,客户端,net.minecraft.world.entity.LivingEntity,FINISH_WATER FINISH_MILK FINISH_HONEY FINISH_POTION,只在喝完时确认，取消动作不会报完成。
+115,场景常用,受冻,Freeze,Food and survival,待补,—,net.minecraft.world.entity.LivingEntity,,需要核实冻结状态，站在雪地不算。
+116,日常优先,经验升级,Gain a level,Food and survival,已接入,客户端,net.minecraft.client.player.LocalPlayer,GAIN_LEVEL,经验等级实际升高才读，排除初次加载。
+117,建议安静,获得或失去状态效果,Gain or lose an effect,Food and survival,默认安静,—,net.minecraft.world.entity.LivingEntity,,状态会自动过期，不把每次图标变化都读出来。
+118,建议安静,恢复生命值,Heal,Food and survival,默认安静,—,net.minecraft.world.entity.LivingEntity,,自然恢复很频繁，保留已有按需健康查询。
+119,日常优先,从水里出来,Leave water,Food and survival,部分覆盖,客户端,net.minecraft.client.player.LocalPlayer,LEAVE_WATER,离水并接触干地后触发。飞出水面和坐船不算，无法判断是否有岸。
+120,建议安静,饥饿度下降,Lose hunger,Food and survival,默认安静,—,net.minecraft.world.food.FoodData,,被动变化很频繁，保留饥饿状态查询。
+121,场景常用,水下氧气耗尽,Run out of air,Food and survival,已接入,客户端,net.minecraft.world.entity.Entity,OUT_OF_AIR,只在水下氧气降到零时提示，不推断溺水伤害。
+122,日常优先,设置重生点,Set respawn point,Food and survival,已接入,仅单人,net.minecraft.server.level.ServerPlayer,SET_SPAWN,只认游戏确认的新重生位置，不能把点床或入睡当作成功。
+123,日常优先,在床上躺下,Sleep in a bed,Food and survival,已接入,客户端,net.minecraft.world.level.block.BedBlock,SLEEP_BED,核实实际睡眠状态和床的位置，离床过早不报醒来。
+124,场景常用,在草床上躺下,Sleep in a straw bed,Food and survival,已接入,客户端,net.minecraft.world.level.block.StrawBedBlock,SLEEP_STRAW,按当前版本的草床单独判断，不与普通床混淆。
+125,日常优先,关闭背包,Close inventory,Inventory and crafting,已接入,客户端,net.minecraft.client.gui.screens.inventory.InventoryScreen,CLOSE_INVENTORY,只在稳定打开后返回游玩时提示，不打断刚做好的物品。
+126,日常优先,关上储物容器,Close storage,Inventory and crafting,部分覆盖,仅单人,net.minecraft.world.inventory.ChestMenu,CLOSE_STORAGE,依据打开时确认的容器名称，无法确定来源时不猜箱子。
+127,建议安静,收集同类物品,Collect all matching items,Inventory and crafting,默认安静,—,net.minecraft.world.inventory.ContainerInput,,点击方式不代表收到了新物品。
+128,建议安静,拖动物品,Drag items,Inventory and crafting,默认安静,—,net.minecraft.world.inventory.ContainerInput,,连续经过多个格子只是一轮整理。
+129,日常优先,在物品栏里丢东西,Drop from an inventory screen,Inventory and crafting,已接入,仅单人,net.minecraft.world.inventory.AbstractContainerMenu,DROP,只认真正丢到世界里的物品，拿到鼠标上不算。
+130,建议安静,解锁配方,Learn a recipe,Inventory and crafting,默认安静,—,net.minecraft.server.level.ServerPlayer,,批量解锁本就有原版提示，避免连续重复。
+131,建议安静,合并物品堆,Merge stacks,Inventory and crafting,默认安静,—,net.minecraft.world.inventory.AbstractContainerMenu,,同侧整理不读成存入或取出。
+132,建议安静,移动一组物品,Move a stack,Inventory and crafting,默认安静,—,net.minecraft.world.inventory.AbstractContainerMenu,,常用但逐格播报太密，只说跨容器的净转移。
+133,日常优先,打开背包,Open player inventory,Inventory and crafting,已接入,客户端,net.minecraft.client.gui.screens.inventory.InventoryScreen,OPEN_INVENTORY,持续打开后读一次，重排布局不重复读。
+134,场景常用,打开配方书,Open recipe book,Inventory and crafting,已接入,客户端,net.minecraft.client.gui.screens.recipebook.RecipeBookComponent,OPEN_RECIPE_BOOK,仅当玩家主动切换到可见，记住上次展开状态不算新动作。
+135,场景常用,选取方块,Pick block,Inventory and crafting,待补,—,net.minecraft.client.multiplayer.MultiPlayerGameMode,,创造模式常用，已有快捷栏名称。选取成功需单独核实。
+136,场景常用,往漏斗里放物品,Put an item into a hopper,Inventory and crafting,已接入,仅单人,net.minecraft.world.inventory.HopperMenu,PUT_HOPPER,本地玩家点击导致两侧数量同步改变，自动输送不报。
+137,日常优先,往箱子里存东西,Put an item into storage,Inventory and crafting,部分覆盖,仅单人,net.minecraft.world.inventory.AbstractContainerMenu,STORE,鼠标移动或快速转移实际完成，并且双方物品增减匹配。
+138,建议安静,快速移动物品,Quick move,Inventory and crafting,默认安静,—,net.minecraft.world.inventory.ContainerInput,,快捷键本身不朗读，存取、合成和出炉按真实结果播报。
+139,场景常用,从收纳袋拿东西,Remove from a bundle,Inventory and crafting,待补,—,net.minecraft.world.item.BundleItem,,需验证袋子内外对应物品变化。
+140,建议安静,重复制作配方,Repeat a recipe,Inventory and crafting,默认安静,—,net.minecraft.world.inventory.ResultSlot,,已有合成结果，避免为连做额外读一遍。
+141,场景常用,从漏斗里取东西,Retrieve output from a hopper,Inventory and crafting,已接入,仅单人,net.minecraft.world.inventory.HopperMenu,TAKE_HOPPER,只在玩家实际取出时朗读，其他漏斗自动抽走不算。
+142,进阶低频,保存或加载创造快捷栏,Save or load a Creative hotbar,Inventory and crafting,待补,—,net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen,,创造模式专用，优先保留现有快捷栏物品词。
+143,建议安静,拆分物品堆,Split a stack,Inventory and crafting,默认安静,—,net.minecraft.world.inventory.AbstractContainerMenu,,分堆、取消和放回发生得很快，逐次读会干扰整理。
+144,场景常用,往收纳袋里放东西,Store in a bundle,Inventory and crafting,待补,—,net.minecraft.world.item.BundleItem,,用袋内外物品数量变化确认，不能推断是储物箱。
+145,日常优先,切换主副手,Swap hands,Inventory and crafting,已接入,仅单人,net.minecraft.server.network.ServerGamePacketListenerImpl,SWAP_HANDS SWAP_BOTH,确认换手已执行，双手都空或物品完全相同时安静。
+146,进阶低频,通过通电置物架交换物品,Swap items with a powered shelf,Inventory and crafting,待补,—,net.minecraft.world.level.block.ShelfBlock,,红石场景，需确认交换结果。
+147,日常优先,从箱子里取东西,Take an item out of storage,Inventory and crafting,部分覆盖,仅单人,net.minecraft.world.inventory.AbstractContainerMenu,TAKE_OUT,使用实际离开储物容器并进入背包的物品，箱内换格不算。
+148,场景常用,使用置物架,Use a shelf,Inventory and crafting,待补,—,net.minecraft.world.level.block.ShelfBlock,,可存取或交换，需分别判断。
+149,进阶低频,使用自动合成器,Use an automatic crafter,Inventory and crafting,待补,—,net.minecraft.world.level.block.CrafterBlock,,自动产出不能直接说成玩家亲手制作。
+150,场景常用,飞行加速,Boost in flight,Movement,待补,—,net.minecraft.world.item.FireworkRocketItem,,放烟花与实际提升飞行速度是不同的观察。
+151,建议安静,弹起,Bounce,Movement,默认安静,—,net.minecraft.world.level.block.SlimeBlock,,可能连续发生，不能归为主动跳跃。
+152,场景常用,爬藤或脚手架,Climb vines or scaffolding,Movement,部分覆盖,客户端,net.minecraft.client.player.LocalPlayer,CLIMB_VINE CLIMB_SCAFFOLD,核实所在方块与连续上行，不把站在脚手架上算攀爬。
+153,场景常用,爬行,Crawl,Movement,待补,—,net.minecraft.client.player.LocalPlayer,,区分陆上爬行与水里游泳，需结合姿势、环境和输入。
+154,日常优先,下梯子,Descend a ladder,Movement,已接入,客户端,net.minecraft.client.player.LocalPlayer,DOWN_LADDER,只在梯子上连续下移时播报。
+155,建议安静,下落,Fall,Movement,默认安静,—,net.minecraft.world.entity.Entity,,每次跳跃也会下落，保留受伤等明确结果。
+156,建议安静,漂浮,Float,Movement,默认安静,—,net.minecraft.world.entity.Entity,,受水流、浮力和状态效果影响，不推断玩家主动行为。
+157,场景常用,创造模式飞行,Fly in Creative,Movement,待补,—,net.minecraft.client.player.LocalPlayer,,建造时常见，属于创造模式，可单独考虑起飞和降落。
+158,场景常用,用鞘翅滑翔,Glide with elytra,Movement,已接入,客户端,net.minecraft.world.entity.LivingEntity,GLIDE,实际处于滑翔状态且有持续位移，排除创造飞行。
+159,建议安静,落地,Land,Movement,默认安静,—,net.minecraft.world.entity.Entity,,每次普通跳跃都会落地，与用户希望减少移动卡片的目标冲突。
+160,建议安静,后退,Move backwards,Movement,默认安静,—,net.minecraft.client.player.LocalPlayer,,移动方向变化过于频繁。
+161,进阶低频,沿蜂蜜块滑落,Slide on honey,Movement,待补,—,net.minecraft.world.level.block.HoneyBlock,,只在特定建筑或机关附近出现。
+162,建议安静,在冰上滑动,Slide on ice,Movement,默认安静,—,net.minecraft.world.level.block.IceBlock,,仅凭脚下方块不能确认玩家是否滑行。
+163,建议安静,横向移动,Strafe,Movement,默认安静,—,net.minecraft.client.player.LocalPlayer,,游戏中不断调整位置，逐次提示容易分心。
+164,日常优先,浮出水面,Surface,Movement,已接入,客户端,net.minecraft.client.player.LocalPlayer,SURFACE,持续没入水下后头部重新露出水面，过滤短时间起伏。
+165,场景常用,传送,Teleport,Movement,待补,—,net.minecraft.world.entity.Entity,,位置跳变也可能是服务端纠正，跨维度只报目的地。
+166,日常优先,在浅水里走,Wade,Movement,已接入,客户端,net.minecraft.client.player.LocalPlayer,WADE,有主动移动输入、脚接触地面且头露在水面上才算。
+167,日常优先,添加燃料,Add fuel,Stations and processing,已接入,仅单人,net.minecraft.world.inventory.AbstractFurnaceMenu,ADD_FUEL,只有燃料格增加并且物品带燃料组件才算，空桶不算。
+168,进阶低频,给盔甲加纹饰,Apply armor trim,Stations and processing,待补,—,net.minecraft.world.inventory.SmithingMenu,,需要辨明实际取出的锻造产物。
+169,场景常用,酿造药水,Brew potions,Stations and processing,待补,—,net.minecraft.world.level.block.entity.BrewingStandBlockEntity,,打开酿造台、放入材料和酿造完成要分开。
+170,日常优先,取出烧好的成品,Collect smelted output,Stations and processing,已接入,仅单人,net.minecraft.world.inventory.FurnaceResultSlot,COLLECT_OUTPUT,以成品格减少且玩家侧确实增加为准，预览和空点击不算。
+171,场景常用,在铁砧上合并或修理,Combine or repair at an anvil,Stations and processing,待补,—,net.minecraft.world.inventory.AnvilMenu,,取出成品还需辨别修理、合并和改名。
+172,进阶低频,配置信标,Configure a beacon,Stations and processing,待补,—,net.minecraft.world.inventory.BeaconMenu,,需要核实实际生效的选项。
+173,场景常用,在营火上做吃的,Cook on a campfire,Stations and processing,部分覆盖,仅单人,net.minecraft.world.level.block.CampfireBlock,ADD_CAMPFIRE,只描述食物成功放上营火，不声称已熟。
+174,场景常用,用切石机切割,Cut stone,Stations and processing,已接入,仅单人,net.minecraft.world.inventory.StonecutterMenu,CUT_STONE,输入消耗且实际拿到产物，预览配方不播。
+175,场景常用,去除附魔,Disenchant,Stations and processing,待补,—,net.minecraft.world.inventory.GrindstoneMenu,,需要检查附魔实际消失，打开砂轮不等于去除附魔。
+176,场景常用,给物品附魔,Enchant an item,Stations and processing,已接入,仅单人,net.minecraft.world.inventory.EnchantmentMenu,ENCHANT,以附魔完成统计为准，不推断具体效果。
+177,场景常用,取出堆肥桶的骨粉,Extract bone meal,Stations and processing,已接入,仅单人,net.minecraft.world.level.block.ComposterBlock,TAKE_COMPOST,堆肥桶从可提取状态变为空桶时确认，未声称骨粉已进背包。
+178,场景常用,打开发射器,Inspect a dispenser,Stations and processing,已接入,仅单人,net.minecraft.world.level.block.DispenserBlock,OPEN_DISPENSER,按游戏区分的方块统计判断，避免与投掷器混淆。
+179,场景常用,打开投掷器,Inspect a dropper,Stations and processing,已接入,仅单人,net.minecraft.world.level.block.DispenserBlock,OPEN_DROPPER,原版共用界面，依据投掷器的独立统计确认。
+180,场景常用,打开漏斗,Inspect a hopper,Stations and processing,已接入,客户端,net.minecraft.client.gui.screens.inventory.HopperScreen,OPEN_HOPPER,打开后才描述，自动运输不触发。
+181,场景常用,打开酿造台,Open a brewing stand,Stations and processing,已接入,客户端,net.minecraft.client.gui.screens.inventory.BrewingStandScreen,OPEN_BREWING_STAND,常见于药水玩法，不推断已经开始酿造。
+182,日常优先,打开工作台,Open crafting table,Stations and processing,已接入,客户端,net.minecraft.client.gui.screens.inventory.CraftingScreen,OPEN_CRAFTING_TABLE,生存合成的常见入口，与背包自带的小合成格区分。
+183,日常优先,打开熔炉,Open furnace,Stations and processing,已接入,客户端,net.minecraft.client.gui.screens.inventory.FurnaceScreen,OPEN_FURNACE,常见加工入口，打开本身不表示点火。
+184,场景常用,在讲台上打开书,Read at a lectern,Stations and processing,已接入,客户端,net.minecraft.client.gui.screens.inventory.LecternScreen,READ_LECTERN,只描述打开书，不推断玩家是否阅读完。
+185,场景常用,给物品改名,Rename an item,Stations and processing,待补,—,net.minecraft.world.inventory.AnvilMenu,,只有最终取出且名称变化才算，不能只看输入框。
+186,日常优先,开始烧制,Start smelting,Stations and processing,部分覆盖,客户端,net.minecraft.world.inventory.AbstractFurnaceMenu,START_SMELTING,确认炉子由空闲变为燃烧且进度实际增加，开门时已在工作不算。
+187,场景常用,取走营火上的熟食,Take cooked food from a campfire,Stations and processing,待补,—,net.minecraft.world.level.block.entity.CampfireBlockEntity,,营火成品可自动掉落，捡到食物不代表由玩家烹制。
+188,进阶低频,升级装备,Upgrade gear,Stations and processing,待补,—,net.minecraft.world.inventory.SmithingMenu,,需核实锻造结果，不能由手上装备变化推断。
+189,场景常用,打开高炉,Use a blast furnace,Stations and processing,已接入,客户端,net.minecraft.client.gui.screens.inventory.BlastFurnaceScreen,OPEN_BLAST_FURNACE,与普通熔炉分开，实际烧制另看进度。
+190,场景常用,打开制图台,Use a cartography table,Stations and processing,部分覆盖,客户端,net.minecraft.client.gui.screens.inventory.CartographyTableScreen,OPEN_CARTOGRAPHY_TABLE,确认打开，不提前说复制、锁定或缩放。
+191,场景常用,往堆肥桶里加材料,Use a composter,Stations and processing,已接入,仅单人,net.minecraft.world.level.block.ComposterBlock,ADD_COMPOST,即使堆肥等级没有上升，只要游戏实际接受材料就可以描述。
+192,场景常用,打开砂轮,Use a grindstone,Stations and processing,部分覆盖,客户端,net.minecraft.client.gui.screens.inventory.GrindstoneScreen,OPEN_GRINDSTONE,只说打开，不能声称已经修好或去除附魔。
+193,场景常用,打开烟熏炉,Use a smoker,Stations and processing,已接入,客户端,net.minecraft.client.gui.screens.inventory.SmokerScreen,OPEN_SMOKER,与高炉、熔炉分开，取出食物另有结果。
+194,进阶低频,织旗帜,Weave a banner,Stations and processing,待补,—,net.minecraft.world.inventory.LoomMenu,,需要确认产出，试图案时保持安静。
+195,进阶低频,激活铜灯,Activate a copper bulb,Structures and devices,待补,—,net.minecraft.world.level.block.CopperBulbBlock,,红石可能由其他信号源触发。
+196,建议安静,触碰绊线,Activate a tripwire,Structures and devices,默认安静,—,net.minecraft.world.level.block.TripWireBlock,,高度被动，无法单凭机关状态确认触发者。
+197,场景常用,调节中继器,Adjust a repeater,Structures and devices,待补,—,net.minecraft.world.level.block.RepeaterBlock,,红石建造场景，需要验证延迟档位变化。
+198,进阶低频,整理唱片播放列表,Arrange discs in a jukebox playlist chest,Structures and devices,待补,—,net.minecraft.world.inventory.JukeboxMenu,,需要区分存放唱片、移动顺序和实际播放。
+199,场景常用,装饰陶罐,Decorate a pot,Structures and devices,待补,—,net.minecraft.world.level.block.DecoratedPotBlock,,区分合成装饰与向罐里放东西。
+200,场景常用,取出唱片,Eject a music disc,Structures and devices,待补,—,net.minecraft.world.level.block.entity.JukeboxBlockEntity,,需要确认弹出行为，音乐停止不表示取出。
+201,场景常用,放入唱片,Insert a music disc,Structures and devices,已接入,仅单人,net.minecraft.world.item.JukeboxPlayable,START_RECORD,依据服务器接受唱片的统计，不推断播放完毕。
+202,场景常用,往饰纹陶罐里放物品,Insert into a decorated pot,Structures and devices,待补,—,net.minecraft.world.level.block.DecoratedPotBlock,,需确认实际接受和数量。
+203,进阶低频,开启宝库,Open a vault,Structures and devices,待补,—,net.minecraft.world.level.block.entity.vault.VaultBlockEntity,,仅限特殊探索场景，需核对宝库状态。
+204,场景常用,敲响音符盒,Play a note block,Structures and devices,已接入,仅单人,net.minecraft.world.level.block.NoteBlock,PLAY_NOTE,游戏区分演奏和调整音高，不能用调音代替敲击。
+205,进阶低频,激活炸药,Prime TNT,Structures and devices,待补,—,net.minecraft.world.level.block.TntBlock,,很难将间接事件可靠归给本地玩家。
+206,场景常用,打开书,Read a book,Structures and devices,部分覆盖,客户端,net.minecraft.client.gui.screens.inventory.BookViewScreen,OPEN_BOOK,只说打开书，不朗读书中内容或推断已读懂。
+207,进阶低频,远处触发钟声,Ring a bell using a projectile,Structures and devices,待补,—,net.minecraft.world.level.block.BellBlock,,需辨别投射物来源，现有手动敲钟提示保持独立。
+208,建议安静,踩上压力板,Step on a pressure plate,Structures and devices,默认安静,—,net.minecraft.world.level.block.PressurePlateBlock,,反复经过和其他实体都会触发，容易干扰移动。
+209,场景常用,停止播放唱片,Stop a record,Structures and devices,待补,—,net.minecraft.world.level.block.entity.JukeboxBlockEntity,,自然播放结束不能当作手动停止。
+210,场景常用,把书放入雕纹书架,Store a book on a chiseled bookshelf,Structures and devices,待补,—,net.minecraft.world.level.block.ChiseledBookShelfBlock,,区分书架和普通储物箱，需核实对应格子。
+211,场景常用,从雕纹书架取书,Take a book from a chiseled bookshelf,Structures and devices,待补,—,net.minecraft.world.level.block.ChiseledBookShelfBlock,,需要书架格与玩家手中的实际变化。
+212,进阶低频,调节比较器,Toggle a comparator,Structures and devices,待补,—,net.minecraft.world.level.block.ComparatorBlock,,进阶红石操作，需核对模式变化。
+213,进阶低频,切换阳光探测器,Toggle a daylight detector,Structures and devices,待补,—,net.minecraft.world.level.block.DaylightDetectorBlock,,区分模式切换和光照自然变化。
+214,建议安静,发生爆炸,Trigger an explosion,Structures and devices,默认安静,—,net.minecraft.world.level.gameevent.GameEvent,,很多来源与玩家无关，避免错误归因。
+215,场景常用,写书或签名,Write or sign a book,Structures and devices,待补,—,net.minecraft.client.gui.screens.inventory.BookEditScreen,,区分保存和取消，避免采集或朗读玩家私有内容。
+216,进阶低频,骑猪或炽足兽时加速,Boost a pig or strider,Transport,待补,—,net.minecraft.world.entity.ItemBasedSteering,,仅使用物品不能证明有效加速。
+217,场景常用,骆驼冲刺,Dash on a camel,Transport,待补,—,net.minecraft.world.entity.animal.camel.Camel,,需确认坐骑进入冲刺状态，骑上骆驼已有独立提示。
+218,场景常用,给坐骑穿戴装备,Equip a mount,Transport,待补,—,net.minecraft.world.entity.animal.equine.AbstractHorse,,坐骑和玩家的装备位置不同，需核实坐骑状态。
+219,场景常用,骑乘时跳跃,Jump with a mount,Transport,待补,—,net.minecraft.world.entity.animal.equine.AbstractHorse,,需要核实坐骑实际起跳而非仅按下按键。
+220,场景常用,打开坐骑物品栏,Open a vehicle inventory,Transport,部分覆盖,客户端,net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen,MOUNT_INVENTORY,已覆盖坐骑界面，载具储物箱还需单独识别来源。
+221,日常优先,放下船或竹筏,Place a boat,Transport,已接入,仅单人,net.minecraft.world.item.BoatItem,PLACE_BOAT PLACE_RAFT,实体成功生成才提示，放船与登船是两个动作。
+222,场景常用,放下矿车,Place a minecart,Transport,已接入,仅单人,net.minecraft.world.item.MinecartItem,PLACE_MINECART,以矿车实体成功生成判断，不根据玩家点击铁轨猜测。
+223,场景常用,乘坐竹筏或运输竹筏,Ride a bamboo raft or chest raft,Transport,已接入,客户端,net.minecraft.world.entity.vehicle.boat.Raft,RIDE_RAFT ROW_RAFT,区分划桨与乘坐，不能把竹筏叫成木船。
+224,场景常用,骑驴或骡子,Ride a donkey or mule,Transport,已接入,客户端,net.minecraft.world.entity.animal.equine.AbstractChestedHorse,RIDE_DONKEY RIDE_MULE,依据实际坐骑和连续位移，分开读驴和骡子。
+225,场景常用,骑快乐恶魂,Ride a happy ghast,Transport,已接入,客户端,net.minecraft.world.entity.animal.happyghast.HappyGhast,RIDE_GHAST,确认乘坐并移动，不推断谁在操控。
+226,场景常用,骑鹦鹉螺,Ride a nautilus,Transport,已接入,客户端,net.minecraft.world.entity.animal.nautilus.Nautilus,RIDE_NAUTILUS,按实际水下坐骑判断，不与玩家游泳混淆。
+227,场景常用,骑猪,Ride a pig,Transport,已接入,客户端,net.minecraft.world.entity.animal.pig.Pig,RIDE_PIG,乘坐并移动时确认，不猜测是否加速。
+228,进阶低频,骑骷髅马或僵尸马,Ride a skeleton or zombie horse,Transport,已接入,客户端,net.minecraft.world.entity.animal.equine.SkeletonHorse,RIDE_SKELETON_HORSE RIDE_ZOMBIE_HORSE,骑乘方式共用检测，但沿用真实坐骑名。
+229,场景常用,骑炽足兽,Ride a strider,Transport,已接入,客户端,net.minecraft.world.entity.monster.Strider,RIDE_STRIDER,下界特有坐骑，按实体类型和位移确认。
+230,进阶低频,骑僵尸鹦鹉螺,Ride a zombie nautilus,Transport,已接入,客户端,net.minecraft.world.entity.animal.nautilus.ZombieNautilus,RIDE_ZOMBIE_NAUTILUS,特殊坐骑，沿用实际实体名称。
+231,场景常用,给动物装鞍,Saddle an animal,Transport,待补,—,net.minecraft.world.entity.animal.equine.AbstractHorse,,应观察鞍实际装备，不能只凭玩家骑上坐骑判断。

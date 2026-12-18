@@ -14,7 +14,18 @@ public final class AnkiQueue {
 		public State {
 			pending = List.copyOf(pending);
 			if ((enabled || !pending.isEmpty()) && target == null) throw new IllegalArgumentException();
+			// A temporary deck choice can lack an ID until Anki creates it. A saved target cannot.
+			if (target != null && (blank(target.profile()) || blank(target.modelId()) || target.deck() == null
+					|| blank(target.deck().name()) || blank(target.deck().id())))
+				throw new IllegalArgumentException("Incomplete Anki destination");
+			for (var card : pending) {
+				if (card.sentence() == null || card.voice() == null || card.rate() <= 0
+						|| (!card.voice().isEmpty() && card.voice().isBlank())
+						|| (card.suffix() != null && card.voice().isEmpty()))
+					throw new IllegalArgumentException("Incomplete pending card");
+			}
 		}
+		private static boolean blank(String value) { return value == null || value.isBlank(); }
 		public boolean contains(String id) {
 			return pending.stream().anyMatch(card -> card.sentence().id().equals(id));
 		}
@@ -40,8 +51,15 @@ public final class AnkiQueue {
 		this.api = api;
 		if (Files.exists(file)) {
 			try {
-				state = Objects.requireNonNull(JSON.fromJson(Files.readString(file), State.class));
-				for (var card : state.pending) Objects.requireNonNull(card.sentence());
+				var loaded = Objects.requireNonNull(JSON.fromJson(Files.readString(file), State.class));
+				// Decode once when loading, never on every queue update.
+				for (var card : loaded.pending) {
+					var audio = card.audio();
+					if (audio != null && (State.blank(audio.filename()) || State.blank(audio.base64())
+							|| Base64.getDecoder().decode(audio.base64()).length == 0))
+						throw new IllegalArgumentException("Incomplete pending audio");
+				}
+				state = loaded;
 			} catch (Exception e) {
 				state = new State(null, false, List.of());
 				unreadable = true;

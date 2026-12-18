@@ -1,0 +1,123 @@
+id	tokens	patterns
+axe_log_0	我 在 用 斧头 砍 原木	1.64 1.57
+axe_log_1	我 正在 用 斧头 砍 原木	1.64 1.57
+axe_log_2	我 正 用 斧头 砍 原木	2.16 1.57
+axe_log_3	我 在 用 斧头 砍 原木 呢	1.65 1.57
+mine_stone	我 在 挖 石头	1.64
+mine_stone_now	我 正在 挖 石头	1.64
+mine_cobblestone	我 在 挖 圆石	1.64
+mine_cobblestone__now	我 正在 挖 圆石	1.64
+mine_deepslate	我 在 挖 深板岩	1.64
+mine_deepslate__now	我 正在 挖 深板岩	1.64
+mine_obsidian	我 在 挖 黑曜石	1.64
+mine_obsidian__now	我 正在 挖 黑曜石	1.64
+mine_coal_ore_0	我 在 挖 煤矿	1.64
+mine_coal_ore_1	我 在 开采 煤矿	1.64
+mine_iron	我 在 挖 铁矿	1.64
+mine_iron__alt	我 在 开采 铁矿	1.64
+mine_gold	我 在 挖 金矿	1.64
+mine_gold__alt	我 在 开采 金矿	1.64
+mine_copper	我 在 挖 铜矿	1.64
+mine_copper__alt	我 在 开采 铜矿	1.64
+mine_diamond_ore_0	我 在 挖 钻石矿	1.64
+mine_diamond_ore_1	我 在 开采 钻石矿	1.64
+mine_redstone_ore_0	我 在 挖 红石矿	1.64
+mine_redstone_ore_1	我 在 开采 红石矿	1.64
+mine_emerald_ore_0	我 在 挖 绿宝石矿	1.64
+mine_emerald_ore_1	我 在 开采 绿宝石矿	1.64
+mine_lapis_ore_0	我 在 挖 青金石矿	1.64
+mine_lapis_ore_1	我 在 开采 青金石矿	1.64
+mine_quartz_ore_0	我 在 挖 下界石英矿	1.64
+mine_quartz_ore_1	我 在 开采 下界石英矿	1.64
+dig_dirt	我 在 挖 土	1.64
+dig_dirt__alt	我 在 挖 泥土	1.64
+dig_sand	我 在 挖 沙子	1.64
+dig_sand__alt	我 在 挖 沙	1.64
+dig_gravel	我 在 挖 沙砾	1.64
+dig_gravel__now	我 正在 挖 沙砾	1.64
+dig_clay	我 在 挖 黏土	1.64
+dig_clay__now	我 正在 挖 黏土	1.64
+dig_snow	我 在 挖 雪	1.64
+dig_snow__now	我 正在 挖 雪	1.64
+eat_apple	我 在 吃 苹果	1.64
+eat_apple__now	我 正在 吃 苹果	1.64
+eat_golden_apple	我 在 吃 金苹果	1.64
+eat_golden_apple__now	我 正在 吃 金苹果	1.64
+eat_bread	我 在 吃 面包	1.64
+eat_bread__now	我 正在 吃 面包	1.64
+eat_carrot	我 在 吃 胡萝卜	1.64
+eat_carrot__now	我 正在 吃 胡萝卜	1.64
+eat_potato	我 在 吃 土豆	1.64
+eat_potato__now	我 正在 吃 土豆	1.64
+eat_baked_potato	我 在 吃 烤土豆	1.64
+eat_baked_potato__now	我 正在 吃 烤土豆	1.64
+eat_beef	我 在 吃 牛排	1.64
+eat_beef__now	我 正在 吃 牛排	1.64
+eat_cooked_chicken_0	我 在 吃 熟鸡肉	1.64
+eat_cooked_chicken_1	我 正在 吃 熟鸡肉	1.64
+eat_melon	我 在 吃 西瓜	1.64
+eat_melon__now	我 正在 吃 西瓜	1.64
+eat_berries	我 在 吃 甜浆果	1.64
+eat_berries__now	我 正在 吃 甜浆果	1.64
+eat_fish	我 在 吃 熟鱼	1.64
+eat_fish__now	我 正在 吃 熟鱼	1.64
+eat_cookie	我 在 吃 饼干	1.64
+eat_cookie__now	我 正在 吃 饼干	1.64
+drink_water	我 在 喝 水	1.64
+drink_water__now	我 正在 喝 水	1.64
+drink_milk	我 在 喝 牛奶	1.64
+drink_milk_now	我 正在 喝 牛奶	1.64
+drink_honey	我 在 喝 蜂蜜	1.64
+drink_honey__now	我 正在 喝 蜂蜜	1.64
+drink_potion	我 在 喝 药水	1.64
+drink_potion__now	我 正在 喝 药水	1.64
+swim	我 在 游泳	1.64 2.5
+swim__alt	我 在 水 里 游泳	1.21 1.34 2.5
+sprint	我 在 奔跑	1.64
+sprint__alt	我 在 跑步	1.64 2.5
+climb_ladder_up	我 在 往 上 爬 梯子	1.64 2.22
+climb_ladder__alt	我 在 顺着 梯子 往 上 爬	1.64 2.22
+ride_horse	我 在 骑 马	1.64
+ride_horse__now	我 正在 骑 马	1.64
+ride_camel	我 在 骑 骆驼	1.64
+ride_camel__now	我 正在 骑 骆驼	1.64
+ride_boat	我 在 坐 船	1.64
+ride_boat__alt	我 在 乘 船	1.64
+ride_minecart	我 在 坐 矿车	1.64
+ride_minecart__alt	我 在 乘坐 矿车	1.64
+time_early_0	现在 是 凌晨	1.52
+time_early_1	游戏 里 现在 是 凌晨	1.52 1.34
+time_morning_0	现在 是 早上	1.52
+time_morning_1	游戏 里 现在 是 早上	1.52 1.34
+time_forenoon_0	现在 是 上午	1.52
+time_forenoon_1	游戏 里 现在 是 上午	1.52 1.34
+time_noon_0	现在 是 中午	1.52
+time_noon_1	游戏 里 现在 是 中午	1.52 1.34
+time_afternoon_0	现在 是 下午	1.52
+time_afternoon_1	游戏 里 现在 是 下午	1.52 1.34
+time_evening_0	现在 是 傍晚	1.52
+time_evening_1	游戏 里 现在 是 傍晚	1.52 1.34
+time_night_0	现在 是 晚上	1.52
+time_night_1	游戏 里 现在 是 晚上	1.52 1.34
+weather_dry_0	这里 没 下雨 也 没 下 雪	1.20 1.60
+weather_dry_1	这里 没 下 雪 也 没 下雨	1.20 1.60
+weather_rain_0	这里 在 下雨	1.64
+weather_rain_1	这里 正在 下雨	1.64
+weather_snow_0	这里 在 下 雪	1.64
+weather_snow_1	这里 正在 下 雪	1.64
+weather_storm_0	这里 正在 下 雷雨	1.64
+weather_storm_1	这里 有 雷雨	1.42
+health_full_0	我 的 生命值 是 满 的	1.24 2.58
+health_full_1	我 现在 的 生命值 是 满 的	1.24 2.58
+health_partial_0	我 的 生命值 没 满	1.24 1.20
+health_partial_1	我 现在 的 生命值 没 满	1.24 1.20
+health_low_0	我 的 生命值 很 低	1.24 1.15 1.43
+health_low_1	我 现在 的 生命值 很 低	1.24 1.15 1.43
+food_full_0	我 的 饥饿值 是 满 的	1.24 2.58
+food_full_1	我 现在 的 饥饿值 是 满 的	1.24 2.58
+food_partial_0	我 的 饥饿值 没 满	1.24 1.20
+food_partial_1	我 现在 的 饥饿值 没 满	1.24 1.20
+food_low_0	我 的 饥饿值 很 低	1.24 1.15 1.43
+food_low_1	我 现在 的 饥饿值 很 低	1.24 1.15 1.43
+food_empty_0	我 的 饥饿值 是 零	1.24 1.52
+food_empty_1	我 现在 的 饥饿值 是 零	1.24 1.52

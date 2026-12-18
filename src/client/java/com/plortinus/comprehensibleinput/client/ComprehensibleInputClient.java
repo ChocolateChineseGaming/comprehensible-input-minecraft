@@ -252,13 +252,15 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 		if (!playing || !client.player.isAlive()) {
 			if (menu) {
 				if (replacement != null && !replacement.card().sentence().action().inMenu()) replacement = null;
-				var result = ObjectEvents.takeMenu();
-				boolean hasResult = vocabulary.supports(result);
-				processFacts(hasResult, true);
-				if (hasResult && !quietRepeatedDrop(result)) {
-					menus.opened(result);
-					announceEvent(result, false);
+				Event result = null;
+				for (Event event; (event = ObjectEvents.takeMenu()) != null;) {
+					if (!vocabulary.supports(event) || quietRepeatedDrop(event)) continue;
+					menus.opened(event);
+					if (result != null) quietEvent(result);
+					result = event;
 				}
+				processFacts(result != null, true);
+				if (result != null) announceEvent(result, false);
 				switchIfReady(null, null);
 			} else {
 				if (client.gui.screen() instanceof InBedChatScreen) rememberFacts();
@@ -274,7 +276,7 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 			detector.reset();
 			hotbar.reset();
 			environmentKeys.reset();
-			ObjectEvents.keepLatest();
+			ObjectEvents.keepLatest(vocabulary, this::quietEvent);
 			return;
 		}
 
@@ -282,7 +284,7 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 			rememberFacts();
 			replacement = null;
 			hotbar.reset();
-			ObjectEvents.keepLatest();
+			ObjectEvents.keepLatest(vocabulary, this::quietEvent);
 			return;
 		}
 		if (transition != null || finishingDeath) {
@@ -766,11 +768,12 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 		return choice.bundledSuffix() != null || canSynthesize(choice);
 	}
 
-	AnkiCard forHistory(AnkiCard card) {
-		var saved = PackagedSpeech.forHistory(card, learning.level());
+	AnkiCard forHistory(AnkiCard card, LearningLevel recordedLevel) {
+		var level = recordedLevel == null ? learning.level() : recordedLevel;
+		var saved = PackagedSpeech.forHistory(card, level);
 		if (!saved.voice().isEmpty() || saved.suffix() != null || saved.audio() != null
 				|| installed.isEmpty()) return saved;
-		int rate = saved.rate() == SystemVoices.NORMAL_RATE ? learning.level().speechRate : saved.rate();
+		int rate = PackagedSpeech.historyRate(card, level);
 		return new AnkiCard(saved.sentence(), installed.getFirst().name(), null, null, rate);
 	}
 
@@ -868,7 +871,7 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 			// Cache the preferred voice for next time, even if a recording can play now.
 			var requested = prepare(preferred, line);
 			var yun = Voice.FALLBACK.getFirst();
-			if (line.coreAudio()) {
+			if (line.coreAudio() && yun.bundledSuffix() != null) {
 				client.execute(() -> deliver(client, card, yun, new byte[0]));
 				return;
 			}
@@ -928,7 +931,7 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 
 	CompletableFuture<byte[]> prepare(Voice choice, Sentence line) {
 		if (choice.forLine(line).bundledSuffix() != null) return CompletableFuture.completedFuture(new byte[0]);
-		if (Voice.PORTABLE && !canSynthesize(choice)) return CompletableFuture.completedFuture(null);
+		if (!canSynthesize(choice)) return speech.lookup(choice.name(), line.chinese(), choice.rate());
 		return speech.prepare(choice.name(), line.chinese(), choice.rate());
 	}
 

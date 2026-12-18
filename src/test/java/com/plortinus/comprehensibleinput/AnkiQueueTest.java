@@ -16,6 +16,14 @@ class AnkiQueueTest {
 	private final List<String> calls = new CopyOnWriteArrayList<>();
 	private static AnkiCard bundledExample() {
 		var line = SentenceLibrary.load().actions().get(Action.CHOPPING).get(2);
+		if (!PackagedSpeech.portable() && !Boolean.getBoolean("comprehensibleInput.testPersonal")) {
+			// A clean source checkout has no clips. Use the same WAV export path as local speech.
+			try {
+				return new AnkiCard(line, "Test voice", null, null).withAudio(new byte[22050]);
+			} catch (Exception e) {
+				throw new AssertionError(e);
+			}
+		}
 		var name = PackagedSpeech.portable() ? PackagedSpeech.PUBLIC_NARRATOR : "Yun";
 		return new AnkiCard(line, name, PackagedSpeech.portable() ? PackagedSpeech.recording(name, line.chinese()) : "", null);
 	}
@@ -59,6 +67,7 @@ class AnkiQueueTest {
 			case "collection.get" -> Map.of("profile", profile, "session", "pinned");
 			case "decks.list" -> List.of(Map.of("name", "Default", "kind", "normal", "id", "1"),
 					Map.of("name", "Filtered", "kind", "filtered", "id", "2"));
+			case "decks.create" -> Map.of("name", AnkiConnect.DECK, "kind", "normal", "id", "5");
 			case "noteTypes.list" -> List.of(Map.of("name", AnkiConnect.MODEL, "id", "3"));
 			case "noteTypes.get" -> Map.of("id", "3", "name", AnkiConnect.MODEL, "kind", "normal",
 					"fields", List.of("SentenceKey", "Chinese", "Pinyin", "Annotated", "English", "Audio", "Action")
@@ -96,6 +105,20 @@ class AnkiQueueTest {
 		assertEquals(2, setup.decks().size());
 		queue.configure(setup, setup.decks().getLast());
 		await("ready");
+	}
+
+	@Test void aNewDeckOnlyNeedsAnIdAfterAnkiCreatesIt() throws Exception {
+		queue.inspect();
+		await("connected");
+		var selection = queue.setup();
+		var create = selection.decks().getFirst();
+		assertNull(create.id());
+		queue.configure(selection, create);
+		await("ready");
+		restart();
+		assertTrue(queue.state().enabled());
+		assertEquals(new AnkiConnect.Deck("5", AnkiConnect.DECK), queue.state().target().deck());
+		assertEquals(1, Collections.frequency(calls, "decks.create"));
 	}
 
 	@Test void generatedCardCanBeSavedWithoutSystemSpeech() throws Exception {
@@ -206,12 +229,47 @@ class AnkiQueueTest {
 		assertTrue(queue.state().pending().isEmpty());
 	}
 
+	@Test void incompleteDestinationsAndCardsArePreservedWithoutContactingAnki() throws Exception {
+		var target = new AnkiConnect.Target("Test", new AnkiConnect.Deck("1", "Default"), "3");
+		var valid = JSON.toJsonTree(new AnkiQueue.State(target, true, List.of(card))).getAsJsonObject();
+		checkUnreadable("""
+				{"target":{},"enabled":true,"pending":[]}
+				""");
+		for (String key : List.of("profile", "deck", "modelId")) {
+			var bad = valid.deepCopy();
+			bad.getAsJsonObject("target").remove(key);
+			checkUnreadable(bad.toString());
+		}
+		for (String key : List.of("id", "name")) {
+			var bad = valid.deepCopy();
+			bad.getAsJsonObject("target").getAsJsonObject("deck").addProperty(key, " ");
+			checkUnreadable(bad.toString());
+		}
+		for (String key : List.of("sentence", "voice")) {
+			var bad = valid.deepCopy();
+			bad.getAsJsonArray("pending").get(0).getAsJsonObject().remove(key);
+			checkUnreadable(bad.toString());
+		}
+		for (String media : List.of("{}", "{\"filename\":\"x.ogg\",\"base64\":\"!!!\"}")) {
+			var bad = valid.deepCopy();
+			bad.getAsJsonArray("pending").get(0).getAsJsonObject().add("audio", JsonParser.parseString(media));
+			checkUnreadable(bad.toString());
+		}
+	}
+
 	@Test void corruptedQueueIsPreserved() throws Exception {
-		Files.writeString(temp.resolve("anki.json"), "invalid");
+		checkUnreadable("invalid");
+	}
+
+	private void checkUnreadable(String original) throws Exception {
+		Files.writeString(temp.resolve("anki.json"), original);
 		restart();
+		assertNull(queue.state().target());
+		assertFalse(queue.state().enabled());
+		assertTrue(queue.state().pending().isEmpty());
 		queue.inspect();
 		await("disk");
 		assertTrue(calls.isEmpty());
-		assertEquals("invalid", Files.readString(temp.resolve("anki.json")));
+		assertEquals(original, Files.readString(temp.resolve("anki.json")));
 	}
 }

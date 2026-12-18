@@ -282,7 +282,11 @@ public final class HotbarGameTest implements FabricClientGameTest {
 					context.waitFor(c -> c.player.getInventory().getItem(6).is(Items.IRON_HELMET));
 					int count = context.computeOnClient(c -> heard.size());
 					context.getInput().pressKey(InputConstants.KEY_7);
-					context.waitFor(c -> heard.size() == count + 1 && heard.getLast().equals("头盔"), 50);
+					// As for the preceding tools, check the label independently of a cold
+					// system voice. Measure the equip handoff from actual audio onset.
+					context.waitFor(c -> mod.caption.current() != null && mod.caption.current().action() == Action.HOTBAR
+							&& mod.caption.current().chinese().equals("头盔"), 25);
+					context.waitFor(c -> heard.size() == count + 1 && heard.getLast().equals("头盔"), 100);
 					int onset = context.computeOnClient(c -> c.player.tickCount);
 					context.waitTicks(4);
 					context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_RIGHT);

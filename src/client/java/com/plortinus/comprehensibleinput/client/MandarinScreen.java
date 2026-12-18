@@ -154,7 +154,7 @@ final class MandarinScreen extends LearningMenu {
 	}
 
 	private void historyRow(ActionLog.Entry entry, int y) {
-		var card = mod.forHistory(entry.card());
+		var card = mod.forHistory(entry.card(), entry.level());
 		var line = card.sentence();
 		var time = Instant.ofEpochMilli(entry.time()).atZone(ZoneId.systemDefault());
 		boolean cut = entry.status() == ActionLog.Status.INTERRUPTED || entry.status() == ActionLog.Status.REPLACED;

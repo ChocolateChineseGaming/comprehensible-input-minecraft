@@ -22,7 +22,9 @@ record Voice(String name, String bundledSuffix, int rate) {
 	private static final Logger LOGGER = LoggerFactory.getLogger(Voice.class);
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("comprehensible-input-voice.txt");
 	static final boolean PORTABLE = PackagedSpeech.portable();
+	private static final boolean PERSONAL = Voice.class.getResource("/assets/comprehensible-input/sounds/axe_log_0.ogg") != null;
 	static final List<Voice> FALLBACK = PORTABLE ? List.of(new Voice(PackagedSpeech.PUBLIC_NARRATOR, null))
+			: !PERSONAL ? List.of(new Voice("Captions only", null))
 			: List.of(new Voice(SystemVoices.DEFAULT_VOICE, ""),
 			new Voice("Binbin (Enhanced)", "_binbin"), new Voice("Tingting", "_tingting"));
 

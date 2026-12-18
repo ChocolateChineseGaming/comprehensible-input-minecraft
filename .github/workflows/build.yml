@@ -6,6 +6,9 @@
 name: build
 on: [pull_request, push]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -21,6 +24,11 @@ jobs:
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      - name: test the source checkout without recordings
+        run: |
+          python3 -B -m unittest discover -s tools/release -p 'test_package.py'
+          ./gradlew --no-configuration-cache -PclientTests build gametestClasses -x runClientGameTest
+          python3 tools/release/package.py verify-default
       - name: restore verified Serena audio
         run: |
           jar="mandarin-immersion-1.0.0-serena.9.jar"
@@ -31,11 +39,22 @@ jobs:
               --output "$RUNNER_TEMP/serena.jar" "$1/$jar"
           }
           fetch_audio "$github" || fetch_audio "$curseforge"
-          python3 tools/release/package.py restore --jar "$RUNNER_TEMP/serena.jar"
-      - name: build
-        run: ./gradlew --no-configuration-cache -PclientTests build gametestClasses
-      - name: capture build artifacts
+          python3 tools/release/package.py restore --serena --jar "$RUNNER_TEMP/serena.jar"
+      - name: test and verify the Serena installers
+        id: serena
+        run: |
+          ./gradlew --no-configuration-cache -Pserena=true -PclientTests build gametestClasses -x runClientGameTest
+          python3 tools/release/package.py bundle --serena
+          version="$(sed -n 's/^serena_version=//p' gradle.properties)"
+          cd "out/releases/$version"
+          sha256sum --check SHA256SUMS.txt
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: capture verified Serena installers
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
-          path: build/libs/
+          name: mandarin-immersion-${{ steps.serena.outputs.version }}
+          if-no-files-found: error
+          path: |
+            out/releases/${{ steps.serena.outputs.version }}/mandarin-immersion-${{ steps.serena.outputs.version }}.jar
+            out/releases/${{ steps.serena.outputs.version }}/mandarin-immersion-${{ steps.serena.outputs.version }}.mrpack
+            out/releases/${{ steps.serena.outputs.version }}/SHA256SUMS.txt

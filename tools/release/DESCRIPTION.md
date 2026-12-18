@@ -6,11 +6,10 @@
 
 Hear your actions narrated in Mandarin as you mine, craft and build, with offline audio, optional pinyin and English translations for HSK 1–6.
 
-## Description
-
 ## Learn Chinese in Minecraft · HSK 1–6
 
-**Close a door and hear 我关上了门。** *Wǒ guān shàng le mén.* “I closed the door.”
+**You close the door behind you. You hear 我关上了门。**<br>
+*Wǒ guān shàng le mén.* “I closed the door.”
 
 Mine, build and farm while **Mandarin Immersion** describes your actions in spoken Chinese. Keep Minecraft in your own language. Turn pinyin and English on or off, then keep playing without stopping for quizzes.
 
@@ -22,11 +21,15 @@ Mine, build and farm while **Mandarin Immersion** describes your actions in spok
 
 Chop an oak log with an axe.
 
-**Beginner · HSK 1–3** · **我在砍木头。** *Wǒ zài kǎn mù tou.* “I’m chopping wood.”
+**Beginner · HSK 1–3**<br>
+**我在砍木头。** *Wǒ zài kǎn mù tou.*<br>
+“I’m chopping wood.”
 
 Start here for slower speech, short sentences and everyday words like **木头** (wood).
 
-**Intermediate · HSK 4–6** · **我在用斧头砍木头。** *Wǒ zài yòng fǔ tou kǎn mù tou.* “I’m chopping wood with an axe.”
+**Intermediate · HSK 4–6**<br>
+**我在用斧头砍木头。** *Wǒ zài yòng fǔ tou kǎn mù tou.*<br>
+“I’m chopping wood with an axe.”
 
 Already follow the main action? Listen for tools, materials and results at a quicker pace. Reuse **用斧头** (with an axe) as **用镐** (with a pickaxe) when mining stone.
 
@@ -47,15 +50,13 @@ Raise a shield in Beginner mode and listen for **我举着盾牌。** (“I’m 
 - **Combat and equipment.** Put on armor, swing a sword at a zombie or land a hit with a spear.
 - **Doors and devices.** Open and close a wooden door, press a button, pull a lever or ring a village bell.
 
-Tap **J** to check the time of day, weather, health and hunger.
-
 **In singleplayer**, take the finished item from the crafting grid to trigger the crafting line. A recipe preview stays quiet. Listen for **我敲响了钟。** (“I rang the bell.”) when you ring a village bell yourself. A villager ringing it won’t trigger that line.
 
 **The built-in dictionary covers 1,686 items, 1,311 blocks and 163 entity types.** An oak log has an entry as a block and another as an item. Entries can share a Chinese name. Some actions need singleplayer, and some combinations have captions only.
 
 ### Hear the difference
 
-Hear **Serena** at both levels. Serena.9 includes **8,778 offline recordings of 7,475 distinct sentences** generated with **Qwen3-TTS 1.7B CustomVoice (BF16)**. No model download, microphone or cloud service needed.
+Hear **Serena** at both levels. Serena.10 includes **8,778 offline recordings of 7,475 distinct sentences** generated with **Qwen3-TTS 1.7B CustomVoice (BF16)**. No model download, microphone or cloud service needed.
 
 Across 853 identical sentences, Beginner gave listeners about **19% more time** for the same words (median, excluding silence at both ends).
 
@@ -78,6 +79,7 @@ Inspired by the **Direct Method**, try turning off **K → Customize → Transla
 ### Keep your eyes on the game
 
 - Aim at a nearby block, creature or dropped item and tap **Tab** for its name.
+- Tap **J** to cycle through time of day, weather, health and hunger.
 - Press **Y** to replay the latest line. Search **K → History** in Chinese, pinyin or English.
 - Select **Got it** to silence a familiar line and hide its caption. **Resume** brings it back.
 
@@ -109,21 +111,27 @@ New cards follow one object or situation at a time, in **109 groups across 20 th
 
 ### Frequently asked questions
 
-**Do I need to read Chinese already?** Start with sound and action. Keep pinyin on for tones and English for meaning. Menus are in English.
+**Do I need to read Chinese already?**<br>
+Start with sound and action. Keep pinyin on for tones and English for meaning. Menus are in English.
 
-**Can I slow down the voice?** Choose Beginner for slower recordings. **Timing** controls prompt frequency and how long captions stay on screen.
+**Can I slow down the voice?**<br>
+Choose Beginner for slower recordings. **Timing** controls prompt frequency and how long captions stay on screen.
 
-**Why didn’t every action get a voice line?** Repeated actions are grouped. Beginner Immersive keeps walking, running, jumping and crouching quiet. Check **History → Quiet** for skipped prompts and **Interrupted** for lines that were cut short.
+**Why didn’t every action get a voice line?**<br>
+Repeated actions are grouped. Beginner Immersive keeps walking, running, jumping and crouching quiet. Check **History → Quiet** for skipped prompts and **Interrupted** for lines that were cut short.
 
-**Why can I see a caption but hear nothing?** Try **K → Customize → Test voice** and check Minecraft’s **Master** and **Voice/Speech** volumes. When a recording is missing, an installed Mandarin voice on macOS can fill in. Individual words, including hotbar and Tab lookups, use this fallback too. Without a supported voice, the caption still appears.
+**Why can I see a caption but hear nothing?**<br>
+Try **K → Customize → Test voice** and check Minecraft’s **Master** and **Voice/Speech** volumes. When a recording is missing, an installed Mandarin voice on macOS can fill in. Individual words, including hotbar and Tab lookups, use this fallback too. Without a supported voice, the caption still appears.
 
-**Does this work on servers?** Install on the client. For full coverage, use singleplayer. Some actions, including crafting and block placement, need confirmation from the integrated server.
+**Does this work on servers?**<br>
+Install on the client. For full coverage, use singleplayer. Some actions, including crafting and block placement, need confirmation from the integrated server.
 
-**Do I need Anki?** No. Replay, History and level comparison all work on their own.
+**Do I need Anki?**<br>
+No. Replay, History and level comparison all work on their own.
 
 ### Start playing
 
-Use **Minecraft Java Edition 26.4**, **Java 25**, **Fabric Loader 0.20.1 or later** and **Fabric API**. Keep one JAR in your profile. When upgrading, replace the old copy, including one named Comprehensible Input.
+Use **Minecraft Java Edition 26.4**, **Java 25**, **Fabric Loader 0.20.1** and **Fabric API**. Keep one JAR in your profile. When upgrading, replace the old copy, including one named Comprehensible Input.
 
 Open a singleplayer world. Choose **Beginner** under **K → Level** and leave **Timing** on **Immersive** for your first session.
 

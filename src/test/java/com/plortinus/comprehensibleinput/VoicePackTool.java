@@ -1,6 +1,7 @@
 package com.plortinus.comprehensibleinput;
 
 import com.google.gson.Gson;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
@@ -9,6 +10,22 @@ import java.util.Map;
 // Development helper. Only the curated pack can enter a personal build, never arbitrary cached audio.
 public final class VoicePackTool {
 	private record Manifest(int normalRate, int beginnerRate, int intermediateRate, Map<String, Map<Integer, Map<String, String>>> voices) {}
+
+	// A single service timeout should not abort a long offline batch. Never retry
+	// an interruption or a failed cache write. Live playback has its own timing.
+	static boolean prepareClip(SpeechCache cache, String voice, VoicePack.Reading line, OfflineSpeech.Renderer renderer)
+			throws Exception {
+		if (cache.read(voice, line.chinese(), line.rate()) != null) return false;
+		byte[] audio;
+		try {
+			audio = renderer.render(voice, line.chinese(), line.rate());
+		} catch (IOException first) {
+			System.err.println("Retrying offline speech once after " + first.getMessage());
+			audio = renderer.render(voice, line.chinese(), line.rate());
+		}
+		cache.write(voice, line.chinese(), audio, line.rate());
+		return true;
+	}
 
 	public static void main(String[] args) throws Exception {
 		var cache = new SpeechCache(Path.of("run/config/comprehensible-input/speech"));
@@ -23,8 +40,7 @@ public final class VoicePackTool {
 		// The default voice already ships with the core sentences at normal speed.
 		for (var line : pack.readings(true)) {
 			String text = line.chinese();
-			if (prepare && cache.read(voice, text, line.rate()) == null) {
-				cache.write(voice, text, SystemVoices.render(voice, text, line.rate()), line.rate());
+			if (prepare && prepareClip(cache, voice, line, SystemVoices::render)) {
 				if (++created % 100 == 0) System.out.println(voice + " • prepared " + created);
 			}
 			paths.computeIfAbsent(line.rate(), rate -> new LinkedHashMap<>())

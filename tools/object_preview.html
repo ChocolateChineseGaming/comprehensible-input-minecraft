@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>方块中文 · 物品名称对照</title>
+<style>
+:root{color-scheme:dark;--bg:#101917;--panel:#192623;--ink:#f4f4e9;--line:#354a43;--muted:#b1c6bd;--mint:#bcf1bc;--gold:#ffda8c;--pale:#c6dcff;--hover:#253933;--green:#253e30}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer;touch-action:manipulation}
+button{border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.35;padding:9px 13px;border-radius:8px;font-size:14px}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{background-color:var(--hover)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+h1,h2,h3,p{margin:0;font:inherit}
+h1{font-size:20px;font-weight:650;letter-spacing:1px}
+.muted,small{color:var(--muted);font-size:13px}
+a{color:var(--mint);text-underline-offset:3px}
+[hidden]{display:none!important}
+.frame{width:min(1190px,93%);margin:0 auto}
+.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.outline{border:1px solid var(--line)}
+.top{border-bottom:1px solid #293b36}
+.top>.frame{min-height:72px}
+.brand>svg{width:34px;height:34px;stroke:none}
+.brand>span{border-left:1px solid var(--line);padding-left:15px;color:var(--muted)}
+.top button{padding:8px 11px}
+.toolbar{gap:7px}
+.tools{display:flex;align-items:center;margin:24px 0 17px;gap:18px}
+.search{display:flex;align-items:center;flex:1;gap:12px;padding:0 12px 0 16px;border:1px solid #496157;border-radius:11px;background:var(--panel);min-width:190px}
+.search:focus-within{border-color:var(--mint);box-shadow:0 0 0 2px #bcf1bc22}
+.search input{background:transparent;flex:1;padding:13px 0;border:none;font-size:16px;outline:none}
+.search svg{color:var(--mint);height:21px;width:21px}
+.search #clear{padding:5px}
+.search input::placeholder{color:#9bb2a8;opacity:1}
+.examples{gap:6px;flex-wrap:nowrap}
+.examples button{color:var(--mint);background:var(--green);font-size:13px;padding:7px 12px;white-space:nowrap}
+.examples small{margin-right:4px}
+#focus{scroll-margin:12px;outline:none}
+.panel{border:1px solid #435c50;border-radius:15px;background:var(--panel);overflow:hidden}
+.panelHead{padding:14px 22px 13px;border-bottom:1px solid var(--line);gap:10px}
+.panelHead h2{font-size:16px;font-weight:600;letter-spacing:.3px}
+.panelHead code{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#adc2b8;overflow-wrap:anywhere}
+.tag{display:inline-flex;align-items:center;gap:4px;line-height:1.3;font-size:12px;padding:4px 8px;border-radius:5px;color:var(--mint);background:#294234;white-space:nowrap;font-weight:540}
+.tag.rare{background:#3d3628;color:var(--gold)}
+.tag.hsk{background:#2c4140;color:#c0e8e4}
+.tag.everyday{background:#344033;color:#d0e9b9}
+.tag.game{background:#2b3846;color:var(--pale)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.word{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 22px 21px;position:relative}
+.word+.word{border-left:1px solid var(--line)}
+.word h3{color:var(--mint);font-size:14px;font-weight:600;letter-spacing:1px}
+.word.original h3{color:var(--pale)}
+.word h3 span{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0;margin-left:9px}
+.characters{display:flex;justify-content:center;align-content:center;gap:8px 3px;flex-wrap:wrap;max-width:100%;margin:16px 0 7px;font-size:34px;line-height:1.15}
+.character{display:flex;flex-direction:column;gap:5px;align-items:center;min-width:1.16em}
+.character span{font-size:15px;line-height:1.2;color:var(--gold);letter-spacing:.15px}
+.long{font-size:27px}
+.long .character span{font-size:14px}
+.gloss{font-size:16px;overflow-wrap:anywhere}
+.qual{color:var(--pale);font-size:15px;overflow-wrap:anywhere;margin:3px 0 5px}
+.qual ruby{ruby-position:over;margin:0 2px}
+.qual rt{font-size:11px;color:var(--gold);line-height:1.25}
+.evidence{margin-top:auto;justify-content:center;padding-top:13px;gap:10px}
+.evidence small{font-variant-numeric:tabular-nums;font-size:12px}
+.evidence small[title]{cursor:help}
+.evidence .ahead{color:var(--gold)}
+.caption{border-top:1px solid var(--line);background:#15201e;padding:15px 22px;gap:15px;flex-wrap:nowrap}
+.caption>div:first-child{flex:1;min-width:0}
+.caption p{font-size:14px;overflow-wrap:anywhere}
+.caption p+p{color:var(--muted);margin-top:5px;font-size:13px}
+.caption strong{color:var(--mint);font-weight:550}
+#peers{justify-content:flex-end;gap:7px;max-width:48%}
+#peers button{font-size:13px;line-height:1.3;color:var(--mint);border:1px solid #425f50;padding:8px 12px}
+#peers svg{width:15px;height:15px}
+#browse{margin:27px 0 40px;scroll-margin:16px}
+.filters{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#inventory{font-size:13px;color:var(--muted);margin:0 0 11px 2px}
+#kinds{gap:4px}
+#kinds button{font-size:14px;font-weight:550;padding:9px 10px}
+#kinds button span{font-size:12px;opacity:.8;font-weight:420;font-variant-numeric:tabular-nums}
+#kinds button[aria-pressed=true]{background:var(--mint);color:#16311f}
+.choices{gap:8px}
+select{font-size:14px;background:#1a2824;border:1px solid var(--line);padding:9px 10px;border-radius:8px;max-width:100%}
+#reset{color:var(--mint)}
+.info{margin:14px 0 9px;min-height:30px}
+#status{font-size:13px;color:var(--muted)}
+#cancelPeers{color:var(--mint);font-size:13px;background:var(--green);padding:6px 9px}
+#cancelPeers svg{width:15px;height:15px}
+.nav{gap:6px;flex-wrap:nowrap}
+.nav button{border:1px solid var(--line);padding:6px 9px}
+.nav span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding:0 5px}
+.list{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.cols{display:grid;width:100%;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr)) minmax(0,.64fr) 18px;gap:19px;align-items:center;text-align:left;padding:13px 18px;border-radius:0}
+.cols>span{overflow-wrap:anywhere;min-width:0}
+.head{font-size:13px;border-bottom:1px solid var(--line);color:var(--muted);padding-block:11px;background:#1c2b27}
+.entry{font-size:16px;line-height:1.45;position:relative}
+.entry+.entry{border-top:1px solid #2b3c37}
+.entry[aria-pressed=true]{background:#20352c;box-shadow:inset 3px 0 var(--mint)}
+.entry:focus-visible{outline-offset:-3px}
+.entry .originalText,.tierText{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap}
+.entry .originalText small{display:block;width:100%;font-size:12px}
+.entry .topic{font-size:13px;color:var(--muted)}
+.entry svg{color:#8eaa9b}
+.entry[aria-pressed=true] svg{color:var(--mint)}
+.entry .tag{font-size:11px;padding:4px 6px}
+#empty{text-align:center;padding:36px 16px}
+#empty p{color:var(--muted);margin:3px auto 16px}
+#empty button{color:var(--mint);border:1px solid #466a52}
+.bottom{justify-content:center;margin-top:16px}
+footer{padding:19px 0;border-top:1px solid var(--line);font-size:12px;color:#98afa5}
+dialog{background:var(--panel);color:var(--ink);padding:24px 26px;border-radius:15px;border:1px solid #476350;width:min(92%,560px);max-height:88dvh}
+dialog::backdrop{background:#0009}
+dialog h2{font-weight:650;font-size:19px}
+dialog h3{color:var(--mint);font-weight:550;margin-top:18px}
+dialog p{margin-top:6px;font-size:14px;color:#d3dfd8}
+dialog button{padding:7px}
+#guide>small{display:block;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+@media(max-width:1020px){
+  .choices{margin-left:auto}
+  .word{padding-inline:13px}
+  .examples{gap:4px}
+  .examples button{padding:7px 9px}
+  .caption{flex-wrap:wrap}
+  #peers{max-width:100%;justify-content:flex-start}
+  .caption>div:first-child{flex-basis:100%}
+  .cols{grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr)) 18px;gap:13px}
+  .topic{display:none}
+}
+@media(max-width:780px){
+  .tools{flex-wrap:wrap;gap:11px;margin:17px 0}
+  .search{flex-basis:100%}
+  .examples{flex-wrap:wrap;gap:6px}
+  .brand>span,.version{display:none}
+  .characters{font-size:28px}
+  .long{font-size:24px}
+  .word h3 span{display:none}
+  .entry{font-size:15px}
+  .entry .originalText small{font-size:11px}
+  .entry .tag{font-size:10px}
+  .choices{margin-left:0}
+  .panelHead,.caption{padding:13px 16px}
+  .panelHead{gap:5px}
+  .gloss{font-size:14px}
+}
+@media(max-width:600px){
+  .frame{width:93%}
+  .top>.frame{min-height:61px}
+  .toolbar{gap:3px}
+  h1{font-size:17px}
+  .brand{gap:7px}
+  .brand>svg{width:27px;height:27px}
+  .top button{font-size:13px;padding:7px 8px}
+  .search input{padding:11px 0}
+  .trio{grid-template-columns:1fr}
+  .word{text-align:left;display:grid;grid-template-columns:63px minmax(0,1fr);align-content:center;align-items:center;gap:4px 12px;padding:13px 15px}
+  .word+.word{border-left:0;border-top:1px solid var(--line)}
+  .word h3{font-size:13px;letter-spacing:.5px;grid-row:1;grid-column:2;align-self:start;padding-top:2px}
+  .characters{justify-content:flex-start;font-size:25px;margin:0;line-height:1.15}
+  .character{gap:3px}
+  .character span,.long .character span{font-size:13px}
+  .word>*:not(h3){grid-column:2}
+  .word>.evidence{grid-row:1/4;grid-column:1;align-self:start;justify-content:flex-start;padding-top:23px;gap:6px}
+  .evidence .tag{font-size:10px;padding:4px 5px}
+  .evidence small{font-size:10px}
+  .word .gloss{font-size:13px;padding-left:2px}
+  .qual{font-size:13px;margin:0}
+  .panelHead code{font-size:11px}
+  .panelHead h2{font-size:14px}
+  .caption{padding:12px 15px;gap:10px}
+  .caption p,.caption p+p{font-size:12px}
+  #peers button{font-size:12px;padding:7px 9px}
+  #browse{margin-top:20px}
+  #kinds{width:100%;justify-content:space-between}
+  #kinds button{padding:8px 3px;gap:3px;font-size:12px;flex-direction:column}
+  #inventory{font-size:12px}
+  #kinds button span{font-size:11px}
+  #kinds button{flex:1}
+  .choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;width:100%;gap:6px}
+  .choices>*{font-size:13px;padding:8px 6px}
+  .cols{padding:12px 10px;grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr) minmax(0,1fr);gap:9px}
+  .entry{font-size:14px}
+  .entry .originalText,.tierText{flex-direction:column;align-items:flex-start;gap:5px}
+  .entry svg,.head span:last-child{display:none}
+  .info{gap:7px}
+  .nav button{padding:5px 7px}
+  .nav span{padding:0 2px}
+  .examples button{padding:6px 9px;font-size:12px}
+  .examples small{font-size:12px}
+  .nav:last-child{margin-left:auto}
+  .bottom .nav:last-child{margin:0}
+}
+.primary{background:var(--mint);color:#16311f;font-weight:600}
+.primary:not(:disabled):hover{background:#d9f8cf}
+#photoCount{padding:1px 5px;background:#24462d1c;border-radius:4px;font-size:12px}
+.learning{border-top:1px solid var(--line);padding:11px 22px;gap:12px;font-size:13px;background:#1a2c25}
+.lessonControls{gap:15px}
+#empty .lessonControls{justify-content:center;margin:8px 0 18px;font-size:13px}
+.lessonControls label,.footnote label{gap:6px;cursor:pointer}
+.lessonControls input,.footnote input{height:16px;width:16px;margin:0;accent-color:var(--mint)}
+.learning select{font-size:13px;background:#182822;padding:7px 8px}
+#advice{flex:1;min-width:165px;display:flex;align-items:center;gap:5px 10px;justify-content:center;flex-wrap:wrap}
+#advice strong{font-size:16px;letter-spacing:1px;font-weight:600;color:var(--mint)}
+#advice small{font-size:12px}
+#learnActions{gap:7px}
+#learnActions button,#knownList button{font-size:13px;border:1px solid #405b4e;padding:7px 10px}
+#learnActions button:first-child,#knownList button,.currentWord{color:var(--mint)}
+#knownList{margin-top:18px}
+#knownList svg{width:14px;height:14px}
+#earlier{width:min(92%,460px)}
+#baseDetails{display:grid;justify-items:center;text-align:center;gap:8px;margin:20px auto}
+#baseDetails .characters{font-size:30px}
+#baseActions{justify-content:center;gap:14px}
+#contrast{width:min(92%,795px)}
+.matrix{margin:11px 0 15px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.matrix>*{display:grid;grid-template-columns:1.55fr 1fr 1fr;width:100%;text-align:left;padding:12px 15px;align-items:center;gap:12px;border-radius:0}
+.matrix button+button{border-top:1px solid var(--line)}
+.matrix .names{background:#273c35;font-size:13px;padding-block:9px;color:var(--muted)}
+.matrix .chosen{background:#22362b;box-shadow:inset 3px 0 var(--mint)}
+.matrix button{font-size:16px;line-height:1.55}
+.matrix button span{min-width:0;overflow-wrap:anywhere}
+.matrix small{display:block;font-size:12px;line-height:1.4;margin-top:3px}
+.matrix .exactTitle{color:var(--mint)}
+.matrix .phonetic{color:var(--gold)}
+.matrix+.explain{margin-top:20px}
+.explain{color:var(--gold);margin-top:17px}
+#gallery{padding:0;width:min(955px,94vw,calc((100dvh - 318px)*1.7778));max-height:97dvh;min-width:min(590px,94vw);background:#121f1b}
+#gallery::backdrop{background:#060d0ce8}
+.galleryHead,.galleryBar{padding:13px 18px;gap:8px}
+.galleryHead .flex,.galleryBar .flex{gap:7px}
+#gallery h2{font-size:16px;margin-right:8px}
+#gallery select{font-size:13px;padding:7px 8px}
+.galleryHead{border-bottom:1px solid var(--line)}
+#answer{display:flex;flex-direction:column;align-items:center;text-align:center;padding:11px 16px;min-height:110px;justify-content:center;gap:5px}
+#answer .characters{font-size:31px;margin:0}
+#answer .character{gap:2px}
+#answer p{font-size:15px;margin:0}
+#answer .question{font-size:20px;font-weight:550;color:var(--mint)}
+.still{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#0a1410}
+#photo{display:block;width:100%;height:100%;object-fit:contain}
+#photoProgress{position:absolute;top:3%;left:2%;padding:4px 11px;border-radius:6px;color:#f5fcf5;background:#0c1b15da;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
+#photoProgress.right{left:auto;right:2%}
+#marker{position:absolute;box-shadow:0 0 0 1px #142115bb,0 0 0 2000px #08130d66,inset 0 0 0 1px #101f18aa;border:3px solid #ffe597;border-radius:8px;pointer-events:none}
+#marker:after,#marker:before{content:"";position:absolute;background:var(--gold);height:5px;width:5px;border-radius:1px}
+#marker:after{right:-4px;bottom:-4px}
+#marker:before{top:-4px;left:-4px}
+#gallery button{min-height:35px;padding:8px 12px}
+#gallery .dismiss{padding:7px}
+#gallery button[aria-pressed=true]{color:var(--mint);border-color:#5e936c;background:#253e30}
+#showPhoto{min-width:115px}
+.footnote{padding:9px 18px;border-top:1px solid var(--line);color:var(--muted);gap:7px;font-size:13px}
+.footnote button{color:var(--mint);font-size:13px}
+@media(max-width:1020px){
+  .learning{padding:11px 16px}
+  .lessonControls{gap:9px}
+  #learnActions{margin-left:auto}
+}
+@media(max-width:780px){
+  .learning{display:grid;grid-template-columns:1fr auto;gap:10px}
+  .lessonControls{grid-column:1/-1}
+  #advice{justify-content:flex-start;min-width:0}
+  .learning #learnActions{max-width:185px;justify-content:flex-end}
+  .top .brand>span,.top .version{display:none}
+}
+@media(max-width:600px){
+  .galleryHead,.galleryBar,.footnote{padding:11px 12px}
+  .galleryHead .flex{gap:4px}
+  #gallery h2{font-size:14px;margin:0}
+  #gallery select{max-width:117px;font-size:12px;padding:8px 6px}
+  #gallery button{padding:8px 11px;font-size:13px}
+  #gallery #photoLevel{width:95px}
+  #gallery #answer{min-height:112px}
+  #gallery #answer .characters{font-size:25px}
+  .galleryBar .flex{justify-content:center;width:100%}
+  #showPhoto{min-width:155px}
+  #marker{border-width:2px;border-radius:5px}
+  #photoProgress{font-size:11px;padding:2px 6px}
+  .footnote{font-size:12px;text-align:center;gap:0}
+  .footnote>div{width:100%;order:-1}
+  .brand h1{font-size:15px;letter-spacing:.3px}
+  #photoCount{display:none}
+  .top button{font-size:12px;padding:8px 7px;gap:4px}
+  .top #info span{display:none}
+  #contrast{padding:16px}
+  .matrix>*{padding:9px 10px;gap:8px;grid-template-columns:1.25fr 1fr 1fr}
+  .matrix button{font-size:14px}
+  .matrix small{font-size:11px}
+  .learning{font-size:12px;gap:8px}
+  #learnActions button{font-size:12px;padding:7px}
+  .lessonControls{justify-content:space-between}
+  .learning #learnActions{max-width:122px}
+  #advice strong{font-size:15px}
+  .lessonControls select{font-size:12px}
+  .lessonControls label{gap:4px}
+  .galleryHead{justify-content:space-between}
+  .galleryHead h2{display:none}
+}
+@media(orientation:landscape) and (max-height:650px) and (min-width:540px){
+  #gallery[open]{display:grid;width:min(96vw,calc((100dvh - 74px)*1.7778 + 246px),1180px);min-width:0;
+    grid-template-columns:minmax(0,1fr) clamp(246px,32vw,310px);grid-template-rows:auto 1fr auto auto}
+  .galleryHead{grid-column:1/-1;padding:6px 12px}
+  .galleryHead h2{display:none}
+  .still{grid-column:1;grid-row:2/5;align-self:center}
+  #gallery #answer{min-height:88px;padding:7px;gap:4px}
+  #gallery #answer .characters{font-size:22px;justify-content:center;gap:4px 2px}
+  #gallery #answer .character span{font-size:12px}
+  #gallery #answer p,#gallery #answer small{font-size:12px}
+  #gallery #answer .question{font-size:16px}
+  .galleryBar,.footnote{padding:7px 10px}
+  .galleryBar .flex{width:100%;justify-content:center}
+  #gallery .galleryBar button,#gallery .footnote button{padding:6px 9px;font-size:12px}
+  #gallery #showPhoto{min-width:115px}
+  .footnote{font-size:12px;gap:0}
+  .footnote>div{order:-1;width:100%;text-align:center}
+  #photoProgress{font-size:11px;padding:2px 6px}
+  #marker{border-width:2px;border-radius:5px}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="searchGlyph" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="helpGlyph" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.8 2.2Q12 12 12 13.5m0 3h.01"/></symbol>
+  <symbol id="xGlyph" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="previous" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header class="top">
+  <div class="frame flex between">
+    <div class="brand flex">
+      <svg viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#90be68" d="M14 13H6V9H3V5h9v3h4v11h-2z"/>
+        <path fill="#d2efa2" d="M16 13V6h4V3h10v5h-3v3h-7v3h-2v5h-3v-6z"/>
+        <path fill="#dda16d" d="M5 18h22v12H5z"/><path fill="#8bb75c" d="M5 17h22v4h-5v2h-4v-2h-5v3H9v-3H5z"/>
+        <path fill="#936448" d="M5 25h5v5H5zm9-2h3v3h-3zm7 3h6v4h-6z"/>
+      </svg>
+      <h1 data-en="Block Mandarin">方块中文</h1>
+      <span data-en="Object vocabulary">物品名称对照</span>
+    </div>
+    <div class="toolbar flex">
+      <small class="version" id="version"></small>
+      <button class="primary" id="practice" hidden><span data-en="Picture practice">看图学词</span><span id="photoCount"></span></button>
+      <button id="info"><svg aria-hidden="true"><use href="#helpGlyph"/></svg><span data-en="Guide">分级说明</span></button>
+      <button class="outline" id="language" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <div class="tools">
+    <div class="search">
+      <svg aria-hidden="true"><use href="#searchGlyph"/></svg>
+      <input id="query" type="text" inputmode="search" autocomplete="off" spellcheck="false">
+      <button id="clear" hidden><svg aria-hidden="true"><use href="#xGlyph"/></svg></button>
+    </div>
+    <div class="examples flex">
+      <small data-en="Try">试试看</small>
+      <button data-example="木头">木头</button>
+      <button data-example="土豆">土豆</button>
+      <button data-example="铁矿石">铁矿石</button>
+      <button data-example="唱片">唱片</button>
+    </div>
+  </div>
+  <section id="focus" class="panel" tabindex="-1" aria-labelledby="selected">
+    <div class="panelHead flex between">
+      <div class="flex">
+        <span class="tag" id="kind"></span><h2 id="selected"></h2><span class="tag rare" id="restricted" data-en="Lookup only" hidden>仅供查询</span>
+      </div>
+      <code id="identifier"></code>
+    </div>
+    <div class="trio" id="comparison"></div>
+    <div class="learning flex between">
+      <div id="lessonControls" class="flex lessonControls">
+        <select id="target"></select>
+        <label class="flex"><input type="checkbox" id="allowNew" checked><span data-en="One new term">可引入一个新词</span></label>
+      </div>
+      <div id="advice"></div>
+      <div id="learnActions" class="flex"></div>
+    </div>
+    <div class="caption flex between">
+      <div><p id="usage"></p><p id="guidance"></p></div>
+      <div class="flex" id="peers"></div>
+    </div>
+  </section>
+  <section id="browse" aria-label="词表">
+    <p id="inventory"></p>
+    <div class="filters">
+      <div id="kinds" class="flex"></div>
+      <div class="choices flex">
+        <select id="track"></select>
+        <select id="filter"></select>
+        <button id="reset" data-en="Reset">重置</button>
+      </div>
+    </div>
+    <div class="info flex between">
+      <div class="flex">
+        <span id="status" role="status"></span>
+        <button id="cancelPeers" hidden></button>
+      </div>
+      <div class="nav flex"></div>
+    </div>
+    <div class="list">
+      <div class="cols head" aria-hidden="true">
+        <span data-en="Game name">游戏原名</span><span data-en="Beginner">初级称呼</span>
+        <span data-en="Intermediate">中级称呼</span><span class="topic" data-en="Study suggestion">本级建议</span><span></span>
+      </div>
+      <div id="results"></div>
+      <div id="empty" hidden>
+        <h2 data-en="No matching entries">没有匹配的词条</h2>
+        <p data-en="Try fewer characters or clear the filters.">可以试试更短的词，或者清除筛选条件。</p>
+        <button id="startOver" data-en="Show all">查看全部</button>
+      </div>
+    </div>
+    <div class="flex bottom"><div class="nav flex"></div></div>
+  </section>
+</main>
+<footer><div class="frame flex between">
+  <span data-en="Offline study guide. No recording, game changes, or Anki connection.">离线学习样稿，不录音，不改动游戏，不连接 Anki。</span>
+  <span id="credit"></span>
+</div></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="flex between">
+    <h2 id="guideTitle" data-en="How to read the labels">怎样看分级</h2>
+    <button id="close"><svg aria-hidden="true"><use href="#xGlyph"/></svg></button>
+  </div>
+  <h3 data-en="One object in view">目标明确时，先学常用说法</h3>
+  <p data-en="For a single log, both beginner and intermediate practice use 木头 (wood). Look up 原木 (log) to distinguish it from 木板 (planks). The name 橡木原木 identifies the specific type.">只看眼前一块橡木原木时，初级和中级都可以说“木头”。要和木板区分时，再看“原木”。需要区分树种时，保留“橡木原木”。</p>
+  <p data-en="Keep 土豆 (potato) and name the relevant difference. Compare 烤土豆 (baked potato), 有毒的土豆 (poisonous potato) and 种着的土豆 (potato plants).">“土豆”也可以一直用。试着比较“烤土豆”“有毒的土豆”和“种着的土豆”，看看哪些信息要保留。</p>
+  <h3 data-en="When the distinction matters">需要区分时，保留精确指称</h3>
+  <p data-en="Use the full reference and ID for comparisons, inventory, crafting, counts, and Anki. The classifier belongs to the original name. An ID identifies a type. Individual stacks and custom names require additional data. Lookup-only entries are never automatic prompts.">多个目标、物品栏、合成、计数和 Anki 都要保留类别、全名、必要限定与编号。量词只对应原名。编号只区分注册类型，具体内容、自定义名称和同类的不同个体要另看游戏数据。“仅供查询”的条目不建议自动播报。</p>
+  <p data-en="Extra names require a confirmed game translation key. For example, a water bottle shares its item ID with potions. These labels add no new IDs.">附加名称需要游戏明确提供对应的名称键。例如水瓶和药水共用同一个物品编号。附加名称不增加注册编号数量。</p>
+  <h3 data-en="Learning stages and the HSK list">教学阶段与 HSK 等级分开</h3>
+  <p data-en="Beginners (HSK 1–3) and intermediate learners (HSK 4–6) can use familiar words and add useful details. Even at HSK 7–9, crops retain a label that distinguishes them from harvested food. Labels can introduce a new word with visual context. HSK badges refer to a complete noun in the 2025 list. Other expressions are tagged Everyday or Game by teaching context.">初级 HSK 1–3 先学常用说法，中级 4–6 可以沿用，再补充颜色、形状等特征。高级 7–9 优先练习原名，作物仍与收获物区分。借助画面可以提前接触新词。HSK 标签只对应 2025 词表里的完整名词。其他称呼按教学用途分为日常扩展和游戏场景。</p>
+  <h3 data-en="What should I learn now?">什么时候学这个词</h3>
+  <p data-en="For this exercise, words in your selected HSK range count as familiar. You can also mark individual words as known. When the base word is unfamiliar, use the simpler label first. Learning 羊毛 does not mark 白色羊毛 as known.">练习时暂把目标等级以内的名词视为熟悉词。你也能把具体称呼标为已认识。基础词还不熟悉时先用简单称呼。认识“羊毛”不会自动算作认识“白色羊毛”。</p>
+  <p data-en="Allow one new term to see selected visual expressions early. Turn it off when a sentence already has a new word. The full label is always available on demand. Your choices last until you refresh.">开启“可引入一个新词”时，画面清楚、先学词已掌握的表达可提前出现。句子中已有其他新词时，可关闭这个选项。没有合适的称呼就留给主动查询。标记仅在当前页面生效，刷新后清空。</p>
+  <div id="pictureGuide">
+    <h3 data-en="Picture practice">看图学词</h3>
+    <p data-en="Look at the highlighted object first, then reveal the word. Use the arrows to move on. Mark a word only if you know it. Switch off ‘My level only’ to explore other objects. Each picture comes from a local game test with a confirmed object type.">先看黄框里的目标，再点“查看中文”。用左右箭头换题，已经掌握的词可以点“我认识”。取消“只练本级”能浏览全部画面。图片取自本地游戏测试，物品类型按当时的游戏数据确认。</p>
+  </div>
+  <div id="freqGuide">
+    <h3 data-en="What the subtitle numbers mean">怎样解读影视词频</h3>
+    <p data-en="Counts per million words in SUBTLEX-CH merge identical spellings across meanings. A missing entry may be due to segmentation. These numbers do not measure gameplay frequency or difficulty.">影视词频按每百万词计，合并同形词的不同含义。未单列可能与分词有关。词频不能直接代表游戏里的出现次数或学习难度。</p>
+  </div>
+  <small id="attribution"></small>
+</dialog>
+<dialog id="earlier" aria-labelledby="baseTitle">
+  <div class="flex between">
+    <h2 id="baseTitle" data-en="Learn this word first">先认识这个词</h2>
+    <button class="dismiss"><svg aria-hidden="true"><use href="#xGlyph"/></svg></button>
+  </div>
+  <div id="baseDetails"></div>
+  <div id="baseActions" class="flex"></div>
+</dialog>
+<dialog id="memory" aria-labelledby="memoryTitle">
+  <div class="flex between">
+    <h2 id="memoryTitle" data-en="Words I know">已认识的称呼</h2>
+    <button class="dismiss"><svg aria-hidden="true"><use href="#xGlyph"/></svg></button>
+  </div>
+  <p data-en="Select a word to remove it. Only this page uses these marks.">点选一个词即可撤销标记。标记只在当前页生效。</p>
+  <div id="knownList" class="flex"></div>
+</dialog>
+<dialog id="contrast" aria-labelledby="contrastTitle">
+  <div class="flex between">
+    <h2 id="contrastTitle" data-en="Similar objects">易混对照</h2>
+    <button class="dismiss"><svg aria-hidden="true"><use href="#xGlyph"/></svg></button>
+  </div>
+  <p data-en="When the objects are together, use the full name on the left. The other columns are for one clear target.">多个目标一起出现时，用左侧的精确名称。右侧两档称呼只适用于单一明确的目标。</p>
+  <div id="contrastContent"></div>
+</dialog>
+<dialog id="gallery" aria-labelledby="galleryTitle">
+  <div class="galleryHead flex between">
+    <div class="flex">
+      <h2 id="galleryTitle" data-en="Picture practice">看图学词</h2>
+      <select id="photoSet"></select>
+    </div>
+    <div class="flex">
+      <select id="photoLevel"></select>
+      <button class="dismiss"><svg aria-hidden="true"><use href="#xGlyph"/></svg></button>
+    </div>
+  </div>
+  <div id="answer" aria-live="polite"></div>
+  <div class="still">
+    <img id="photo" alt="">
+    <span id="marker" aria-hidden="true"></span>
+    <span id="photoProgress"></span>
+  </div>
+  <div class="galleryBar flex between">
+    <div class="flex">
+      <button class="outline" id="togglePy" data-en="Pinyin">拼音</button>
+      <button class="outline" id="toggleEn" lang="en">English</button>
+      <button class="outline" id="photoExact" data-en="Full name">原名</button>
+    </div>
+    <div class="flex paging">
+      <button id="backPhoto" class="outline"><svg aria-hidden="true"><use href="#previous"/></svg></button>
+      <button id="showPhoto" class="primary"></button>
+      <button id="forwardPhoto" class="outline"><svg aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+  </div>
+  <div class="footnote flex between">
+    <label class="flex"><input type="checkbox" id="onlyLevel" checked><span data-en="My level only">只练本级</span></label>
+    <div id="photoHint"></div>
+    <button id="photoLookup" data-en="Compare names">对照词表</button>
+  </div>
+</dialog>
+<script>
+"use strict";
+const data = /*CATALOG*/;
+const frames = /*FRAMES*/;
+const $ = id => document.getElementById(id);
+const {entries,terms,rules,rates,summary} = data;
+const tiers = ["beginner","intermediate"];
+const tierEnglish = {beginner:"Beginner",intermediate:"Intermediate",original:"Game name"};
+data.kinds.form="附加名";
+rules.form={
+  title:"须确认具体名称",titleEnglish:"Confirmed name required",
+  note:"只有游戏明确提供这个名称时才能使用。不能从基础编号推断内容、强度、持续时间或实际效果。",
+  noteEnglish:"Use this label only when the game supplies the exact name. The base ID cannot establish contents, strength, duration, or effects."
+};
+const kindEnglish = {item:"Item",block:"Block",entity:"Entity",form:"Extra"};
+const kindTabs = {all:"All",item:"Items",block:"Blocks",entity:"Entities",form:"Extra"};
+const uiTracks = {everyday:"Everyday",game:"Game"};
+const showRates = Object.keys(rates).length > 0;
+const pageSize = 30;
+const byID = new Map(entries.map(r=>[r.id,r]));
+const defaultID = "item/minecraft:oak_log";
+const featured = [
+  "item/minecraft:oak_log","item/minecraft:oak_planks","item/minecraft:oak_door","item/minecraft:oak_stairs",
+  "item/minecraft:potato","item/minecraft:baked_potato","item/minecraft:poisonous_potato","item/minecraft:white_wool",
+  "item/minecraft:iron_ore","item/minecraft:raw_iron","item/minecraft:iron_ingot","item/minecraft:water_bucket",
+  "entity/minecraft:chicken","item/minecraft:chicken","item/minecraft:cooked_chicken","block/minecraft:carrots",
+  "item/minecraft:carrot","item/minecraft:music_disc_cat","item/minecraft:iron_axe","block/minecraft:oak_log"
+];
+const priority = new Map(featured.map((id,i)=>[id,i]));
+entries.sort((a,b)=>(priority.get(a.id)??100)-(priority.get(b.id)??100));
+const peers = {beginner:new Map(),intermediate:new Map(),original:new Map()};
+let en = false, page = 0, selected = null, subset = null, filterKind = "all", matches = [];
+const t = (zh,english) => en ? english : zh;
+const fmt = n=>n.toLocaleString("en-US");
+const store = new Map([...document.querySelectorAll("[data-en]")].map(el=>[el,el.textContent]));
+function tag(name,style="",text=""){
+  const el=document.createElement(name);
+  if(style)el.className=style;
+  el.textContent=text;
+  return el;
+}
+function icon(name){
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  const use=document.createElementNS(svg.namespaceURI,"use");
+  use.setAttribute("href","#"+name);
+  svg.setAttribute("aria-hidden","true");
+  svg.append(use);
+  return svg;
+}
+function button(label,fn){
+  const el=tag("button","",label);
+  el.type="button";
+  el.onclick=fn;
+  return el;
+}
+function normalize(s){
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\s_()（）.\-·:/]+/g,"");
+}
+for(const row of entries){
+  row.kind=row.parent?"form":row.id.split("/")[0];
+  const names=[row.original,row.beginner,row.intermediate];
+  const rule=rules[row.rule];
+  if(row.recognition)names.push(row.recognition);
+  const qualifier=(row.detail||"").replace(/[一-鿿]+/g,part=>data.detailReadings[part].join(" "));
+  row.search=[row.id,row.reference,row.english,row.detailEnglish||"",qualifier,...names,
+    ...names.flatMap(n=>[terms[n].english,terms[n].pinyin.join("")])].map(normalize);
+  row.groupSearch=[rule.title,rule.titleEnglish].map(normalize);
+  for(const tier of Object.keys(peers)){
+    const key=row.kind+"/"+row[tier];
+    if(!peers[tier].has(key))peers[tier].set(key,[]);
+    peers[tier].get(key).push(row);
+  }
+}
+function related(row,tier){return peers[tier].get(row.kind+"/"+row[tier])}
+function levelLabel(tier){return t(data.tiers[tier]||"游戏原名",tierEnglish[tier])}
+function kindLabel(k){return t(data.kinds[k],kindEnglish[k])}
+function withDetail(r){return r.original+(r.detail?"（"+r.detail+"）":"")}
+function displayReference(r){return en?kindLabel(r.parent?"item":r.kind)+" · "+withDetail(r):r.reference}
+function exactEnglish(r){return r.english+(r.detailEnglish?" ("+r.detailEnglish+")":"")}
+function topic(row){const rule=rules[row.rule];return t(rule.title,rule.titleEnglish)}
+function band(name){
+  const word=terms[name];
+  const label=word.track==="hsk"?"HSK "+word.level.replace("-","–"):t(data.tracks[word.track],uiTracks[word.track]);
+  const badge=tag("span","tag "+word.track,label);
+  if(word.wordId)badge.title=t("名词词号 ","Noun ID ")+"#"+word.wordId;
+  return badge;
+}
+function characters(name){
+  const box=tag("div","characters"+(name.length>7 ?" long":""));
+  box.lang="zh-CN";
+  box.setAttribute("aria-label",name+" "+terms[name].pinyin.join(" "));
+  [...name].forEach((ch,i)=>{
+    const part=tag("span","character");
+    part.setAttribute("aria-hidden","true");
+    part.append(tag("span","",terms[name].pinyin[i]),ch);
+    box.append(part);
+  });
+  return box;
+}
+function qualifierText(row){
+  const el=tag("div","qual");
+  el.lang="zh-CN";
+  for(const part of row.detail.split(/([一-鿿]+)/)){
+    const sounds=data.detailReadings[part];
+    if(!sounds){el.append(part);continue}
+    [...part].forEach((ch,i)=>{
+      const ruby=tag("ruby","",ch);
+      ruby.append(tag("rt","",sounds[i]));
+      el.append(ruby);
+    });
+  }
+  return el;
+}
+function showWord(row,tier){
+  const name=row[tier], word=terms[name], original=tier==="original";
+  const col=tag("div","word "+tier);
+  const title=tag("h3","",levelLabel(tier));
+  const hints={beginner:t("看图认物","In context"),intermediate:t("补充细节","More detail"),original:t("查词与区分","Exact reference")};
+  if(row.intermediate===row.beginner)hints.intermediate=t("沿用初级称呼","Same label");
+  title.append(tag("span","",hints[tier]));
+  col.append(title,characters(name));
+  if(original && row.detail)col.append(qualifierText(row));
+  const english=tag("div","gloss",original?exactEnglish(row):word.english);
+  english.lang="en";
+  col.append(english);
+  const meta=tag("div","evidence flex");
+  meta.append(band(name));
+  const limit=tier==="beginner"?3:6;
+  if(!original && word.level && parseInt(word.level,10)>limit && plan.starts[name]<=limit){
+    const newWord=tag("small","ahead",t("看图引入","Preview"));
+    newWord.title=t("高于本阶段建议的 HSK 范围，可配合画面先学这个词","Above the usual HSK range for this stage. Introduce this word with the object in view.");
+    meta.append(newWord);
+  }
+  if(showRates){
+    const freq=name in rates ? rates[name].toFixed(2)+t(" / 百万"," / M") : t("未单列","Unlisted");
+    const small=tag("small","",freq);
+    small.title=t("影视字幕中每百万词的出现次数","Occurrences per million subtitle words");
+    meta.append(small);
+  }
+  col.append(meta);
+  return col;
+}
+function showFocus(){
+  const row=selected;
+  $("focus").hidden=!row;
+  const controlSlot=row?document.querySelector("#focus .learning"):$("empty");
+  if($("lessonControls").parentElement!==controlSlot)controlSlot.prepend($("lessonControls"));
+  if(!row)return;
+  const rule=rules[row.rule];
+  $("kind").textContent=kindLabel(row.kind);
+  $("selected").textContent=topic(row);
+  $("identifier").textContent=row.parent?row.parent+" · "+row.id:row.id;
+  $("restricted").hidden=row.use!=="lookup";
+  $("comparison").replaceChildren(...[...tiers,"original"].map(tier=>showWord(row,tier)));
+  renderAdvice(row);
+  const hint=row.use==="lookup"?t("仅供查询","Look up only"):row.parent?t("确认后可用","After confirmation"):t("区分或存卡时用","For comparison or cards");
+  const reference=tag("strong","",displayReference(row));
+  $("usage").replaceChildren(hint+"  ",reference);
+  if(row.classifier && row.use!=="lookup"){
+    $("usage").append(tag("small","",t("　原名量词 ","   Classifier for full name ")+row.classifier+" "+data.units[row.classifier]));
+  }
+  $("guidance").textContent=t(rule.note,rule.noteEnglish);
+  if(row.recognition){
+    const word=row.recognition, term=terms[word];
+    const label=[t("辨认用词","Recognition"),word,term.pinyin.join(" "),term.english];
+    if(showRates && word in rates)label.push(rates[word].toFixed(2)+t(" / 百万"," / M"));
+    $("guidance").append(document.createElement("br"),tag("small","",label.join(" · ")));
+  }
+  $("peers").replaceChildren();
+  const forms=entries.filter(other=>other.parent===row.id);
+  if(forms.length){
+    const extra=button(t("查看附加名 "+forms.length+" 项","Extra names · "+forms.length),()=>{
+      subset={root:row,tier:"form"};
+      filterKind="form";
+      $("filter").value=$("track").value=$("query").value="";
+      search();
+      scrollList();
+    });
+    extra.append(icon("down"));
+    $("peers").append(extra);
+  }else if(row.parent){
+    $("peers").append(button(t("查看基础编号","View base item"),()=>reset(row.parent)));
+  }
+  if(row.use!=="lookup"){
+    for(const tier of tiers){
+      const ids=related(row,tier);
+      if(ids.length<=1)continue;
+      const label=t(levelLabel(tier)+"同名 "+ids.length+" 项",levelLabel(tier)+" · "+ids.length+" matches");
+      const b=button(label,()=>{
+        subset={tier,root:row};
+        filterKind=row.kind;
+        $("filter").value=$("track").value="";
+        $("query").value="";
+        search(row.id);
+        scrollList();
+      });
+      b.title=t("查看同样叫“"+row[tier]+"”的"+kindLabel(row.kind),"See other entries named "+row[tier]+" in this category");
+      b.dataset.tier=tier;
+      b.append(icon("down"));
+      $("peers").append(b);
+    }
+  }
+  if(contrastIndex.has(row.id)){
+    const b=button(t("易混对照","Compare"),()=>contrastWindow(row));
+    b.id="compare";
+    $("peers").append(b);
+  }
+  if(location.hash.slice(1)!==row.id)history.replaceState(null,"","#"+row.id);
+}
+function rowButton(row){
+  const b=button("",()=>{
+    selected=row;
+    showFocus();
+    document.querySelectorAll(".entry").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.id===row.id)));
+    $("focus").focus({preventScroll:true});
+    $("focus").scrollIntoView({block:"start"});
+  });
+  b.className="cols entry";
+  b.dataset.id=row.id;
+  b.setAttribute("aria-pressed",String(row===selected));
+  const original=tag("span","originalText",withDetail(row));
+  original.append(tag("small","",kindLabel(row.kind)+" · "+exactEnglish(row)));
+  if(row.use==="lookup")original.append(tag("span","tag rare",t("仅供查询","Lookup only")));
+  b.append(original);
+  for(const tier of tiers){
+    const cell=tag("span","tierText",row[tier]);
+    cell.append(band(row[tier]));
+    b.append(cell);
+  }
+  const chosen=recommend(row);
+  const lesson=tag("span","topic",modeName(chosen.mode));
+  if(chosen.word)lesson.append(tag("small","currentWord"," · "+chosen.word));
+  b.append(lesson,icon("next"));
+  return b;
+}
+function scrollList(){
+  const browse=$("browse");
+  browse.scrollIntoView({block:"start"});
+}
+function renderList(){
+  const total=matches.length;
+  const pages=Math.ceil(total/pageSize);
+  const start=page*pageSize,end=Math.min(total,start+pageSize);
+  $("results").replaceChildren(...matches.slice(start,end).map(rowButton));
+  $("empty").hidden=total>0;
+  $("status").textContent=(total>pageSize?fmt(start+1)+"–"+fmt(end)+"  /  ":"")+fmt(total)+t(" 项",total===1?" entry":" entries");
+  for(const nav of document.querySelectorAll(".nav")){
+    nav.hidden=pages<2;
+    const go=step=>{page+=step;selected=matches[page*pageSize];showFocus();renderList();scrollList()};
+    const prev=button("",()=>go(-1));
+    const next=button("",()=>go(1));
+    prev.append(icon("previous"));
+    next.append(icon("next"));
+    prev.setAttribute("aria-label",t("上一页","Previous page"));
+    next.setAttribute("aria-label",t("下一页","Next page"));
+    prev.disabled=page===0;
+    next.disabled=page+1>=pages;
+    nav.replaceChildren(prev,tag("span","",String(page+1)+" / "+pages),next);
+  }
+}
+function controls(){
+  const counts={all:entries.length,...summary.byKind,form:summary.conditionalNames};
+  $("inventory").textContent=t(fmt(summary.total)+" 个注册编号 · "+summary.conditionalNames+" 个附加名称，须确认具体内容",
+    fmt(summary.total)+" registered types · "+summary.conditionalNames+" extra names requiring confirmation");
+  $("kinds").replaceChildren(...Object.keys(kindTabs).map(k=>{
+    const b=button(t(data.kinds[k]||"全部",kindTabs[k]),()=>{
+      filterKind=k;
+      subset=null;
+      search();
+    });
+    b.dataset.kind=k;
+    b.setAttribute("aria-pressed",String(k===filterKind));
+    b.append(tag("span","",fmt(counts[k])));
+    return b;
+  }));
+  $("clear").hidden=!$("query").value;
+  $("cancelPeers").hidden=!subset;
+  if(subset){
+    const {tier,root}=subset;
+    const caption=tier==="form"?kindLabel("form")+" · "+root.original:levelLabel(tier)+" · "+root[tier];
+    $("cancelPeers").replaceChildren(caption,icon("xGlyph"));
+  }
+}
+function score(row,q){
+  if(!q)return 0;
+  if(row.search.includes(q))return 0;
+  if(row.search.some(s=>s.startsWith(q)))return 1;
+  if(row.search.some(s=>s.includes(q)))return 2;
+  if(row.groupSearch.some(s=>s.includes(q)))return 3;
+  return 9;
+}
+function eligible(row){
+  const filter=$("filter").value;
+  if(!eligibleForStudy(row,filter))return false;
+  if(filter==="different" && row.beginner===row.intermediate)return false;
+  if(filter==="same" && !(row.original===row.beginner && row.original===row.intermediate))return false;
+  if(filter==="lookup" && row.use!=="lookup")return false;
+  if(filter==="qualified" && !row.detail)return false;
+  if(filter in peers && related(row,filter).length<2)return false;
+  const bandValue=$("track").value;
+  if(!bandValue)return true;
+  const [tier,group]=bandValue.split("/");
+  const term=terms[row[tier]];
+  if(term.track!=="hsk")return term.track===group;
+  if(group==="low")return ["1","2","3"].includes(term.level);
+  if(group==="mid")return ["4","5","6"].includes(term.level);
+  return group===term.level;
+}
+function search(preferred){
+  const q=normalize($("query").value);
+  const pool=!subset?entries:subset.tier==="form"?entries.filter(r=>r.parent===subset.root.id):related(subset.root,subset.tier);
+  const ranked=[];
+  for(const row of pool){
+    if(filterKind!=="all" && row.kind!==filterKind)continue;
+    if(!eligible(row))continue;
+    const rank=score(row,q);
+    if(rank!==9)ranked.push({rank,row});
+  }
+  matches=ranked.sort((a,b)=>a.rank-b.rank).map(result=>result.row);
+  const chosen=preferred && byID.get(preferred);
+  selected=chosen && matches.includes(chosen)?chosen:matches[0];
+  page=selected?Math.floor(matches.indexOf(selected)/pageSize):0;
+  controls();
+  showFocus();
+  renderList();
+}
+function reset(query=""){
+  filterKind="all";
+  subset=null;
+  $("query").value=query;
+  $("filter").value=$("track").value="";
+  search();
+}
+function translate(){
+  document.documentElement.lang=en?"en":"zh-CN";
+  document.title=t("方块中文 · 物品名称对照","Block Mandarin · Object vocabulary");
+  for(const [el,zh] of store)el.textContent=en?el.dataset.en:zh;
+  setupStudy();
+  $("language").textContent=t("EN","中文");
+  $("language").lang=t("en","zh-CN");
+  $("language").setAttribute("aria-label",t("English interface","切换到中文"));
+  $("version").textContent="Java "+data.version+"  ·  "+t("离线词表","Offline");
+  $("query").placeholder=t("搜中文、拼音、英文或游戏 ID","Chinese, pinyin, English or ID");
+  $("query").setAttribute("aria-label",$("query").placeholder);
+  for(const [id,zh,english] of [
+    ["clear","清除搜索","Clear search"],["close","关闭说明","Close guide"],["browse","词表","Dictionary"],
+    ["track","按阶段和词表筛选","Learning stage and word list"],["filter","按名称特点筛选","Name filters"],
+    ["cancelPeers","取消同名筛选","Clear shared name"]
+  ])$(id).setAttribute("aria-label",t(zh,english));
+  const filter=$("filter").value, track=$("track").value;
+  $("filter").replaceChildren(...[
+    ["","全部名称","All labels"],["study-use","本级可用","Available now"],["study-new","看图引入","In context"],
+    ["study-wait","暂不引入","For later"],["different","两档不同","Different by stage"],["same","两档均用原名","Original at both stages"],
+    ["beginner","初级同名","Shared beginner label"],["intermediate","中级同名","Shared intermediate label"],
+    ["original","原版同名","Shared game name"],["qualified","附加限定","Extra qualifiers"],["lookup","仅供查询","Lookup only"]
+  ].map(([v,z,e])=>new Option(t(z,e),v)));
+  $("track").replaceChildren(new Option(t("全部词表","All word lists"),""));
+  for(const tier of tiers){
+    const group=tag("optgroup");
+    group.label=levelLabel(tier);
+    for(const [key,name] of [["low","HSK 1–3"],["mid","HSK 4–6"],["7-9","HSK 7–9"],
+      ["everyday",t("日常扩展","Everyday")],["game",t("游戏场景","Game")]]){
+      group.append(new Option(levelLabel(tier)+" · "+name,tier+"/"+key));
+    }
+    $("track").append(group);
+  }
+  $("filter").value=filter;
+  $("track").value=track;
+  $("freqGuide").hidden=!showRates;
+  $("credit").textContent="New HSK (2025)"+(showRates?"  ·  SUBTLEX-CH":"");
+  $("attribution").textContent=t("词表改编自 Mani 整理的 New HSK (2025)。","Word data adapted from Mani’s New HSK (2025). ")+
+    (showRates?t("词频据 Cai 与 Brysbaert 的 SUBTLEX-CH 计算。","Rates calculated from SUBTLEX-CH by Cai and Brysbaert. "):"")+
+    t("以上改编沿用 CC BY-SA 4.0。","These adaptations use CC BY-SA 4.0.");
+}
+/*STUDY*/
+$("info").onclick=()=>$("guide").showModal();
+$("close").onclick=()=>$("guide").close();
+$("language").onclick=()=>{en=!en;translate();controls();showFocus();renderList()};
+$("reset").onclick=$("startOver").onclick=()=>reset();
+$("clear").onclick=()=>{$("query").value="";search();$("query").focus()};
+$("query").oninput=()=>{subset=null;search()};
+$("query").onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==="Escape"){$("clear").click()}
+  if(e.key==="Enter" && selected){$("focus").focus();$("focus").scrollIntoView({block:"nearest"})}
+};
+$("filter").onchange=$("track").onchange=()=>search();
+$("cancelPeers").onclick=()=>{subset=null;filterKind="all";search()};
+for(const b of document.querySelectorAll("[data-example]"))b.onclick=()=>reset(b.dataset.example);
+translate();
+search(initialHash||defaultID);
+if(initialHash==="practice")showGallery();
+</script>
+</body>
+</html>

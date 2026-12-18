@@ -91,6 +91,24 @@ class OfflineSpeechTest {
 		}
 	}
 
+	@Test void personalPreparationCoversBothLearningLevelsIncludingIntermediateParaphrases() {
+		var learner = new LearnerNarration(LIBRARY, VOCABULARY);
+		var readings = Set.copyOf(PACK.readings(true));
+		for (var level : List.of(BEGINNER, LearningLevel.INTERMEDIATE)) {
+			for (var line : learner.examples(level))
+				assertTrue(readings.contains(new Reading(line.chinese(), level.speechRate)), line::chinese);
+			for (var group : LIBRARY.actions().values()) for (var original : group) {
+				var line = learner.core(original, null, level);
+				assertTrue(readings.contains(new Reading(line.chinese(), level.speechRate)), line::chinese);
+			}
+			for (var event : List.of(new Event(PICKUP, "item/minecraft:oak_log", 1),
+					new Event(CRAFT, "item/minecraft:oak_planks", 4), new Event(OPEN, "block/minecraft:chest", 1))) {
+				var line = learner.event(event, level, VOCABULARY.render(event, 0));
+				assertTrue(readings.contains(new Reading(line.chinese(), level.speechRate)), line::chinese);
+			}
+		}
+	}
+
 	@Test void aNormalRecordingNeverSatisfiesSlowPreparationOrViceVersa() throws Exception {
 		var normal = new Reading("我捡到了苹果。", SystemVoices.NORMAL_RATE);
 		var slow = new Reading(normal.chinese(), BEGINNER.speechRate);
@@ -160,6 +178,41 @@ class OfflineSpeechTest {
 		assertNull(second.lookup("Han", "我在开采铁矿。").join());
 		assertEquals(1, calls.get());
 		assertTrue(cache.file("../../bad", text).normalize().startsWith(temp));
+	}
+
+	@Test void personalBatchRetriesOneTimeoutAndResumesFromTheExactRate() throws Exception {
+		var line = new Reading("我在挖沙子。", LearningLevel.INTERMEDIATE.speechRate);
+		var cache = new SpeechCache(temp);
+		var calls = new AtomicInteger();
+		OfflineSpeech.Renderer renderer = (voice, text, rate) -> {
+			assertEquals("Han", voice);
+			assertEquals(line.chinese(), text);
+			assertEquals(line.rate(), rate);
+			if (calls.getAndIncrement() == 0) throw new java.io.IOException("Test timeout");
+			return PCM;
+		};
+		assertTrue(VoicePackTool.prepareClip(cache, "Han", line, renderer));
+		assertFalse(VoicePackTool.prepareClip(cache, "Han", line, renderer));
+		assertEquals(2, calls.get());
+		assertArrayEquals(PCM, cache.read("Han", line.chinese(), line.rate()));
+		assertNull(cache.read("Han", line.chinese(), BEGINNER.speechRate));
+	}
+
+	@Test void personalBatchStopsAfterTwoFailuresOrOneInterruption() {
+		var line = PACK.readings(true).getFirst();
+		var cache = new SpeechCache(temp);
+		var calls = new AtomicInteger();
+		assertThrows(java.io.IOException.class, () -> VoicePackTool.prepareClip(cache, "Han", line, (v, t, r) -> {
+			calls.incrementAndGet();
+			throw new java.io.IOException("Persistent failure");
+		}));
+		assertEquals(2, calls.get());
+		assertThrows(InterruptedException.class, () -> VoicePackTool.prepareClip(cache, "Han", line, (v, t, r) -> {
+			calls.incrementAndGet();
+			throw new InterruptedException();
+		}));
+		assertEquals(3, calls.get());
+		assertNull(cache.read("Han", line.chinese(), line.rate()));
 	}
 
 	@Test void truncatedClipRegeneratesAndTransientFailureCanRetry() throws Exception {

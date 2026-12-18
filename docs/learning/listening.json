@@ -1,0 +1,246 @@
+{
+  "edition": "hsk-syllabus-2025",
+  "minecraft": "26.4",
+  "bands": [
+    {
+      "id": "beginner", "zh": "初级", "en": "Beginner", "levels": ["1", "2", "3"],
+      "rate": 2.5, "pace": "舒缓", "paceEnglish": "Gentle",
+      "maxSyllables": 6, "restMs": 1400, "repeatMs": 10000, "settleMs": 240
+    },
+    {
+      "id": "intermediate", "zh": "中级", "en": "Intermediate", "levels": ["4", "5", "6"],
+      "rate": 3.2, "pace": "清晰", "paceEnglish": "Clear",
+      "maxSyllables": 9, "restMs": 900, "repeatMs": 7000, "settleMs": 180
+    },
+    {
+      "id": "advanced", "zh": "高级", "en": "Advanced", "levels": ["7-9"],
+      "rate": 3.8, "pace": "自然", "paceEnglish": "Natural",
+      "maxSyllables": 12, "restMs": 600, "repeatMs": 5000, "settleMs": 150
+    }
+  ],
+  "timing": {
+    "ongoing": ["bite", "bread", "carrot", "steak", "golden", "milk", "cut"],
+    "result": ["eaten", "opened", "closed", "box-open", "shorn", "fleeced", "log"],
+    "manual": ["apple", "shears", "axe"]
+  },
+  "immersion": {
+    "gapMs": 12000,
+    "gapOptionsMs": [8000, 12000, 20000],
+    "maxPerMinute": 4,
+    "repeatMs": 45000,
+    "followRepeatMs": 20000,
+    "switchGuardMs": 1000,
+    "holdCheckMs": 200,
+    "minimumMs": {"beginner": 5000, "intermediate": 4000, "advanced": 4000},
+    "readingOptionsMs": [4000, 5000, 7000, 10000],
+    "afterSpeechMs": 2000,
+    "fadeMs": 500,
+    "waitForResult": {"bite": "eaten"},
+    "activities": {
+      "eating": ["bite", "eaten", "bread", "carrot", "steak", "golden"],
+      "drinking": ["milk"],
+      "door": ["opened", "closed"],
+      "chest": ["box-open"],
+      "wool": ["shorn", "fleeced"],
+      "wood": ["cut", "log"]
+    }
+  },
+  "practiceGroups": [
+    {
+      "change": "object", "slots": {"opened": "门", "box-open": "箱子"},
+      "patterns": ["我 打开 了 □", "我 把 □ 打开 了"]
+    },
+    {
+      "change": "action", "slots": {"opened": "打开", "closed": "关 上"},
+      "patterns": ["我 □ 了 门", "我 把 门 □ 了"]
+    },
+    {
+      "change": "object", "slots": {"fleeced": "羊毛", "log": "木头"},
+      "patterns": ["我 捡 到 了 □", "我 捡 起 了 □", "我 把 □ 捡 起来 了"]
+    },
+    {
+      "change": "object", "slots": {"shears": "剪刀", "axe": "斧头"},
+      "patterns": ["我 拿 着 一 把 □", "我 手 里 拿 着 一 把 □"]
+    },
+    {
+      "change": "object", "slots": {"bite": "苹果", "bread": "面包", "carrot": "胡萝卜", "steak": "牛排", "golden": "金苹果"},
+      "patterns": ["我 在 吃 □", "我 正在 吃 □"]
+    }
+  ],
+  "resultCueMs": 2000,
+  "resultCues": {
+    "box-open": {"words": "打开 了 箱子", "english": "Opened the chest."},
+    "fleeced":  {"words": "捡 到 了 羊毛", "english": "Picked up some wool."},
+    "log":      {"words": "捡 到 了 木头", "english": "Picked up some wood."},
+    "eaten":    {"words": "吃 完 苹果 了", "english": "Finished eating the apple."},
+    "shorn":    {"words": "剪 下 了 羊毛", "english": "Cut the wool off the sheep."}
+  },
+  "foodPhrases": {
+    "bite":   {"fact": "EAT_APPLE",        "object": "item/minecraft:apple",        "words": "吃 苹果",   "useMs": 1600, "ticks": 32},
+    "bread":  {"fact": "EAT_BREAD",        "object": "item/minecraft:bread",        "words": "吃 面包",   "useMs": 1600, "ticks": 32},
+    "carrot": {"fact": "EAT_CARROT",       "object": "item/minecraft:carrot",       "words": "吃 胡萝卜", "useMs": 1600, "ticks": 32},
+    "steak":  {"fact": "EAT_BEEF",         "object": "item/minecraft:cooked_beef",  "words": "吃 牛排",   "useMs": 1600, "ticks": 32},
+    "golden": {"fact": "EAT_GOLDEN_APPLE", "object": "item/minecraft:golden_apple", "words": "吃 金苹果", "useMs": 1600, "ticks": 32},
+    "milk":   {"fact": "DRINK_MILK",       "object": "item/minecraft:milk_bucket",  "words": "喝 奶",     "useMs": 1600, "ticks": 32}
+  },
+  "observations": {
+    "opened": {
+      "fact": "DOOR_OPEN", "object": "block/minecraft:spruce_door", "requires": "open",
+      "beforeLabel": ["关着的门", "Closed door"],
+      "words": "我 打开 了 门", "action": "打开", "visual": "门",
+      "intermediate": "我 把 门 打开 了",
+      "note": ["确认玩家亲手打开这扇门。省去木材种类，保留“打开”。", "The player opened this door. Keep 打开 and omit the wood type."]
+    },
+    "closed": {
+      "fact": "DOOR_CLOSE", "object": "block/minecraft:spruce_door", "requires": "close",
+      "beforeLabel": ["开着的门", "Open door"],
+      "words": "我 关 上 了 门", "action": "关 上", "visual": "门",
+      "intermediate": "我 把 门 关 上 了",
+      "note": ["确认玩家关上了这扇门。“上”表示关门的结果。", "The player closed this door. 上 marks the result of closing."]
+    },
+    "box-open": {
+      "fact": "OPEN", "object": "block/minecraft:chest", "requires": "open",
+      "beforeLabel": ["关着的箱子", "Closed chest"],
+      "words": "我 打开 了 箱子", "action": "打开", "visual": "箱子",
+      "intermediate": "我 把 箱子 打开 了",
+      "note": ["确认玩家打开了箱子，不能据此判断玩家拿了东西。", "The player opened the chest. This does not establish that anything was taken."]
+    },
+    "fleeced": {
+      "fact": "PICKUP", "object": "item/minecraft:white_wool", "requires": "pickup",
+      "beforeLabel": ["地上的羊毛", "Wool on ground"],
+      "action": "捡 到", "grammar": ["3.57", "1.62"],
+      "intermediate": "我 把 羊毛 捡 起来 了",
+      "note": ["确认玩家从地上捡到了羊毛。可以省去颜色，和捡到木头的画面练同一句式。", "The player picked up wool. Omit the colour and practise the same pattern as picking up wood."]
+    },
+    "log": {
+      "fact": "PICKUP", "object": "item/minecraft:oak_log", "requires": "pickup",
+      "beforeLabel": ["地上的木头", "Wood on ground"],
+      "action": "捡 到", "grammar": ["3.57", "1.62"], "visual": "木头",
+      "intermediate": "我 把 木头 捡 起来 了",
+      "note": ["已确认玩家捡到了木头。中级可以用同一个名词练习“把……捡起来”。", "The pickup was confirmed. Keep 木头 and practise the 把…捡起来 pattern."]
+    }
+  },
+  "beforeTargets": {
+    "inside": {
+      "object": "block/minecraft:spruce_door", "box": [53.15, 24.8, 5.08, 50.0],
+      "sha256": "66f3a7c0a6ad8b839c6ec28d423cb5a8514a74a86b8e364d77779d7e11f089c6"
+    },
+    "shorn": {
+      "object": "item/minecraft:white_wool", "box": [35.1, 64.7, 6.45, 12.5],
+      "sha256": "a63991b7e4cdbd53e9dbc89690de40e1d272eaa1a3e66313e23215dda6bc26dc"
+    },
+    "wood": {
+      "object": "item/minecraft:oak_log", "box": [28.6, 67.8, 6.35, 11.3],
+      "sha256": "a1e45df1d6e752d328616cc15f450beeca4777bd7b4cbd881c504fbb49d04418"
+    }
+  },
+  "shortForms": {
+    "eaten": {
+      "fact": "FINISH_EATING", "object": "item/minecraft:apple",
+      "words": "我 吃 完 苹果 了", "action": "吃 完",
+      "note": ["确认吃完这份苹果后，保留“完”。", "Keep 完 only after the player finishes this apple."]
+    },
+    "cut": {
+      "fact": "CHOPPING", "object": "block/minecraft:oak_log",
+      "words": "我 在 砍 木头", "pinyin": "Wǒ zài kǎn mù tou",
+      "grammar": ["1.64"], "english": "I’m chopping wood.",
+      "action": "砍", "visual": "木头",
+      "intermediate": "我 在 用 斧头 砍 木头",
+      "note": ["保留“砍”和正在进行的状态。只确认了木头，不能断定正在砍一棵树。", "Keep the ongoing action 砍. Chopping a log does not establish that the player is cutting down a tree."]
+    },
+    "shorn": {
+      "fact": "SHEAR_SHEEP", "object": "entity/minecraft:sheep",
+      "words": "我 剪 下 了 羊毛", "pinyin": "Wǒ jiǎn xià le yáng máo",
+      "grammar": ["3.58", "1.62"], "english": "I cut the wool off the sheep.",
+      "action": "剪 下",
+      "intermediate": "我 用 剪刀 剪 了 羊毛",
+      "note": ["“剪下”和“捡到”都以 jiǎn 开头。这里的“下”说明羊毛被剪下，还没有确认捡到。", "剪下 and 捡到 both start with jiǎn. 下 tells us the wool was cut off. A pickup has yet to be confirmed."]
+    }
+  },
+  "traces": [
+    {
+      "id": "busy", "zh": "动作连发", "en": "Quick changes",
+      "hint": ["吃东西时连续触发，紧接着开关门。观察哪些句子会被跳过。", "Eating repeats, then a door opens and closes. Watch which cues are skipped."],
+      "steps": [
+        [0, "bite"], [320, "bite"], [920, "bite"], [1580, "eaten"],
+        [1950, "opened"], [2650, "closed"], [4100, "bread"], [4550, "bread"],
+        [5760, "box-open"], [6650, "opened"], [8200, "milk"], [8900, "milk"],
+        [9870, "closed"], [12200, "carrot"]
+      ]
+    },
+    {
+      "id": "cancel", "zh": "中途松手", "en": "Interrupted",
+      "hint": ["先很快松手，再试一次中途停止。两次都没有吃完苹果。", "Let go immediately, then interrupt a longer bite. Neither attempt finishes the apple."],
+      "steps": [
+        [0, "apple"], [500, "bite"], [600, "bite", "cancel"], [1250, "bread"],
+        [5200, "bite"], [5550, "bite"], [6160, "bite", "cancel"],
+        [6700, "milk"], [9400, "steak"]
+      ]
+    },
+    {
+      "id": "room", "zh": "留出间隔", "en": "Spaced out",
+      "hint": ["动作之间留四秒，对比进行、完成和开关门的不同说法。", "Four seconds between actions leave room to compare processes and results."],
+      "steps": [
+        [0, "bite"], [4000, "eaten"], [8000, "opened"], [12000, "closed"], [16000, "box-open"]
+      ]
+    },
+    {
+      "id": "materials", "zh": "羊毛与木头", "en": "Wool and wood",
+      "hint": ["拿着工具时保持安静。注意剪下和捡到是两个动作，间隔太短时第二句会跳过。", "Holding tools stays quiet. Shearing and picking up are separate actions. The second cue can be skipped if they are too close together."],
+      "steps": [
+        [0, "shears"], [450, "shorn"], [4100, "fleeced"], [7450, "axe"],
+        [8050, "cut"], [8470, "cut"], [12050, "log"]
+      ]
+    },
+    {
+      "id": "foods", "zh": "六种吃喝", "en": "Food & drink", "limitToUse": true,
+      "hint": ["每五秒换一张图。字幕按物品默认使用时长收起，不推断吃完或喝完。", "Change stills every five seconds. Captions are capped at the default use time. No completion is inferred."],
+      "steps": [
+        [0, "bite"], [5000, "bread"], [10000, "carrot"],
+        [15000, "steak"], [20000, "golden"], [25000, "milk"]
+      ]
+    },
+    {
+      "id": "changes", "zh": "开关和拾取", "en": "Doors and pickups",
+      "hint": ["每两秒换一张图。先观察动作前的画面，再看发生了什么变化。", "A new still every two seconds. Look at the starting state, then compare what changed."],
+      "steps": [
+        [0, "opened", "before"], [2000, "opened"],
+        [4000, "closed", "before"], [6000, "closed"],
+        [8000, "box-open", "before"], [10000, "box-open"],
+        [12000, "fleeced", "before"], [14000, "fleeced"],
+        [16000, "log", "before"], [18000, "log"]
+      ]
+    },
+    {
+      "id": "interrupt", "zh": "快速开关门", "en": "Quick door changes",
+      "hint": ["先开门，紧接着关、开、关。初级默认跟随采用 Yun 样本的发声时长。试试固定读卡时间。", "Open, close, open, close. Beginner Auto uses measured Yun timing at the default speed. Try a fixed reading time."],
+      "sampleSpeechMs": { "我打开了门": 1350, "我关上了门": 1400 },
+      "steps": [
+        [0, "opened", "before"], [1500, "opened"], [1750, "closed"],
+        [2000, "opened"], [2250, "closed"]
+      ]
+    },
+    {
+      "id": "verbs", "zh": "动作对照", "en": "Compare actions",
+      "hint": ["每隔 4.5 秒换一次动作。读一读“剪下”和“捡到”，再比较“在砍”和“捡到了”。", "Compare 剪下 with 捡到, then 在砍 with 捡到了. Each action starts 4.5 seconds after the last."],
+      "steps": [
+        [0, "shorn"], [4500, "fleeced"], [9000, "cut"], [13500, "log"]
+      ]
+    },
+    {
+      "id": "minute", "zh": "一分钟体验", "en": "One minute",
+      "hint": ["先看一分钟内会出现几张卡。再切换播报频率，比较同一段动作。", "Watch how often a card appears, then change the frequency to compare the same actions."],
+      "steps": [
+        [0, "apple"], [1200, "bite"], [2800, "eaten"],
+        [5700, "opened", "before"], [7100, "opened"], [9800, "closed"],
+        [12900, "box-open", "before"], [15200, "box-open"],
+        [17400, "opened"], [19700, "closed"], [23500, "axe"],
+        [28000, "cut"], [28500, "cut"], [29100, "cut"], [30500, "log"],
+        [34100, "axe"], [35300, "cut"], [38400, "log"],
+        [41000, "shears"], [42000, "shorn"], [45000, "fleeced"],
+        [48400, "shears"], [50400, "shorn"], [52500, "fleeced"],
+        [55500, "milk"], [57000, "apple"]
+      ]
+    }
+  ]
+}

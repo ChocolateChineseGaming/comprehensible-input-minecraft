@@ -1,5 +1,14 @@
 # Release notes
 
+## Serena.10 · 1.0.0-serena.10 · 2026-12-18
+
+- Separate confirmations in one tick keep their own item, count and tool in History. One click that crafts several batches still produces one combined result.
+- Classic shows player state changes even if the previous learning mode was On demand. Manual replay and the repeat interval for damage still apply.
+- History and Anki prefer the saved speed when a previously silent sentence gains a recording.
+- Incomplete Anki destinations or pending cards leave the original file untouched and show a read error.
+- Captions beside tall menus wrap Chinese with its pinyin and put the translation below.
+- The default build contains no recordings. The Serena build reuses the 8,778 verified Serena.9 clips. Personal voice preparation now covers both learning levels.
+
 ## Serena.9 · 1.0.0-serena.9 · 2026-12-18
 
 ### Clearer actions and fewer repeated prompts
@@ -24,6 +33,8 @@ Single-word lookups, manual questions about held items and counts, and some unco
 [Chinese in Minecraft · Beginner (HSK 1–3)](https://ankiweb.net/shared/info/1471402178) and [Intermediate (HSK 4–6)](https://ankiweb.net/shared/info/482905527) cover the same 377 scenes. Each deck has 377 voiced sentence cards, 359 gameplay GIFs and 18 still images, arranged into [109 groups across 20 themes](tools/anki/STUDY.md). New decks can take 24 hours to appear on AnkiWeb.
 
 Study them offline without Minecraft or AnkiConnect. To save your own in-game sentences, use [Anki Desktop and AnkiConnect](README.md#connect-once).
+
+This revision adds 245 scenes per level and keeps the original 132 note identifiers per deck. The 490 additional readings include 322 from the game’s audio masters and 168 recorded for these decks. The cards can describe details visible only in the recorded example. Ordinary inventory drops have no dedicated cards.
 
 ### Upgrading
 

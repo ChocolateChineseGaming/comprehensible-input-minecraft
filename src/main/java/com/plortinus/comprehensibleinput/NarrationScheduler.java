@@ -46,10 +46,11 @@ public final class NarrationScheduler {
 			boolean manualReading, boolean reading, boolean enteringCombat, Action previous) {
 		// SKIP records a quiet occurrence without changing the card, Y replay or any timer.
 		if (pace.quietMovement(level, line.action())) return Decision.SKIP;
+		boolean onDemand = level != LearningLevel.ORIGINAL && pace.mode() == ON_DEMAND;
 		// Death can follow a hit immediately. Neither a repeat timer for a different
 		// event nor the ambient prompt budget should hide a change of life state.
 		if (line.action().playerState()) {
-			if (manualReading || pace.mode() == ON_DEMAND) return Decision.HISTORY;
+			if (manualReading || onDemand) return Decision.HISTORY;
 			if (line.action() == Action.HURT) {
 				var last = lastSpoken.get(line.chinese());
 				if (last != null && tick - last.tick() < REPEAT_GAP) return Decision.SKIP;
@@ -61,11 +62,11 @@ public final class NarrationScheduler {
 		// gameplay prompt or prevent the next action from being described.
 		if (line.action() == Action.HOTBAR) {
 			if (level == LearningLevel.ORIGINAL || manualReading) return Decision.SKIP;
-			if (pace.mode() == ON_DEMAND) return Decision.HISTORY;
+			if (onDemand) return Decision.HISTORY;
 			return reading && pace.readingSeconds() != 0 ? Decision.SKIP : Decision.SHOW;
 		}
 		if (level == LearningLevel.ORIGINAL) return manualReading ? Decision.HISTORY : Decision.SHOW;
-		if (pace.mode() == ON_DEMAND) return Decision.HISTORY;
+		if (onDemand) return Decision.HISTORY;
 		if (pace.followsActions(level))
 			return follow(tick, level, line, manualReading, reading, pace.adaptsToActions(level), previous);
 

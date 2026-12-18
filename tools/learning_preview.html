@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<title>方块中文 · HSK 场景练习</title>
+<style>
+:root{color-scheme:dark;--base:#101917;--panel:#192623;--edge:#334541;--ink:#f4f4e9;--soft:#b6c8c0;--accent:#bcf1bc;--gold:#ffda8c;--shade:#243731;--muted:#93aaa1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{background-color:#30453f}
+button[aria-pressed=true]:hover,.primary:hover{color:#eaf8ed}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button,input{touch-action:manipulation}
+button,.inline{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.35;white-space:nowrap;transition:background .12s}
+button{border-radius:8px;min-height:36px;padding:7px 12px;font-size:14px;font-weight:550}
+button[aria-pressed=true],.primary{background:var(--accent);color:#182d1d}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:20px;letter-spacing:1px}
+h2{font-size:19px;line-height:1.4}
+h3{font-size:15px}
+small,.small{font-size:13px;color:var(--soft)}
+svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+a{color:inherit;text-underline-offset:3px}
+.wrap{width:min(1264px,94%);margin:0 auto}
+.top{border-bottom:1px solid #2a3935}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.top .wrap{min-height:74px}
+.brand{gap:12px}
+.brand svg{height:36px;width:36px;stroke:none}
+.brand small{border-left:1px solid #42514d;padding-left:13px;letter-spacing:1px}
+.badge{color:var(--accent);background:#263c30;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center;font-size:12px;white-space:nowrap}
+.badge svg{height:14px;width:14px}
+.border{border:1px solid var(--edge)}
+#count{min-width:1.65em;font-size:12px;border-radius:5px;background:#385047;color:var(--accent);padding:2px 6px}
+.toolbar{margin:24px 0 18px;gap:18px}
+#chapters{display:flex;gap:8px;flex:1}
+#chapters button{justify-content:start;padding:5px 13px 5px 5px;gap:9px;border:1px solid transparent;color:var(--soft);background:#1b2926;font-size:14px}
+#chapters button:hover{background:#2b423b}
+#chapters button[aria-pressed=true]{background:#263f33;color:#d4ffcd;border-color:#76a984}
+#chapters img{width:48px;height:36px;object-fit:cover;border-radius:5px}
+.group{background:#101a18;border:1px solid var(--edge);padding:3px;display:inline-flex;border-radius:10px;gap:2px}
+.group button{border-radius:6px;min-height:32px}
+#levels button{min-width:36px;font-variant-numeric:tabular-nums}
+.level-header{font-size:14px;letter-spacing:.5px;color:var(--soft)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,27%,358px);align-items:start;gap:20px}
+.player,.info,dialog{background:var(--panel);border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.stage{aspect-ratio:16/9;position:relative;background:#0a100f;container-type:inline-size;isolation:isolate;scroll-margin-top:12px}
+#scene{display:block;width:100%;height:100%;object-fit:contain}
+.overlay{position:absolute;top:4.7%;left:50%;transform:translateX(-50%);border-radius:1.25cqw;background:rgba(10,18,16,.88);padding:1.1cqw 2.45cqw 1.15cqw;box-shadow:0 2px 12px #080f1029;text-align:center;max-width:99%;font-size:3.85cqw;color:#fffdf6}
+.sentence{display:flex;align-items:end;justify-content:center;line-height:1.2;white-space:nowrap;gap:.07em;padding:0 .32em}
+.glyph{position:relative;display:grid;justify-items:center;min-width:1.12em;font-weight:600}
+.glyph i{font:500 .47em/1.3 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--gold);padding:0 .07em .12em}
+.glyph:last-child::after{content:"。";position:absolute;bottom:0;left:93%;font-size:.77em}
+.translation{font-size:.51em;line-height:1.3;margin-top:.32em;color:#e0e9e3;white-space:nowrap}
+.controls{padding:13px 16px}
+.controls button{font-size:13px;min-height:32px;padding:6px 10px}
+.controls button[aria-pressed=true]:not(.group button){background:#2c4639;color:var(--accent)}
+.controls .tools{gap:4px}
+#phase{flex-wrap:wrap}
+#phase:empty{border:none;background:none;padding:0}
+.steps{padding:17px 5px 16px;display:flex;align-items:center;gap:12px}
+.steps>button{padding:6px;min-width:36px;min-height:40px}
+#steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:9px;flex:1}
+#steps button{color:var(--soft);display:block;text-align:left;background:none;border-radius:0;padding:10px 0 0;border-top:3px solid #354742;font-size:14px}
+#steps button[aria-pressed=true],#steps button:hover{border-color:var(--accent);color:var(--accent)}
+#steps span{font-size:12px;padding-right:6px;font-variant-numeric:tabular-nums}
+#evidence{padding:2px 6px;display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:14px}
+#evidence span{color:var(--gold);white-space:nowrap}
+.info{padding:21px}
+.eyebrow{font-size:12px;color:var(--muted);letter-spacing:1.2px;font-weight:550}
+.info h2{margin:5px 0 7px;font-size:21px}
+.info section{border-top:1px solid var(--edge);margin-top:16px;padding-top:16px}
+.status{color:var(--accent);font-size:13px}
+.warn{color:var(--gold)}
+#statusText{line-height:1.6}
+.practiceLinks{margin-top:5px;column-gap:16px;row-gap:0}
+.practiceLinks button{background:none;color:var(--accent);padding:6px 0;min-height:34px;font-size:14px;white-space:normal;text-align:left}
+.practiceLinks button:hover{text-decoration:underline}
+#nameGroup{margin:11px 0 0;gap:8px;flex-wrap:wrap}
+#nameChoices{gap:6px;flex-wrap:wrap}
+#nameChoices button{font-size:14px;padding:5px 10px;min-height:32px;background:#1a2a25;border:1px solid var(--edge)}
+#nameChoices button[aria-pressed=true]{color:var(--accent);background:#263f33;border-color:#5a865f}
+#choices{display:grid;gap:7px;margin-top:12px}
+#choices button{display:flex;padding:10px 12px;justify-content:space-between;text-align:left;white-space:normal;background:#111e1b;border:1px solid transparent;color:var(--soft);font-size:15px;line-height:1.45}
+#choices button[aria-pressed=true]{color:var(--ink);background:#213b30;border-color:#5a865f}
+#choices button:hover{border-color:#578379}
+#choices .mark{font-size:12px;color:var(--accent);white-space:nowrap}
+#choices button span:first-child{flex:1}
+#choices button b{font-weight:600;color:var(--gold)}
+#choices button:hover span:last-child{text-decoration:underline}
+#choices .locked{color:var(--gold)}
+.heading{font-size:14px;font-weight:600}
+#tokens{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.token{background:#293b36;color:var(--ink);font-size:14px;border-radius:6px;padding:4px 8px}
+.token em{font-size:11px;color:var(--accent);font-style:normal;padding-left:6px}
+.token .high,.token.ex em{color:var(--gold)}
+.token.ex{background:#433c2e}
+.token.ex.game{background:#273c48}
+.token.ex.game em,.term.game b{color:#ace0ff}
+#terms{margin-top:9px}
+.term{display:flex;align-items:center;justify-content:space-between;padding:4px 0;gap:9px;font-size:13px;color:var(--soft)}
+.term b{color:var(--gold);font-size:15px;margin-right:5px}
+.term button{font-size:12px;padding:5px 8px;min-height:30px}
+#patterns{font-size:14px;display:grid;gap:7px;margin-top:10px}
+.rule{display:flex;align-items:first baseline;justify-content:space-between;gap:6px}
+.rule small{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+#reason{font-size:13px;margin:9px 0 0;color:var(--gold)}
+#save{width:100%;margin-top:19px;min-height:41px;border:1px solid #72977c;color:#ccf6ce}
+#save[aria-pressed=true]{color:#102d19}
+#save[aria-pressed=true]:hover{color:var(--ink)}
+#emptyHint{padding-top:16px;font-size:14px;color:var(--soft)}
+footer{margin:24px 0 18px;padding:16px 0;border-top:1px solid #2d4039;color:var(--muted);font-size:12px}
+footer button{padding:4px;font-size:13px;color:var(--soft)}
+dialog{padding:24px;color:var(--ink);max-height:88dvh;overflow:auto;width:min(460px,94%);box-shadow:0 12px 80px #0007}
+dialog::backdrop{background:#030b0acf}
+dialog h2{font-size:20px}
+dialog p{margin:8px 0 12px;color:var(--soft);font-size:14px}
+dialog h3{margin-top:19px}
+dialog header{margin-bottom:14px}
+dialog .close{min-width:36px;padding:6px}
+dialog label{margin:14px 0}
+dialog input{accent-color:var(--accent);width:18px;height:18px}
+#rate{margin-top:8px;display:flex}
+#rate button{flex:1}
+#exampleTime{color:var(--gold)}
+#cards{display:grid;gap:12px;margin:18px 0 8px}
+.card{background:#101a18;border-radius:11px;padding:13px}
+.card .face{font-size:clamp(17px,4.7vw,23px);padding:15px 0 17px;text-align:center}
+.card .translation{font-size:14px;white-space:normal;margin-top:8px}
+.card .sourceName{display:block;text-align:center;margin:0 0 15px;overflow-wrap:anywhere}
+.card .sourceName code{display:block;margin-top:4px;font-size:12px}
+.card .row button{font-size:13px;min-height:32px}
+#saved{width:min(500px,95%)}
+.focus .top,.focus .toolbar,.focus .info,.focus footer,.focus #evidence,.focus .pace-entry{display:none}
+.focus .layout{display:block}
+.focus .wrap{width:min(calc((100dvh - 160px) * 16/9),98%);min-width:min(360px,100%);margin-top:8px}
+@media(min-width:1550px){.wrap{width:min(1420px,91%)}.layout{grid-template-columns:minmax(0,1fr) 360px}}
+@media(max-width:1100px){.wrap{width:96%}#chapters img{width:36px;height:31px}.info{padding:16px}.layout{grid-template-columns:minmax(0,1fr) 300px;gap:14px}.controls{padding:10px}.top .wrap{min-height:62px}#chapters button{padding-right:9px}.toolbar{margin:18px 0 14px}.steps{gap:8px}}
+@media(max-width:940px){.layout{display:block}.info{margin:18px 0}.toolbar{gap:10px}#chapters img{width:48px}#levelbar{margin-left:auto}#steps button{text-align:center}.info{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;align-items:start}.info section{margin:0;padding-top:10px}.info .maininfo{grid-row:span 2}#save{margin:0;grid-column:1/-1}.top .wrap{gap:5px}.focus .wrap{width:98%}}
+@media(max-width:620px){.wrap{width:94%}.top .wrap{min-height:59px}.brand{gap:7px}.brand svg{width:27px;height:27px}.brand small,.brand .badge,.wide{display:none}h1{font-size:17px}.tools{gap:6px}.top button{font-size:13px;padding:6px 8px}#chapters{gap:6px;margin-top:2px}#chapters button{padding:4px 0;justify-content:center;gap:5px;font-size:13px;flex-direction:column}#chapters img{width:calc(100% - 8px);height:34px}.toolbar{margin:10px 0}#levelbar{width:100%;justify-content:space-between;gap:6px}#levels{flex:1}#levels button{flex:1;min-width:25px;padding:6px}.layout{gap:10px}.info{display:block;padding:15px;margin:14px 0}.info section{margin-top:14px;padding-top:13px}#save{margin:15px 0 0}.player,.info{border-radius:12px}.overlay{font-size:4.95cqw;top:4%;padding:1.5cqw 2.5cqw;border-radius:2cqw}.translation{font-size:.55em}.controls{padding:7px;gap:5px}.controls .tools{margin-left:auto;gap:0}.controls button{padding:5px 7px;font-size:12px;min-height:30px}.controls .group{padding:2px}#phase{gap:0}.steps{padding:11px 1px 9px;gap:6px}.steps>button{min-width:27px;padding:3px}#steps{gap:6px}#steps span{display:none}#steps button{padding-top:6px;font-size:12px;white-space:normal;line-height:1.45}#evidence{font-size:13px;gap:7px;padding:0 2px}.info h2{font-size:18px}footer{margin-top:16px}dialog{padding:16px}#choices button{font-size:16px}.card .face{font-size:4.9vw}}
+@media(max-width:400px){.controls button{padding:4px 5px}#steps button{font-size:12px}#chapters button{font-size:12px}.brand svg{width:23px}.top button{font-size:12px}.card .face{font-size:4.25vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.overlay.key .glyph:last-child::after{content:""}
+.overlay .glyph i{font-size:max(12px,.49em)}
+.overlay .translation{font-size:max(12px,.53em)}
+.card .glyph i{font-size:max(11px,.49em)}
+#steps button:disabled{opacity:.42;border-color:#263731;color:var(--muted)}
+@container (max-width:520px){
+  .overlay{top:3%;font-size:clamp(17px,5.25cqw,23px)}
+  .overlay .glyph i{font-size:clamp(10.5px,3.15cqw,13px)}
+  .overlay .translation{font-size:clamp(10.75px,3.21cqw,13px)}
+}
+@media(max-width:620px){
+  .controls:has(#phase button:nth-child(3)) .tools{width:100%;justify-content:space-between}
+  .controls:has(#phase button:nth-child(3)) .group{width:100%;display:flex}
+  .controls:has(#phase button:nth-child(3)) .group button{flex:1}
+  .controls{justify-content:center}
+}
+#uiLanguage{padding-inline:8px;color:var(--accent)}
+dialog label span{flex:1}
+#steps button{white-space:normal}
+:lang(en) .rule{gap:10px}
+html[lang=en] .eyebrow{letter-spacing:.2px}
+html[lang=en] #choices button{font-size:15px}
+@media(max-width:1150px){
+  #chapters{flex:1 1 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #chapters button{min-width:0}
+  #levelbar{margin-left:auto}
+}
+@media(max-width:800px){.brand small,.brand .badge{display:none}}
+@media(max-width:620px){
+  html[lang=en] h1{font-size:14px;letter-spacing:0}
+  html[lang=en] #chapters button{font-size:12px}
+  .top #options span{display:none}
+  .top .tools{gap:2px}
+  .top #options{padding-inline:6px}
+  .top #collection{font-size:12px;gap:4px;padding-inline:5px}
+  .top #collection svg{display:none}
+  .top .brand{gap:4px}
+  .top #uiLanguage{padding-inline:5px}
+  html[lang=en] .steps{align-items:flex-start}
+  html[lang=en] #steps button{display:flex;align-items:flex-start}
+  html[lang=en] #chapters button span{text-align:center;white-space:normal}
+}
+@media(max-width:376px){#chapters{gap:3px}#chapters button,html[lang=en] #chapters button{font-size:11px}}
+@media(max-width:359px){.brand svg{display:none}.top #collection{font-size:11px}}
+@media(orientation:landscape) and (max-height:610px){
+  .focus .wrap{width:min(97%,(100dvh - 106px) * 16 / 9);min-width:0;margin-top:3px}
+  .focus .player{overflow:visible}
+  .focus .stage{border-radius:11px;overflow:hidden}
+  .focus .controls{width:min(97vw,590px);position:relative;left:50%;transform:translateX(-50%);flex-wrap:nowrap;padding:4px 5px}
+  .focus .controls .wide{display:none}
+  .focus .steps{padding:3px 0;gap:4px;width:min(97vw,610px);position:relative;left:50%;transform:translateX(-50%)}
+  .focus #steps button{font-size:12px;padding-top:5px}
+  .focus #steps span{display:none}
+  .focus .controls button{font-size:12px;min-height:26px;padding:4px 5px}
+  .focus .controls .tools,.focus .controls .group{width:auto!important}
+}
+.pace-entry{border:1px solid var(--edge);background:#192923;border-radius:10px;padding:8px 13px 8px 8px;margin:0 0 16px}
+#openImmersion{color:var(--accent)}
+#openListening{color:var(--accent);background:#274133}
+#openListening:hover{background:#345546}
+#levels button:last-child{min-width:45px}
+#listeningLab{width:min(1160px,96vw);max-height:96dvh;padding:20px 24px;background:#15221e}
+#listeningLab::backdrop{background:#060d0ceb}
+#listeningLab header{margin-bottom:13px}
+.listenOptions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
+.listenOptions select{min-width:0;background:#20332d;border:1px solid #3b5549;padding:8px 10px;border-radius:8px;font-size:14px}
+.listenOptions select:focus-visible{outline:2px solid var(--gold)}
+#listenTrace{color:var(--accent);margin-right:auto;min-width:150px}
+#listenDensity{color:var(--accent);border-color:#5a795f}
+#mixBar{margin:-3px 0 15px;padding:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  background:#1e3028;border:1px solid #364d42;border-radius:10px}
+#mixBar label{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:7px;margin:0;min-width:0}
+#mixBar label span{flex:none;white-space:nowrap}
+#mixBar select{min-width:0}
+#mixBar select{padding:7px 9px;border-radius:7px;background:#14241e;color:var(--ink);font-size:13px;max-width:175px}
+#mixBar select:disabled{opacity:.63}
+#mixBar button{padding:6px 10px;min-height:32px;font-size:13px}
+#mixUndo{margin-left:auto}
+.listenGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,27%,330px);gap:18px}
+.listenPanel,.listenList{overflow:hidden;background:var(--panel);border-radius:13px;border:1px solid var(--edge)}
+#listenScene{display:block;width:100%;height:100%;object-fit:contain}
+#listenFocus{position:absolute;border:max(2px,.34cqw) solid var(--gold);border-radius:.7cqw;
+  box-shadow:0 0 0 1px #17110caa,0 0 0 120cqw #070e0d4f;pointer-events:none}
+#listeningLab .stage{overflow:hidden}
+#listenCaption{font-size:4.15cqw;pointer-events:none}
+#listenCaption.lookup{left:3%;transform:none}
+#listenCaption .glyph{padding-bottom:.08em}
+#listenCaption .glyph.current{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#listenCaption .glyph.current i{color:var(--accent)}
+#listenCaption .glyph.linked{color:var(--accent)}
+#listenCaption .glyph:last-child::after{bottom:.08em}
+.listenSlider{position:relative;margin:12px 19px 0;height:22px}
+#listenTrack{position:absolute;inset:7px 0;height:8px;border-radius:4px;background:#34443e;overflow:hidden}
+#listenTrack span{position:absolute;top:0;bottom:0}
+#seekListening{margin:0;width:100%;position:relative;height:22px;cursor:pointer;background:transparent;appearance:none}
+#seekListening::-webkit-slider-thumb{appearance:none;width:4px;height:20px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px #0e2017}
+#seekListening::-moz-range-thumb{width:4px;height:20px;border:none;border-radius:2px;background:#fff}
+.listenControls{padding:10px 16px 14px;gap:6px}
+.listenControls .row{gap:7px}
+.listenControls button{font-size:13px;min-height:34px;padding:7px 11px}
+.listenControls button[aria-pressed=true]{color:var(--accent);border-color:#5a795f;background:#263f33}
+#runListening{min-width:81px}
+#listenTime,.listenRows time,#listenCount{font-variant-numeric:tabular-nums}
+#listenTime{font-size:13px;color:var(--soft);margin-left:4px}
+#listenWatch{min-width:32px}
+#listenWatch svg{height:16px;width:16px}
+#listenState{margin:15px 3px 6px;font-size:14px;min-height:30px}
+#listenBadge{font-size:13px;border-radius:6px;padding:4px 9px;color:var(--gold);background:#3a3527}
+#listenBadge.speak{color:var(--accent);background:#263f33}
+#listenExplanation{font-size:13px;margin:3px}
+#listenLesson{color:var(--accent);font-size:13px;margin:5px 3px 0}
+#listenBudget{color:var(--soft);font-size:12px;margin:4px 3px 0;font-variant-numeric:tabular-nums}
+#listenBudget strong{font-weight:550;color:var(--accent)}
+#listenBudget.over strong{color:var(--gold)}
+.listenDemo{padding-bottom:6px}
+.listenList{display:flex;flex-direction:column;min-height:0}
+.listenList>div:first-child{padding:13px 15px;gap:5px;border-bottom:1px solid var(--edge)}
+.listenList h3{margin:0;font-size:15px}
+#listenCount{font-size:12px;color:var(--accent)}
+#listenRows{height:0;flex:1;overflow-y:auto;overscroll-behavior:contain}
+#listenRows button{width:100%;display:grid;grid-template-columns:37px minmax(0,1fr) auto;gap:8px;padding:12px 13px;
+  justify-items:start;text-align:left;border-radius:0;font-size:13px;border-bottom:1px solid var(--edge);white-space:normal}
+#listenRows button:last-child{border-bottom:none}
+#listenRows button[aria-current=true]{background:#243d31;box-shadow:inset 3px 0 var(--accent)}
+#listenRows time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#listenRows small{font-size:12px;color:var(--muted)}
+#listenRows .speak small{color:var(--accent);font-weight:550}
+#listenRows button:focus-visible{outline-offset:-3px}
+#listenRows.foods button span{display:grid;gap:4px}
+#listenRows.foods em{font-size:12px;color:var(--soft);font-style:normal;font-weight:400}
+#listenRows.foods button[aria-current=true] em{color:var(--accent)}
+#listenLegend{margin-top:14px;border-top:1px solid var(--edge);padding-top:13px;color:var(--soft);font-size:13px}
+#listenLegend .row{gap:15px}
+#listenLegend .row span::before{content:"";display:inline-block;width:15px;height:8px;margin-right:6px;border-radius:3px}
+.soundKey::before,#listenTrack .sound{background:#acf0b2}
+.restKey::before,#listenTrack .silence{background:#867449}
+.tailKey::before,#listenTrack .tail{background:repeating-linear-gradient(120deg,#afc9df,#afc9df 3px,#557994 3px,#557994 6px)}
+.readKey::before,#listenTrack .read{background:#96bedf}
+.fadeKey::before,#listenTrack .fade{background:linear-gradient(to right,#96bedf,#34443e)}
+.listenSummary{margin:0 3px 11px;font-size:13px;color:var(--soft)}
+.listenSummary label{position:relative;display:flex;flex:auto;cursor:pointer;margin:0;color:var(--soft)}
+.listenSummary input{position:absolute;inset:0;height:100%;width:100%;opacity:0;margin:0;cursor:pointer}
+.listenSummary label span{display:grid;place-items:center;width:100%;text-align:center;padding:5px 12px;border-radius:6px}
+.listenSummary label:hover span{background:#30453f}
+.listenSummary input:checked+span{color:var(--accent);background:#294637;font-weight:600}
+.listenSummary input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+.listenStats{font-variant-numeric:tabular-nums;gap:5px 14px}
+#listenOverrun{color:var(--muted)}
+.reviewButtons{margin-left:auto;gap:6px}
+.reviewButtons button{font-size:13px;min-height:30px;padding:4px 10px;color:var(--accent)}
+.reviewButtons button[aria-pressed=true]{color:#182d1d;background:var(--accent)}
+#listeningLab .listenNote{font-size:12px;color:var(--muted);margin:7px 0 0}
+/* Keep the image and controls still while explanations change length. */
+@media(min-height:651px) and (min-width:851px){
+  .listenList{contain:size}
+}
+@media(max-width:1110px),(max-height:650px){
+  #listenWatch span{display:none}
+}
+@media(min-height:651px){
+  #listeningLab{--top:max(2dvh,50dvh - 475px);margin-block:var(--top) 0;max-height:calc(98dvh - var(--top))}
+}
+@media(max-width:850px){
+  #listeningLab{padding:15px}
+  .listenGrid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .listenList{max-height:230px}
+  #listenRows{height:auto;flex:0 1 auto}
+  #listenExplanation{min-height:0}
+  #listenCaption{font-size:4.9cqw}
+}
+@media(max-width:620px){
+  #levels button:last-child{min-width:39px}
+  .level-header{font-size:12px;letter-spacing:0}
+  .pace-entry{padding:5px 8px;gap:5px}
+  #openListening,#openImmersion{font-size:12px;padding:6px 8px;min-height:31px}
+  #paceSummary{font-size:11px}
+  #listeningLab{padding:10px;width:97vw;max-width:97vw}
+  #listeningLab h2{font-size:16px}
+  #listeningLab header{margin-bottom:7px}
+  .listenOptions{gap:6px;display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:10px}
+  .listenOptions select{width:100%;font-size:12px;padding:7px 6px}
+  #listenTrace{min-width:0}
+  #mixBar{padding:7px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(90px,1fr);gap:6px}
+  #mixBar label{font-size:12px}
+  #mixBar select{font-size:12px;max-width:100%;width:100%;padding:6px 3px}
+  #mixBar button{padding:5px;font-size:12px}
+  #mixUndo{margin-left:0;grid-column:1}
+  .listenSlider{margin:7px 12px 0}
+  .listenControls{padding:6px 8px 9px}
+  .listenControls .row{gap:5px}
+  .listenControls button{font-size:12px;padding:5px 7px;min-height:30px}
+  #runListening{min-width:54px}
+  #listenTime{font-size:11px;margin:0}
+  #listenState{font-size:13px;margin:10px 2px 6px;gap:6px}
+  .listenSummary{font-size:12px;gap:5px;margin:0 0 9px}
+  .listenSummary .group{width:100%}
+  .listenSummary label span{padding:5px 4px}
+  .listenStats{gap:2px 6px;width:100%;justify-content:space-between}
+  .reviewButtons button{font-size:12px;padding:4px 7px;min-height:28px}
+  #listenExplanation,#listenLegend{font-size:12px}
+  .listenList>div:first-child{padding:8px 12px}
+  #listenRows button{padding:9px 10px}
+  #listenRows.foods button span{gap:0}
+  #rate button{padding:6px;font-size:12px;flex:1}
+}
+@media(orientation:landscape) and (max-height:650px) and (min-width:540px){
+  #listeningLab[open]{display:grid;grid-template-columns:minmax(0,1fr) 37px;
+    width:min(97vw,calc((100dvh - 165px)*1.7778 + 250px));max-height:97dvh;padding:8px;gap:7px}
+  #listeningLab header{grid-column:2;grid-row:1;margin:0}
+  #listeningLab header>div{display:none}
+  #listeningLab header button{min-height:32px}
+  .listenOptions{grid-column:1;grid-row:1;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.16fr;
+    gap:6px;margin:0;align-items:center}
+  .listenOptions:has(#listenGap:not([hidden])){grid-template-columns:1.1fr 1fr .95fr 1.12fr .86fr 1.1fr;gap:4px}
+  .listenOptions select{padding:6px 3px;font-size:12px;width:100%}
+  #listenTrace{min-width:0;grid-column:auto}
+  #listeningLab .listenGrid{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 215px;gap:8px}
+  .listenSummary{grid-column:1/-1;grid-row:4;margin:0}
+  .listenSummary .group{width:auto}
+  .listenSummary label span{padding:4px 7px}
+  .listenStats{width:auto;font-size:12px}
+  #listeningLab[open]:has(#mixBar:not([hidden])){grid-template-columns:minmax(0,1fr) 215px}
+  #listeningLab:has(#mixBar:not([hidden])) .listenOptions{grid-column:1/-1;margin-right:40px}
+  #listeningLab:has(#mixBar:not([hidden])) header{justify-self:end}
+  #mixBar:not([hidden])+.listenGrid{display:contents}
+  #mixBar:not([hidden])+.listenGrid .listenDemo{grid-column:1;grid-row:2/4}
+  #mixBar:not([hidden])+.listenGrid .listenList{grid-column:2;grid-row:3;max-height:calc(95dvh - 216px)}
+  #mixBar{display:grid;grid-column:2;grid-row:2;margin:0;gap:4px;padding:5px;
+    grid-template-columns:repeat(3,minmax(0,1fr));align-self:start}
+  #mixBar label{grid-column:1/-1;font-size:12px}
+  #mixBar select{font-size:12px;width:100%;max-width:100%;padding:4px}
+  #mixBar button{padding:3px;white-space:normal;font-size:11px;min-height:26px}
+  #mixUndo{grid-column:auto;margin:0}
+  .listenList{align-self:start;max-height:calc(97dvh - 66px)}
+  .listenList>div:first-child{padding:7px 10px}
+  .listenList h3,#listenState{font-size:13px}
+  #listenRows{height:auto;flex:0 1 auto}
+  #listenRows button{padding:9px 8px;gap:5px;grid-template-columns:34px minmax(0,1fr) auto;font-size:12px}
+  #listenRows small,#listenRows time,#listenCount{font-size:11px}
+  .listenSlider{margin:4px 11px 0}
+  .listenControls{padding:5px 8px;gap:2px}
+  .listenControls .row{gap:4px}
+  .listenControls button{font-size:12px;min-height:28px;padding:4px 6px}
+  #runListening{min-width:48px}
+  #listenTime{font-size:11px;margin:0}
+  #listenState{margin:9px 1px 5px}
+  #listenLegend,.listenNote{grid-column:1/-1}
+  #listenCaption{font-size:4.85cqw}
+}
+@media(orientation:landscape) and (max-height:650px) and (max-width:745px){
+  #listenTime{display:none}
+}
+@media(max-width:375px){
+  #levels button{padding-inline:3px;min-width:21px}
+  #levels button:last-child{min-width:34px}
+  .level-header{font-size:11px;letter-spacing:0}
+  .listenControls{justify-content:center}
+}
+/* In a short window, leave the play controls in view when the editor opens. */
+@media(max-width:850px) and (max-height:815px) and (orientation:portrait),
+      (max-width:850px) and (min-height:651px) and (max-height:815px){
+  #listeningLab[open]{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content
+  }
+  #listeningLab .listenGrid{display:contents}
+  #listeningLab .listenDemo{grid-row:3}
+  #listeningLab .listenSummary{grid-row:4;margin-block:6px 9px}
+  #mixBar{margin:0 0 8px;padding:6px;gap:4px}
+}
+@media(min-height:651px) and (max-height:815px) and (min-width:621px){
+  #listeningLab{padding:10px 15px}
+  #listeningLab header,.listenOptions,.listenSummary{margin-bottom:6px}
+  .listenOptions select{padding:6px;font-size:13px}
+  .listenSlider{margin-top:5px}
+  .listenControls{padding-block:5px 8px}
+  #mixBar{padding:6px;margin-block:0 7px}
+  #listeningLab:not(.watch) .stage{margin-inline:auto;max-width:calc((94dvh - 240px)*1.7778)}
+  #listeningLab:not(.watch):has(#mixBar:not([hidden])) .stage{max-width:calc((94dvh - 318px)*1.7778)}
+}
+/* The watch view keeps the same playhead and hides the scrolling event log. */
+#listeningLab.watch[open]{display:block;margin:auto;max-height:97dvh;padding:6px;
+  width:min(1200px,97vw,calc((95dvh - 112px)*1.7778 + 14px))}
+#listeningLab.watch[open] :is(header,.listenOptions,.listenSummary,#mixBar,.listenList,
+  .listenDemo>:not(.listenPanel),#listenLegend,.listenNote){display:none}
+#listeningLab.watch[open] .listenGrid{display:block}
+#listeningLab.watch .listenDemo{padding:0}
+#listeningLab.watch #listenWatch{background:#264032}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 4a1 1 0 011-1h10a1 1 0 011 1v17l-6-4-6 4z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1l5 5m0-5l-5 5"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap row between">
+    <div class="brand row">
+      <svg viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#90be68" d="M14 13H6V9H3V5h9v3h4v11h-2z"/>
+        <path fill="#d2efa2" d="M16 13V6h4V3h10v5h-3v3h-7v3h-2v5h-3v-6z"/>
+        <path fill="#dda16d" d="M5 18h22v12H5z"/><path fill="#8bb75c" d="M5 17h22v4h-5v2h-4v-2h-5v3H9v-3H5z"/>
+        <path fill="#936448" d="M5 25h5v5H5zm9-2h3v3h-3zm7 3h6v4h-6z"/>
+      </svg>
+      <h1><span data-en="Block Mandarin">方块中文</span></h1><small><span data-en="Scene practice">场景练习</span></small>
+      <span class="badge"><svg aria-hidden="true"><use href="#mute"/></svg><span data-en="Silent preview">静音样稿</span></span>
+    </div>
+    <div class="tools row">
+      <button id="uiLanguage" aria-label="English interface" lang="en">EN</button>
+      <button id="options"><svg aria-hidden="true"><use href="#settings"/></svg><span data-en="Settings">设置</span></button>
+      <button class="border" id="collection"><svg aria-hidden="true"><use href="#bookmark"/></svg><span data-en="Anki preview ">Anki 预览 </span><span id="count">0</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar row between">
+    <nav id="chapters" aria-label="场景"></nav>
+    <div class="row" id="levelbar">
+      <span class="level-header"><span id="bandLabel"></span> <strong>HSK</strong></span>
+      <div class="group" id="levels" role="group" aria-label="HSK 目标等级"></div>
+    </div>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="player">
+        <div class="stage">
+          <img id="scene" alt="">
+          <div class="overlay" id="caption" aria-live="polite"></div>
+        </div>
+        <div class="row between controls">
+          <div class="group" id="phase" role="group" aria-label="对比动作"></div>
+          <div class="row tools">
+            <button id="hint" aria-pressed="false">看词</button>
+            <button id="pinyin" aria-pressed="true" lang="en">Pīnyīn</button>
+            <button id="english" aria-pressed="true" lang="en">English</button>
+            <button id="toggleView" aria-label="切换专注看图" title="切换专注看图 (Esc 退出)"><svg aria-hidden="true"><use href="#expand"/></svg><span class="wide">专注看图</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="steps">
+        <button id="prev" class="border" aria-label="上一个动作" title="上一个动作 (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <nav id="steps" aria-label="场景中的动作"></nav>
+        <button id="next" class="border" aria-label="下一个动作" title="下一个动作 (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="row between pace-entry">
+        <div class="row">
+          <button id="openListening"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6m4-10v14m5-17v20m5-17v14m4-10v6"/></svg><span data-en="Timing preview">节奏预演</span></button>
+          <button id="openImmersion" class="border" data-en="Try one minute">体验一分钟沉浸模式</button>
+        </div>
+        <span id="paceSummary" class="small"></span>
+      </div>
+      <div id="evidence"><span id="kind"></span><p id="cue"></p></div>
+    </div>
+    <aside class="info" aria-label="例句分级依据">
+      <div class="maininfo">
+        <div class="row between"><span id="position" class="eyebrow"></span><span id="status" class="status"></span></div>
+        <h2 id="eventName"></h2>
+        <p class="small" id="statusText"></p>
+        <div id="choices" aria-label="同一动作的不同说法"></div>
+        <div id="practiceLinks" class="row practiceLinks" hidden>
+          <button id="pairedPractice" hidden></button>
+          <button id="oppositePractice" hidden></button>
+        </div>
+        <div class="row" id="nameGroup" hidden>
+          <span class="small" data-en="Names">查词</span>
+          <div class="row" id="nameChoices" role="group" aria-label="比较物品名"></div>
+        </div>
+        <div id="emptyHint" hidden><button class="border" id="resume"><span data-en="Return to the action">回到动作</span></button></div>
+      </div>
+      <section id="wordsPart">
+        <div class="row between"><h3 class="heading"><span data-en="Vocabulary">词汇</span></h3><span class="small" id="wordMax"></span></div>
+        <div id="tokens"></div><div id="terms"></div>
+      </section>
+      <section id="grammarPart">
+        <div class="row between"><h3 class="heading"><span data-en="Grammar">句式</span></h3><span class="small" id="grammarMax"></span></div>
+        <div id="patterns"></div>
+        <p id="reason"></p>
+      </section>
+      <button id="save"><svg aria-hidden="true"><use href="#bookmark"/></svg><span>收藏到预览</span></button>
+    </aside>
+  </div>
+  <footer class="row between">
+    <span><span data-en="HSK 3.0 · 2025 list　·　Suggested levels　·　Silent preview, disconnected from Minecraft and Anki">HSK 3.0 · 2025 版　分级为教学建议　·　静音预览，不连接游戏或 Anki</span></span>
+    <button id="explain"><span data-en="How levels work ↗">查看分级说明 ↗</span></button>
+  </footer>
+</main>
+<dialog id="listeningLab" aria-labelledby="listenTitle">
+  <header class="row between">
+    <div class="row">
+      <h2 id="listenTitle" data-en="Timing preview">节奏预演</h2>
+      <span class="badge"><svg aria-hidden="true"><use href="#mute"/></svg><span data-en="Silent">静音</span></span>
+    </div>
+    <button class="close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <div class="listenOptions">
+    <select id="listenTrace"></select>
+    <select id="listenDensity"></select>
+    <select id="listenLevel"></select>
+    <select id="listenRate"></select>
+    <select id="listenGap" hidden></select>
+    <select id="listenReading" hidden></select>
+  </div>
+  <div class="listenSummary row between">
+    <div class="group" id="listenModes" role="radiogroup">
+      <label><input id="wholeSentences" name="paceMode" type="radio" value="sentences" checked><span data-en="Sentences">整句</span></label>
+      <label><input id="compact" name="paceMode" type="radio" value="compact"><span data-en="Short cues">短提示</span></label>
+      <label><input id="onlyResults" name="paceMode" type="radio" value="results"><span data-en="Outcomes only">只说结果</span></label>
+    </div>
+    <div class="listenStats row" aria-live="polite">
+      <span id="listenFit"></span>
+      <span id="listenOverrun"></span>
+    </div>
+  </div>
+  <div id="mixBar" hidden>
+    <label><span data-en="First">第一步</span><select id="mixStart"></select></label>
+    <label><span data-en="Wait">间隔</span><select id="mixDelay"></select></label>
+    <label><span data-en="Next">接着</span><select id="mixAction"></select></label>
+    <button class="primary" id="mixAdd" data-en="Add">加入动作</button>
+    <button class="border" id="mixUndo" data-en="Undo">撤销</button>
+    <button class="border" id="mixClear" data-en="Clear">只留第一步</button>
+  </div>
+  <div class="listenGrid">
+    <div class="listenDemo">
+      <div class="listenPanel">
+        <div class="stage">
+          <img id="listenScene" alt="">
+          <div id="listenFocus" hidden aria-hidden="true"></div>
+          <div class="overlay" id="listenCaption" hidden>
+            <div id="listenContent"></div>
+          </div>
+        </div>
+        <div class="listenSlider">
+          <div id="listenTrack" aria-hidden="true"></div>
+          <input id="seekListening" type="range" min="0" step="1" value="0">
+        </div>
+        <div class="row between listenControls">
+          <div class="row">
+            <button id="runListening" class="primary"></button>
+            <button class="border" id="resetListening" data-en="Restart">重来</button>
+            <button class="border" id="listenRecall" aria-controls="listenCaption" hidden></button>
+            <output id="listenTime"></output>
+          </div>
+          <div class="row">
+            <button class="border" id="listenPy" data-en="Pinyin">拼音</button>
+            <button class="border" id="listenEn" lang="en">English</button>
+            <button class="border" id="listenWatch">
+              <svg aria-hidden="true"><use href="#expand"/></svg><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="listenState" class="row">
+        <strong id="listenBadge"></strong><span id="listenDecision"></span>
+        <div class="row reviewButtons">
+          <button id="listenReview" class="border" aria-controls="listenCaption" hidden></button>
+          <button id="listenExact" class="border" aria-controls="listenCaption" hidden></button>
+        </div>
+      </div>
+      <p id="listenExplanation"></p>
+      <p id="listenLesson" hidden></p>
+      <div id="listenBudget" hidden></div>
+    </div>
+    <section class="listenList">
+      <div class="row between">
+        <h3 id="listenListTitle">动作记录</h3>
+        <span id="listenCount"></span>
+      </div>
+      <div id="listenRows"></div>
+    </section>
+  </div>
+  <div id="listenLegend" class="row between">
+    <div class="row">
+      <span class="soundKey" id="listenSound"></span>
+      <span class="tailKey" id="listenTail"></span>
+      <span class="restKey" id="listenRest"></span>
+    </div>
+    <span id="listenRule"></span>
+  </div>
+  <p class="listenNote" data-en="Simulated timings on local test stills. The last image stays on screen. Select an action to review it. No audio or live game connection.">使用本地测试截图和模拟时间。最后一个画面会停留。点动作记录可回看，预演不发声、不连接游戏。</p>
+</dialog>
+<dialog id="settingsDialog" aria-labelledby="settingTitle">
+  <header class="row between"><h2 id="settingTitle"><span data-en="Learning settings">学习设置</span></h2><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button></header>
+  <h3><span data-en="New words outside the HSK list">允许出现的表外新词</span></h3>
+  <label class="row between" for="everyday"><span data-en="Everyday words · carrot, steak">日常扩展 · 胡萝卜、牛排</span><input id="everyday" type="checkbox" checked></label>
+  <label class="row between" for="game"><span data-en="Game context · golden apple, log">游戏场景 · 金苹果、原木</span><input id="game" type="checkbox" checked></label>
+  <p><span data-en="Allow at most one new word per phrase across both groups. Words you mark as known stay available even when a group is off.">两类合计，每句最多引入一个表外新词。已标为认识的词仍可使用。</span></p>
+  <label class="row between" for="visual"><span data-en="Introduce a visible noun early">允许看图提前学名词</span><input id="visual" type="checkbox" checked></label>
+  <p><span data-en="A visible noun such as 木头 (HSK 5) shares the one-word allowance with the two groups above.">画面能确认的名词，如“木头”（HSK 5），与上面两类词共用一个新词名额。</span></p>
+  <label class="row between" for="action"><span data-en="Introduce an action early">允许看图提前学动作</span><input id="action" type="checkbox" checked></label>
+  <p><span data-en="Practise one verified action such as 捡到 ahead of its level, with at most one new noun. Turn this off to skip actions above your level.">可以提前练一个画面能确认的动作，如“捡到”，再配至多一个新名词。关闭后，跳过超出等级的动作。</span></p>
+  <h3><span data-en="Planned speaking pace">语速草案</span></h3>
+  <div class="group" id="rate" role="group" aria-label="预想的语速"></div>
+  <p id="exampleTime"></p>
+  <p><span data-en="The default follows your stage. An individual pace stays selected until you choose Auto. This silent estimate counts syllables, without pauses.">语速默认跟随学习阶段。手动选择后保持该语速，点“跟随等级”恢复自动调整。静音预演按音节估时，不含句中停顿。</span></p>
+  <label class="row between" for="pausePreview"><span data-en="Hide phrases above my level">只显示本级可用的说法</span><input id="pausePreview" type="checkbox"></label>
+  <p><span data-en="You can still reveal harder phrases by hand. All settings last only until you reload this page.">打开后，超出当前范围的句子只在手动查看时出现。所有选择都只在本页生效。</span></p>
+</dialog>
+<dialog id="saved" aria-labelledby="savedTitle">
+  <header class="row between"><h2 id="savedTitle"><span data-en="Anki card preview">Anki 卡片预览</span></h2><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button></header>
+  <p><span data-en="Read the Chinese first. Flip the card to see pinyin and English. Reloading clears your previews. This page never writes to Anki.">正面只看汉字，翻面查看拼音和英文。本页仅做预览，刷新后清空，不写入 Anki。</span></p>
+  <div id="cards"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <header class="row between"><h2 id="guideTitle"><span data-en="How levels work">分级怎么看</span></h2><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button></header>
+  <h3><span data-en="Start with what happened">先看发生了什么</span></h3>
+  <p><span data-en="Every alternative describes the same event. Try “Let go” while eating to see what happens if you stop early. The door examples are proposals. This demo makes no changes to the game.">每组例句只描述同一件事。选择“中途松手”看一次没有吃完的情况。门的开关仅示范设计，其他动作也没有接入新的游戏逻辑。</span></p>
+  <h3><span data-en="Check words and patterns">再看词和语法</span></h3>
+  <p><span data-en="Beginners (HSK 1–3) get short, slower lines. Intermediate learners (4–6) can hear more detail. The source combines advanced levels 7–9. Timing preview also checks length, repeated actions and pauses.">初级 HSK 1–3 优先用短句、慢速。中级 HSK 4–6 增加细节。高级 HSK 7–9 按资料合并。场景页可主动比较完整说法，节奏预演还会检查句长、重复动作和句间停顿。</span></p>
+  <p><span data-en="The number after a word is its HSK reference level for this use. In 一把剪刀, 把 counts a pair of shears. In 我把苹果吃完了, 把 introduces the object.">词后的数字表示这里使用的词义所对应的等级。语法按用法核对。“一把剪刀”的“把”是量词，“我把苹果吃完了”的“把”引出宾语。</span></p>
+  <p><span data-en="We treat 打开 as a single verb and place 我把门打开了 in level 4 for practice. 我把门关上了 uses a level 3 result complement. Sentence levels are teaching suggestions.">本页把“打开”按一个动词处理，保守地将“我把门打开了”放在 HSK 4 的练习中。“我把门关上了”练习的是 HSK 3 的结果补语。整句分级是编排建议。</span></p>
+  <h3><span data-en="Use the scene for context">画面能帮助理解新词</span></h3>
+  <p><span data-en="Use 木头 at both stages. Compare 我捡到了木头 with 我把木头捡起来了. Select 原木 or 橡木原木 to learn more specific names without changing the action.">初级和中级都可以说“木头”。对比“我捡到了木头”和“我把木头捡起来了”，看看同一个物品怎么用在不同句式里。需要辨认游戏里的具体名称时，再点“原木”或“橡木原木”。</span></p>
+  <p><span data-en="Try Food. 面包 (bread) is in HSK 1. Keep the same pattern and try 胡萝卜 (carrot) as an everyday word or 金苹果 (golden apple) as a game term. The category describes how we teach a word, not its HSK level.">试试“食物对照”。面包在 HSK 1 词表里。保留“我在吃”，换成日常扩展词“胡萝卜”或游戏场景词“金苹果”。这两类标签只说明用什么情境教这个词，不代表 HSK 等级。</span></p>
+  <p><span data-en="Reveal harder phrases if you want to see them. Mark familiar items to check again. Use ← and → to change actions and Esc to exit focus mode.">超出目标的说法可以手动查看。标记物品为已认识即可重新检查。按 ← → 切换动作，Esc 退出专注看图。</span></p>
+  <p><span data-en="Vocabulary and grammar from the local ">词汇与语法来自本地 </span><a href="https://github.com/krmanik/HSK-3.0-words-list/tree/main/New%20HSK%20(2025)" target="_blank" rel="noopener noreferrer">New HSK (2025)</a><span data-en=". Word list by Mani under ">。词表由 Mani 整理，采用 </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a><span data-en=". We selected entries and added segmentation and original examples.">。本页选取相关条目，重新分词并配上自编例句。</span></p>
+</dialog>
+<script>
+"use strict";
+const model = /*SCENES*/;
+const frames = /*FRAMES*/;
+/*POLICY*/
+const listening = createListening(model);
+const $ = id => document.getElementById(id);
+const chapters = model.chapters;
+const events = chapters.flatMap((c, i) => c.lines.map(e => ({...e, chapter:i})));
+const known = new Set(), saved = new Map(), flipped = new Set();
+const kinds = {auto:"动作确认", design:"设计示例", local:"单人世界", manual:"手动查看"};
+const kindNames = {auto:"Action", design:"Proposal", local:"Single-player", manual:"On demand"};
+const rulesEN = {
+  "1.30":"Verb-object phrases",
+  "1.12":"Counting with 个", "1.34":"Location with 里", "1.39":"Quantity before a noun",
+  "1.57":"Using a tool", "1.62":"Completed action 了", "1.63":"New situation 了",
+  "1.64":"In progress with 在 / 正在", "1.66":"In progress with 呢",
+  "2.16":"Right now with 正", "2.24":"For someone with 给", "2.48":"Result with 完",
+  "2.51":"Upwards with 起来", "2.72":"Ongoing state with 着", "2.73":"Ongoing action with 着",
+  "3.12":"Counting with 把", "3.57":"Result with 到 or 上", "3.58":"Result with 起 or 下",
+  "3.69":"把 + object + verb + complement", "4.56":"把 + object + verb + 了"
+};
+let englishUI=false;
+const ui=(cn,en)=>englishUI?en:cn;
+const uiLabels=[
+  ["#chapters","场景","Scenes"],["#levels","HSK 目标等级","Target HSK level"],
+  ["#phase","对比动作","Compare stages"],["#steps","场景中的动作","Actions in this scene"],
+  [".info","例句分级依据","Sentence details"],["#choices","同一动作的不同说法","Alternative phrasing"],
+  ["#nameChoices","比较物品名","Compare object names"],
+  ["#rate","预想的语速","Planned pace"],[".close","关闭","Close"],
+  ["#prev","上一个动作","Previous action"],["#next","下一个动作","Next action"],["#options","设置","Settings"]
+];
+function setLanguage(en) {
+  englishUI=en;
+  document.documentElement.lang=en?"en":"zh-CN";
+  document.title=ui("方块中文 · HSK 场景练习","Block Mandarin · HSK scene practice");
+  document.querySelectorAll("[data-en]").forEach(node=>{
+    node.dataset.cn ??= node.textContent;
+    node.textContent=ui(node.dataset.cn,node.dataset.en);
+  });
+  uiLabels.forEach(([selector,cn,en])=>document.querySelectorAll(selector).forEach(node=>{
+    node.setAttribute("aria-label",ui(cn,en));
+  }));
+  $("prev").title=ui("上一个动作 (←)","Previous action (←)");
+  $("next").title=ui("下一个动作 (→)","Next action (→)");
+  $("toggleView").title=ui("切换专注看图 (Esc 退出)","Focus mode (Esc to exit)");
+  $("uiLanguage").lang=ui("en","zh-CN");
+  $("uiLanguage").setAttribute("aria-label",ui("English interface","中文界面"));
+  put("uiLanguage",ui("EN","中文"));
+}
+const s = {
+  index:1, level:1, phase:"photo", choice:null, py:true, en:true,
+  allow:{everyday:true,game:true,visual:true,action:true}, strict:true, expanded:false, rate:null, focus:false, hint:false, known,
+  onlyResults:false, compact:false, density:"practice", gapMs:null, readingMs:null
+};
+const current = () => events[s.index];
+const clean = str => String(str).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const text = form => form.words.replaceAll(" ","");
+const ext = form => [...new Set(form.units.filter(t => !t.level).map(t => t.word))];
+const unknown = form => ext(form).filter(word => !known.has(word));
+const termFor = word => model.extensions[word]??model.listening.visualTerms[word];
+const category = word => termFor(word).category;
+const categoryNames = type => type==="everyday" ? ui("日常扩展","Everyday") : ui("游戏场景","Game");
+const blocked = form => unknown(form).filter(word=>!s.allow[category(word)]);
+const maxLevel = listening.formLevel;
+const fits = form => !listening.assess(form,s).reason;
+const put = (id, value) => { $(id).textContent = value; };
+const pressed = (el, active) => el.setAttribute("aria-pressed", String(active));
+const pad = num => String(num).padStart(2,"0");
+const mark = (el, html) => { if(el.innerHTML!==html) el.innerHTML=html; };
+function make(label, active, onClick) {
+  const b=document.createElement("button");
+  b.innerHTML=label;
+  if(active!==null) pressed(b,active);
+  b.addEventListener("click",onClick);
+  return b;
+}
+function buttons(id, elements) {
+  const parent=$(id);
+  const old=Array.from(parent.children).indexOf(document.activeElement);
+  parent.replaceChildren(...elements);
+  if(old>=0 && elements[old]) elements[old].focus({preventScroll:true});
+}
+function label(form, ruby, english, isWord=false) {
+  const py=form.pinyin.split(" ");
+  const zh=text(form);
+  return '<div class="sentence" lang="zh-CN" aria-label="'+clean(zh)+(isWord?"":"。")+'">'+
+    [...zh].map((c,i)=>'<span class="glyph" aria-hidden="true">'+
+    (ruby?'<i lang="zh-Latn">'+clean(py[i])+'</i>':'')+clean(c)+'</span>').join("")+'</div>'+
+    (english?'<div class="translation" lang="en">'+clean(form.english)+'</div>':'');
+}
+function recommended() {
+  const forms=current().forms;
+  const choice=listening.studyChoice(current(),s);
+  if(choice.form)return choice.form;
+  const easiest=[...forms].sort((a,b)=>maxLevel(a)-maxLevel(b)||unknown(a).length-unknown(b).length);
+  return easiest[0];
+}
+const selected = () => s.choice ?? recommended();
+function keyword(e,form){
+  if(!form.noun || text(form).includes(e.keyword.words))return e.keyword;
+  if(e.keyword.words==="捡起")return {words:"捡到",pinyin:"jiǎn dào",english:"to pick up"};
+  return {words:form.noun,...model.listening.visualTerms[form.noun]};
+}
+function resetChoice() {
+  s.choice=null; s.expanded=false; s.hint=false;
+}
+function revealCaption(){
+  const caption=$("caption");
+  if(caption.hidden)return;
+  const bounds=caption.getBoundingClientRect();
+  if(bounds.top<0 || bounds.bottom>innerHeight)caption.parentElement.scrollIntoView({block:"start"});
+}
+function jump(index,practiceForm=null) {
+  if(s.phase==="cancel" && events[index]?.fact==="FINISH_EATING") index++;
+  if(index<0||index>=events.length) return;
+  const previous=current(), next=events[index];
+  // Keep the learner's preferred pattern, never transfer a manual reveal.
+  const pattern=form=>form.words.split(" ").slice(0,-1).join(" ");
+  const carry=previous.item && next.item && s.choice!==null && fits(selected());
+  const match=carry ? next.forms.findIndex(f=>fits(f) && pattern(f)===pattern(selected())) : -1;
+  s.index=index; s.phase="photo"; resetChoice();
+  if(practiceForm) s.choice=practiceForm;
+  else if(match>=0) s.choice=next.forms[match];
+  render();
+  if(practiceForm)revealCaption();
+}
+function chooseLevel(level) {
+  s.level=level; resetChoice(); render();
+}
+function setPhase(phase) {
+  s.phase=phase; s.hint=false; render();
+}
+function selectForm(form) {
+  s.choice=form; s.phase="photo"; s.hint=false; render(); revealCaption();
+}
+function reason(form) {
+  const reasons=[];
+  if(listening.assess(form,s).reason==="manual")return ui("这句供手动对照物品名称","This sentence is available for comparing object names");
+  const high = form.units.filter(u=>u.level && listening.rank(u.level)>s.level).map(u=>u.word);
+  if(high.length) reasons.push([...new Set(high)].join("、")+
+    (fits(form)?ui(" 结合画面提前练习"," introduced early in context"):ui(" 超出目标词表"," above your target")));
+  if(form.grammarMax>s.level) reasons.push(ui("句式涉及 HSK ","grammar at HSK ")+listening.display(form.grammarMax));
+  if(unknown(form).length>1) reasons.push(ui("同时出现两个表外新词","two new words outside the HSK list"));
+  for(const type of new Set(blocked(form).map(category))){
+    const name=categoryNames(type);
+    reasons.push(ui("已关闭“"+name+"”新词",name+" words are turned off"));
+  }
+  if(!reasons.length && !fits(form))reasons.push(ui("这个名称留到后面练习","This name is introduced later"));
+  return reasons.join(ui("，",", "));
+}
+function highlight(form) {
+  let phrase=clean(text(form));
+  for (const piece of form.focus.split("…")) {
+    phrase=phrase.replace(piece,"<b>"+clean(piece)+"</b>");
+  }
+  return phrase+"。";
+}
+function renderNav(e) {
+  const chapter=chapters[e.chapter];
+  [...$("chapters").children].forEach((item,i)=>{
+    pressed(item,i===e.chapter);
+    item.querySelector("span").textContent=ui(chapters[i].zh,chapters[i].shortTitle);
+  });
+  const band=listening.profile(s.level);
+  put("bandLabel",ui(band.zh,band.en));
+  const speed=listening.rateFor(s);
+  put("paceSummary",ui("每秒 "+speed+" 个音节 · 最多 "+band.maxSyllables+" 个音节",
+      speed+" syllables/s · "+band.maxSyllables+" per line"));
+  [...$("levels").children].forEach((item,i)=>pressed(item,i+1===s.level));
+  buttons("steps",chapter.lines.map((line,i)=>make("<span>"+pad(i+1)+"</span>"+clean(ui(line.name,line.title)),
+    line.photo===e.photo,()=>jump(events.findIndex(x=>x.photo===line.photo)))));
+  Array.from($("steps").children).forEach((el,i)=>{
+    el.disabled=s.phase==="cancel" && chapter.lines[i].fact==="FINISH_EATING";
+  });
+  $("prev").disabled=!s.index;
+  $("next").disabled=s.index===events.length-1;
+  const stages=[];
+  if(e.before) stages.push(make(ui("动作前","Before"),s.phase==="before",()=>setPhase("before")));
+  if(e.before || e.cancel) stages.push(make(e.cancel?ui("进食中","Eating"):ui("当前","Now"),s.phase==="photo",()=>setPhase("photo")));
+  if(e.cancel) stages.push(make(ui("中途松手","Let go"),s.phase==="cancel",()=>setPhase("cancel")));
+  buttons("phase",stages);
+  $("hint").disabled=s.phase!=="photo";
+  pressed($("hint"),s.hint);
+  put("hint",s.hint?ui("收起词语","Hide word"):ui("看词","Key word"));
+  put("position",ui(chapter.zh,chapter.en)+"　"+pad(s.index+1)+" / "+events.length);
+  pressed($("pinyin"),s.py);
+  pressed($("english"),s.en);
+  pressed($("toggleView"),s.focus);
+  $("toggleView").querySelector("span").textContent=s.focus?ui("退出专注","Exit focus"):ui("专注看图","Focus");
+  $("toggleView").setAttribute("aria-label",s.focus?ui("退出专注看图","Exit focus"):ui("切换专注看图","Focus mode"));
+  document.body.classList.toggle("focus",s.focus);
+}
+function renderLanguage(e, form, visible) {
+  const vocabulary=ext(form);
+  if(form.visual && form.units.some(u=>u.word===form.visual && listening.rank(u.level)>s.level)){
+    vocabulary.push(form.visual);
+  }
+  put("wordMax",ui("已匹配词最高 HSK ","Matched up to HSK ")+form.wordMax);
+  put("grammarMax",ui("最高 HSK ","Up to HSK ")+listening.display(form.grammarMax));
+  const tags=form.units.map(({word,level,id})=>{
+    const tag=document.createElement("span");
+    tag.className="token"+(level?"":" ex "+category(word));
+    tag.title=level?ui("词号 ","Word #")+id+" · HSK "+level:ui("未匹配独立词条","No separate entry in the list");
+    tag.innerHTML=clean(word)+'<em class="'+(level && listening.rank(level)>s.level?"high":"")+'">'+(level || categoryNames(category(word)))+'</em>';
+    return tag;
+  });
+  $("tokens").replaceChildren(...tags);
+  const terms=vocabulary.map(word=>{
+    const row=document.createElement("div");
+    row.className="term "+category(word);
+    row.innerHTML="<span><b>"+clean(word)+"</b> "+(s.en?clean(termFor(word).english):"")+"</span>";
+    const b=make(known.has(word)?ui("已认识 ✓","Known ✓"):ui("我认识","I know it"),known.has(word),()=>{
+      if(known.has(word)) known.delete(word); else known.add(word);
+      if(s.choice!==null && !fits(form)) resetChoice();
+      render();
+    });
+    b.className="border"; b.setAttribute("aria-label",ui("我认识","I know ")+word);
+    row.append(b); return row;
+  });
+  $("terms").replaceChildren(...terms);
+  $("terms").hidden=!terms.length;
+  $("patterns").innerHTML=form.grammar.map(ref=>{
+    const g=model.grammar[ref];
+    const results={"3.57":["到","上"],"3.58":["起","下"]};
+    const result=results[ref]?.find(word=>form.words.split(" ").includes(word));
+    const name=result?ui((ref==="3.57"?"结果补语":"动作的结果")+"「"+result+"」","Result with "+result):ui(g.label,rulesEN[ref]||g.label);
+    return '<div class="rule" title="'+ui("本地语法索引 ","Local grammar index ")+clean(ref)+'"><span>'+clean(name)+
+      '</span><small class="'+(g.level>s.level?"warn":"")+'">HSK '+listening.display(g.level)+'</small></div>';
+  }).join("");
+  const note=reason(form);
+  put("reason",note?ui(note+"。"+(!visible?"可手动查看。":""),note[0].toUpperCase()+note.slice(1)+"."):"");
+  $("reason").hidden=!note;
+  const choices=[];
+  let hidden=0;
+  const lesson=listening.lessonFor(e.photo);
+  const names=listening.namesFor(e.photo,form);
+  const showNames=names.length>1 && (visible || s.expanded || !s.strict || fits(lesson));
+  $("nameGroup").hidden=!showNames;
+  buttons("nameChoices",showNames?names.map(f=>{
+    const original=f.words===f.sourceWords && e.forms.find(g=>g.words===f.words);
+    return make(clean(f.noun),visible && text(form)===text(f),()=>selectForm(original||f));
+  }):[]);
+  // Keep graded teaching lines outside the equivalent paraphrase library.
+  const graded=form.noun?form:lesson;
+  const includeGraded=graded && !e.forms.some(f=>f.words===graded.words && fits(f));
+  const candidates=includeGraded?[graded,...e.forms.filter(f=>f.words!==graded.words)]:e.forms;
+  candidates.forEach(f=>{
+    const allowed=fits(f);
+    if(!allowed && s.strict && !s.expanded && !(visible && f===form)){hidden++;return;}
+    const terms=ext(f);
+    const note=terms.length===1 ? categoryNames(category(terms[0])) : ui("扩展","Extra");
+    const tag=!allowed?ui("手动","Manual"):f.action?ui("看图练习","In context"):
+      "HSK "+listening.display(maxLevel(f))+(terms.length?" + "+note:"");
+    const body='<span>'+highlight(f)+'</span><span class="mark '+(allowed?'':'locked')+'">'+tag+'</span>';
+    choices.push(make(body,f.words===form.words && visible,()=>selectForm(f)));
+  });
+  if(hidden){
+    const show=make(choices.length?ui("对比其他说法 · ","More phrases · ")+hidden:ui("手动查看例句","Reveal the example"),null,()=>{
+      s.expanded=true; s.hint=false;
+      if(!visible) s.choice=recommended();
+      render();
+    });
+    show.className="border";
+    choices.push(show);
+  }
+  buttons("choices",choices);
+}
+function render() {
+  const e=current(), form=selected(), active=s.phase==="photo";
+  const canShow=fits(form), visible=active && !s.hint && (canShow || s.choice!==null);
+  const cancel=s.phase==="cancel";
+  renderNav(e);
+  const pic=e[s.phase];
+  if($("scene").dataset.name!==pic) {
+    $("scene").src=frames[pic]; $("scene").dataset.name=pic;
+  }
+  const cue=cancel?ui("玩家中途松手，手中还有苹果。没有进食完成事件，不出现“吃完了”。","The player let go early and still holds the apple. There is no completion sentence."):
+    active?e.cue[Number(englishUI)]:ui("这是动作发生前的画面。先看物品或状态，再切回当前画面对比。","This is the earlier scene. Compare it with the current picture.");
+  $("scene").alt=cue;
+  put("kind",cancel?ui("进食中断","Interrupted"):active?ui(kinds[e.kind],kindNames[e.kind]):ui("动作之前","Before"));
+  put("cue",cue);
+  $("caption").hidden=!(s.hint||visible);
+  $("caption").classList.toggle("key",s.hint);
+  mark($("caption"),s.hint?label(keyword(e,form),s.py,s.en,true):visible?label(form,s.py,s.en):"");
+  $("pinyin").disabled=$("english").disabled=$("caption").hidden;
+  put("eventName",cancel?ui("中途松手","Let go early"):active?ui(e.name,e.title):ui("动作还没发生","Before the action"));
+  put("status",active?(canShow?(e.kind==="manual"?ui("按需查看","On demand"):ui("适合当前目标","In range")):(visible?ui("手动查看","Revealed"):ui("暂不显示","On hold"))):ui("保持安静","Quiet"));
+  $("status").classList.toggle("warn",!canShow&&active);
+  const desc=active?(!canShow?(visible?"这句只供对照，不会自动出现。":"先看画面。下面是候选句的用词和句式。"):
+    (unknown(form).length?"本句含一个表外新词。":"点选同一画面的不同说法。")):
+    cancel?"没有完成进食，这里也没有可收藏的结果句。":"切回当前画面后，才能查看这次动作的例句。";
+  const enDesc=active?(!canShow?(visible?"Shown for comparison only.":"Try Key word, or reveal the phrase below."):
+    (unknown(form).length?"One word outside HSK. Mark it as known if you recognize it.":"Choose a phrase for the same event.")):
+    cancel?"The apple was not finished. There is no result card to save.":"Switch back to the action to see its phrases.";
+  if(active && canShow && form.action)put("status",ui("看图练习","In context"));
+  if(s.hint) put("status",ui("手动看词","Key word"));
+  put("statusText",s.hint?ui("这是单独的词语提示。选择下面的说法查看完整句子。","This is a word hint. Choose a full phrase below."):ui(desc,enDesc));
+  if(visible && canShow && form.words===listening.lessonFor(e.photo)?.intermediate){
+    if(e.fact==="PICKUP")put("statusText",ui("“把”后面是捡起来的东西。","The object you picked up comes after 把."));
+    if(e.fact==="CHOPPING")put("statusText",ui("用什么？用斧头。砍什么？砍木头。","用 introduces the tool. 砍 is followed by what you chop."));
+    if(e.fact==="OPEN" || e.fact==="DOOR_OPEN")put("statusText",ui("打开什么，就把什么放在“把”后面。","Put what you opened right after 把."));
+    if(e.fact==="DOOR_CLOSE")put("statusText",ui("同一扇门，可以打开，也可以关上。","The same door can be opened or closed."));
+  }
+  const links=visible?listening.practiceLinks(e,form,s):{};
+  $("practiceLinks").hidden=!links.object && !links.action;
+  for(const [id,pair,title] of [
+    ["pairedPractice",links.object,ui("同一句式","Same pattern")],
+    ["oppositePractice",links.action,ui("换个动作","Change action")]
+  ]){
+    $(id).hidden=!pair;
+    $(id).onclick=null;
+    if(!pair)continue;
+    put(id,title+" · "+ui(pair.event.name,pair.event.title)+" →");
+    $(id).onclick=()=>jump(events.findIndex(x=>x.photo===pair.event.photo),pair.form);
+  }
+  for(const key of ["nameGroup","choices","wordsPart","grammarPart"]) $(key).hidden=!active;
+  $("emptyHint").hidden=active;
+  if(active) renderLanguage(e,form,visible);
+  $("save").hidden=!visible;
+  const isSaved=saved.has(text(form));
+  pressed($("save"),isSaved);
+  $("save").querySelector("span").textContent=isSaved?ui("已收藏 · 点击取消","Saved · Click to remove"):ui("收藏到 Anki 预览","Save to Anki preview");
+  put("count",saved.size);
+}
+function renderCards() {
+  const cards=$("cards");
+  cards.replaceChildren();
+  if(!saved.size){
+    const p=document.createElement("p");p.textContent=ui("还没收藏句子。选好一句，再点“收藏到 Anki 预览”。","Choose a phrase and select Save to Anki preview to try it here.");
+    cards.append(p);
+  }
+  for(const [key,{event,form}] of saved) {
+    const card=document.createElement("article");
+    card.className="card";
+    const back=flipped.has(key);
+    card.innerHTML='<div class="row between small"><span>'+clean(ui(event.name,event.title))+'</span><span>'+(back?ui("背面","Back"):ui("正面","Front"))+'</span></div>'+
+      '<div class="face">'+label(form,back,back)+'</div>';
+    const exact=listening.lessonFor(event.photo)?.exact;
+    if(back && exact){
+      const source=document.createElement("small");
+      source.className="sourceName";
+      source.textContent=ui("游戏原名","Game name")+" · "+exact.noun+" · "+termFor(exact.noun).english;
+      const id=document.createElement("code");
+      id.textContent=event.subject;
+      source.append(id);
+      card.append(source);
+    }
+    const controls=document.createElement("div");
+    controls.className="row between";
+    controls.append(make(ui("移除","Remove"),null,()=>{
+      saved.delete(key); flipped.delete(key); renderCards(); render();
+    }));
+    const flip=make(back?ui("查看正面","Show front"):ui("翻面","Flip"),null,()=>{
+      if(back) flipped.delete(key); else flipped.add(key);
+      renderCards();
+    });
+    flip.className="border";controls.append(flip);card.append(controls);cards.append(card);
+  }
+}
+function timing() {
+  const speed=listening.rateFor(s);
+  const setRate=i=>{s.rate=i;timing();render()};
+  buttons("rate",[make(ui("跟随等级","Auto"),s.rate===null,()=>setRate(null)),
+    ...listening.bands.map((b,i)=>make(ui(b.pace,b.paceEnglish),i===s.rate,()=>setRate(i)))]);
+  const form=$("caption").hidden?events[1].forms[0]:s.hint?keyword(current(),selected()):selected();
+  const length=form.pinyin.split(" ").length;
+  put("exampleTime","“"+text(form)+"” · "+length+ui(" 个音节，预计 ",length===1?" syllable, about ":" syllables, about ")+(length/speed).toFixed(1)+ui(" 秒"," s"));
+}
+buttons("chapters",chapters.map(chapter=>{
+  const photo=chapter.startAt || chapter.lines[0].photo;
+  const item=make('<img alt=""><span>'+clean(chapter.zh)+'</span>',false,()=>{
+    jump(events.findIndex(e=>e.photo===photo));
+  });
+  item.querySelector("img").src=frames[photo];
+  return item;
+}));
+buttons("levels",listening.levels.map((_,i)=>{
+  const n=listening.display(i+1);
+  const b=make(n,false,()=>chooseLevel(i+1));b.setAttribute("aria-label","HSK "+n);return b;
+}));
+$("prev").onclick=()=>jump(s.index-1);
+$("next").onclick=()=>jump(s.index+1);
+$("uiLanguage").onclick=()=>{setLanguage(!englishUI);render();};
+$("hint").onclick=()=>{s.hint=!s.hint;render();};
+$("pinyin").onclick=()=>{s.py=!s.py; render();};
+$("english").onclick=()=>{s.en=!s.en; render();};
+$("toggleView").onclick=()=>{s.focus=!s.focus;render();};
+$("resume").onclick=()=>setPhase("photo");
+$("save").onclick=()=>{
+  if($("caption").hidden||s.hint) return;
+  const form=selected(), key=text(form);
+  if(saved.has(key)){saved.delete(key);flipped.delete(key);}
+  else saved.set(key,{event:current(),form});
+  render();
+};
+$("options").onclick=()=>{
+  for(const type of Object.keys(s.allow)) $(type).checked=s.allow[type];
+  $("pausePreview").checked=s.strict;
+  timing(); $("settingsDialog").showModal();
+};
+for(const type of Object.keys(s.allow)){
+  $(type).onchange=()=>{s.allow[type]=$(type).checked;resetChoice();render();timing();};
+}
+$("pausePreview").onchange=()=>{s.strict=$("pausePreview").checked;resetChoice();render();timing();};
+$("collection").onclick=()=>{renderCards();$("saved").showModal();};
+$("explain").onclick=()=>$("guide").showModal();
+document.querySelectorAll("dialog .close").forEach(button=>button.onclick=()=>button.closest("dialog").close());
+document.addEventListener("keydown",ev=>{
+  if(ev.altKey||ev.ctrlKey||ev.metaKey||document.querySelector("dialog[open]")) return;
+  if(ev.key==="Escape" && s.focus){s.focus=false;render();return;}
+  if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){
+    ev.preventDefault();jump(s.index+(ev.key==="ArrowLeft"?-1:1));
+  }
+});
+/*PLAYER*/
+function openScene() {
+  const [,photo,level,scenario,mode,density]=location.hash.match(/^#([a-z-]+)\/([1-6]|7-9)(?:\/([a-z-]+))?(?:\/(compact|results))?(?:\/(immersive|manual))?$/)||[];
+  if(photo==="pace"){
+    setPaceMode(mode);
+    s.density=density||"practice";
+    s.gapMs=s.readingMs=null;
+    chooseLevel(listening.rank(level));
+    listeningView.trace=Math.max(0,availableTraces.findIndex(trace=>trace.id===scenario));
+    openListening();
+    return;
+  }
+  // A scene link in this tab must also leave a running or focused preview.
+  if($("listeningLab").open){
+    pausePace();
+    $("listeningLab").close();
+  }
+  const index=events.findIndex(e=>e.photo===photo);
+  if(index>=0){s.level=listening.rank(level); jump(index);}
+  else render();
+}
+window.addEventListener("hashchange",openScene);
+setLanguage(new URLSearchParams(location.search).get("lang")==="en");
+openScene();
+</script>
+</body>
+</html>
