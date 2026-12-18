@@ -1,12 +1,16 @@
-# Mandarin Immersion
+<a id="mandarin-immersion"></a>
+
+# Mandarin Immersion – Learn Chinese Through Minecraft
 
 <img src="src/main/resources/assets/comprehensible-input/icon.png" align="right" width="88" height="88" alt="Mandarin Immersion, an orange speech bubble with the character 中">
 
 By **Chocolate Chinese Gaming** · [Support on Patreon](https://patreon.com/ChocolateChineseGaming?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink) · [Watch on YouTube](https://www.youtube.com/@ChocolateChineseCI)
 
-## Learn Chinese with Minecraft · HSK 1–6
+<a id="learn-chinese-with-minecraft--hsk-16"></a>
 
-You know what you're doing in Minecraft. Now hear how to say it in Mandarin. This client-side Fabric mod pairs short spoken sentences with what you see and do, so you can keep playing without stopping for quizzes.
+## Beginner (HSK 1–3) and Intermediate (HSK 4–6)
+
+Hear your actions in Mandarin as you mine, craft and build. This client-side Fabric mod for Minecraft Java Edition includes offline audio and lets you turn pinyin and English translations on or off separately. Start with shorter, slower sentences or switch to Intermediate for more detail.
 
 [Download and install](#install) · [CurseForge App](#curseforge-app) · [Modrinth App](#modrinth-app)
 
@@ -32,6 +36,23 @@ You know what you're doing in Minecraft. Now hear how to say it in Mandarin. Thi
 **Minecraft Java Edition 26.4 · Fabric · Client-side**
 
 The [Serena build](#offline-mandarin-with-serena) includes 6,794 offline recordings. Try **K → Level → Play example** in a world. Anki is optional.
+
+## What can I learn in survival?
+
+Raise a shield in Beginner mode and listen for **我举着盾牌。** (“I’m holding up my shield.”) If it blocks damage in singleplayer, you can hear **盾牌挡住了伤害。** (“My shield blocked damage.”)
+
+- **Mining and crafting.** Mine coal or iron ore, craft a stone pickaxe and place oak planks.
+- **Farming and animals.** Plant wheat seeds, feed a cow or cast a line and catch a fish.
+- **Storage and smelting.** Move logs into and out of a chest, fuel a furnace and collect an iron ingot.
+- **Water and travel.** Fill a bucket, pour out the water, swim, dive or paddle a boat.
+- **Combat and equipment.** Put on armor, swing a sword at a zombie or raise a shield.
+- **Doors and devices.** Open and close a wooden door, press a button, pull a lever or ring a village bell.
+
+**In singleplayer**, take the finished item from the crafting grid to trigger the crafting line. A recipe preview stays quiet. Listen for **我敲响了钟。** (“I rang the bell.”) when you ring a village bell yourself. A villager ringing it won’t trigger that line.
+
+Tap **J** to check the time, weather, health and hunger.
+
+**The built-in dictionary covers 1,686 items, 1,311 blocks and 163 entity types.** An oak log has an entry as a block and another as an item. Entries can share a Chinese name. Some actions need singleplayer, and some combinations have captions only.
 
 ## Install
 
