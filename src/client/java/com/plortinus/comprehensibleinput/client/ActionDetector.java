@@ -97,7 +97,7 @@ final class ActionDetector {
 				var probe = player.getEyePosition().add(0, .3, 0);
 				var pos = net.minecraft.core.BlockPos.containing(probe);
 				var fluid = client.level.getFluidState(pos);
-				if (fluid.is(net.minecraft.tags.FluidTags.WATER)
+				if (fluid.is(net.minecraft.world.level.material.Fluids.WATER)
 						&& probe.y < pos.getY() + fluid.getHeight(client.level, pos)) return DIVE;
 			}
 			if (swimming) return SWIM;
@@ -116,7 +116,13 @@ final class ActionDetector {
 		if (!client.options.keyAttack.isDown() || !client.gameMode.isDestroying()
 				|| !(client.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
 				|| !((DestroyTargetAccessor) client.gameMode).comprehensibleInput$sameDestroyTarget(hit.getBlockPos())) return null;
-		return client.level.getBlockState(hit.getBlockPos());
+		var state = client.level.getBlockState(hit.getBlockPos());
+		// A survival click can move the egg while the client still predicts breaking it.
+		// Ignore that prediction. Looking at or placing the egg is still a valid event.
+		if (state.is(Blocks.DRAGON_EGG)) return null;
+		// A stale target can be replaced at the same coordinates. Instant plants never
+		// have a sustained breaking phase. Only the server's removal event knows their age.
+		return state.isAir() || state.getDestroyProgress(client.player, client.level, hit.getBlockPos()) >= 1 ? null : state;
 	}
 
 	static Action breaking(BlockState state, ItemStack tool) {

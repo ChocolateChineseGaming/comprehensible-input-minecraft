@@ -1,12 +1,13 @@
 package com.plortinus.comprehensibleinput.client.mixin;
 
-import com.plortinus.comprehensibleinput.Action;
+import com.plortinus.comprehensibleinput.client.MenuTransactions;
 import com.plortinus.comprehensibleinput.client.ObjectEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RepairItemRecipe;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Shadow;
@@ -33,7 +34,11 @@ abstract class CraftMixin {
 		ItemStack result = quickResult.isEmpty() ? stack : quickResult;
 		quickResult = ItemStack.EMPTY;
 		if (player instanceof ServerPlayer serverPlayer && !result.isEmpty()) {
-			ObjectEvents.confirmed(serverPlayer, ObjectEvents.crafted(result, craftSlots));
+			// The output slot also returns repaired equipment. Check the actual
+			// grid before onTake consumes it, including on shift-click.
+			if (result.isDamageableItem() && RepairItemRecipe.INSTANCE.matches(craftSlots.asCraftInput(), player.level()))
+				return;
+			MenuTransactions.crafted(serverPlayer, ObjectEvents.crafted(result, craftSlots));
 		}
 	}
 }

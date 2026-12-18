@@ -1,4 +1,12 @@
 {
+  "place_cushion": [
+    ["我放下了{object}。", "Wǒ fàng xià le", "I put down {object}."],
+    ["我把{object}放下了。", "Wǒ bǎ", "I put down {object}.", "fàng xià le"]
+  ],
+  "release_fish": [
+    ["我放出了{object}。", "Wǒ fàng chū le", "I let {object} out."],
+    ["我把{object}放出来了。", "Wǒ bǎ", "I let {object} out.", "fàng chū lái le"]
+  ],
   "tame": [
     ["我驯服了{object}。", "Wǒ xùn fú le", "I tamed {object}."],
     ["我把{object}驯服了。", "Wǒ bǎ", "I tamed {object}.", "xùn fú le"]
@@ -38,6 +46,10 @@
   "finish_remove": [
     ["我拆掉了{object}。", "Wǒ chāi diào le", "I removed {object}."],
     ["我把{object}拆下来了。", "Wǒ bǎ", "I removed {object}.", "chāi xià lái le"]
+  ],
+  "knock_off": [
+    ["我敲掉了{object}。", "Wǒ qiāo diào le", "I knocked off {object}."],
+    ["我把{object}敲掉了。", "Wǒ bǎ", "I knocked off {object}.", "qiāo diào le"]
   ],
   "put_hopper": [
     ["我放进了{object}。", "Wǒ fàng jìn le", "I put {object} in."],
@@ -88,8 +100,7 @@
     ["我合成了{object}。","Wǒ hé chéng le","I crafted {object}."]
   ],
   "drop": [
-    ["我扔出了{object}。","Wǒ rēng chū le","I dropped {object}."],
-    ["我丢下了{object}。","Wǒ diū xià le","I dropped {object}."]
+    ["我把东西扔出去了。","Wǒ bǎ dōng xi rēng chū qu le","I dropped something."]
   ],
   "open": [
     ["我打开了{object}。","Wǒ dǎ kāi le","I opened {object}."],

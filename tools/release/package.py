@@ -24,7 +24,7 @@ def restore(jar: Path) -> None:
         for block in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(block)
         if digest.hexdigest() != expected:
-            raise SystemExit("SHA-256 mismatch. Choose the official Serena.7 mod JAR from this release.")
+            raise SystemExit("SHA-256 mismatch. Choose the official Serena.9 mod JAR from this release.")
         source.seek(0)
         output.mkdir(parents=True, exist_ok=True)
         if target.is_symlink() or (target.exists() and not target.is_dir()):
@@ -43,7 +43,7 @@ def restore(jar: Path) -> None:
                     with archive.open(item) as src, (assets / name).open("xb") as dst:
                         shutil.copyfileobj(src, dst)
                     restored.add(name)
-            if not INDEXES.issubset(restored) or len(restored - INDEXES) != 6794:
+            if not INDEXES.issubset(restored) or len(restored - INDEXES) != 8778:
                 raise SystemExit("Incomplete Mandarin audio resources.")
             shutil.copyfile(PROJECT / "docs/learning/object-levels.json", assets / "language/object-levels.json")
             shutil.copyfile(HERE / "NOTICE-serena.txt", staging / "NOTICE.txt")
@@ -56,11 +56,11 @@ def restore(jar: Path) -> None:
                 if previous.is_dir():
                     previous.rename(target)
                 raise
-    print("Verified the mod JAR and restored 6,794 Serena recordings. Run the Gradle build next.")
+    print("Verified the mod JAR and restored 8,778 Serena recordings. Run the Gradle build next.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["restore"])
-    parser.add_argument("--jar", required=True, type=Path, help="Official Mandarin Immersion Serena.7 mod JAR")
+    parser.add_argument("--jar", required=True, type=Path, help="Official Mandarin Immersion Serena.9 mod JAR")
     restore(parser.parse_args().jar)

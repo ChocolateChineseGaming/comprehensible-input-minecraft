@@ -15,10 +15,10 @@ public final class UtilityBlocksGameTest implements FabricClientGameTest {
 				game.held("water_bucket");
 				game.open("cauldron");
 				context.waitFor(c -> c.player.getMainHandItem().is(Items.BUCKET));
-				game.expect(FILL_CAULDRON, "我往锅里加了东西。");
+				game.expect(FILL_CAULDRON, "我把锅装满了。");
 				game.held("leather_chestplate[dyed_color=16711680]");
 				game.useBlock(Direction.UP);
-				game.expect(WASH_ARMOR, "我洗了盔甲。");
+				game.expect(WASH_ARMOR, "我洗掉了染料。");
 				long washed = game.count(WASH_ARMOR);
 				game.useBlock(Direction.UP);
 				context.waitTicks(5);
@@ -29,9 +29,9 @@ public final class UtilityBlocksGameTest implements FabricClientGameTest {
 				game.use();
 				context.waitFor(c -> c.player.getMainHandItem().is(Items.POWDER_SNOW_BUCKET));
 				game.expect(SCOOP_SNOW, "我装了一桶雪。");
-				game.held("poppy");
+				game.held("cactus");
 				game.open("flower_pot");
-				game.expect(POT_FLOWER, "我种了盆栽。");
+				game.expect(POT_FLOWER, "花盆里有东西了。");
 				game.held("music_disc_cat");
 				game.open("jukebox");
 				game.expect(START_RECORD, "我放了唱片。");

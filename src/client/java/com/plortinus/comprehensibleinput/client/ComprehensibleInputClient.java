@@ -123,7 +123,7 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 		PlayerBlockBreakEvents.AFTER.register((world, player, pos, before, blockEntity) -> {
 			if (player instanceof ServerPlayer server && !player.isCreative() && !player.isSpectator()
 					&& !world.getBlockState(pos).is(before.getBlock())) {
-				ObjectEvents.removedBlock(server, before, () -> learning.level() == LearningLevel.BEGINNER);
+				ObjectEvents.removedBlock(server, before, learning::level);
 			}
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
@@ -255,14 +255,14 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 				var result = ObjectEvents.takeMenu();
 				boolean hasResult = vocabulary.supports(result);
 				processFacts(hasResult, true);
-				if (hasResult) {
+				if (hasResult && !quietRepeatedDrop(result)) {
 					menus.opened(result);
 					announceEvent(result, false);
 				}
 				switchIfReady(null, null);
 			} else {
 				if (client.gui.screen() instanceof InBedChatScreen) rememberFacts();
-				else ObjectEvents.takeFacts();
+				else ObjectEvents.clearFacts();
 				if (replacement != null && !(client.gui.screen() instanceof InBedChatScreen
 						&& replacement.card().sentence().action().sleeping())) replacement = null;
 				if (replacement != null) {
@@ -308,7 +308,7 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 			else announceEvent(closedStorage, false);
 		}
 		if (vehicleChange != null) {
-			var line = LearnerNarration.vehicleChange(vehicleChange);
+			var line = LearnerNarration.vehicleChange(vehicleChange, learning.level());
 			announce(line, new Observation(line, null), false);
 			events.forEach(this::quietEvent);
 			if (armor != null) quietEvent(armor);
@@ -325,7 +325,9 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 		updateHotbar(client, outcome || !events.isEmpty());
 		boolean instant = outcome;
 		for (var event : events) {
-			if (event.action().finishedBlock() && alreadyDescribed(event)) {
+			// Check before a direct action can cancel a pending sentence.
+			if (quietRepeatedDrop(event)) continue;
+			if ((event.action().finishedBlock() || event.action() == Action.PICK_FLOWER) && alreadyDescribed(event)) {
 				// The same swing need not be read twice. Its actual outcome remains in History.
 				quietEvent(event);
 				continue;
@@ -335,7 +337,8 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 			// on the event alone could lose that last close even though it never played.
 			boolean direct = NarrationScheduler.direct(event.action());
 			if (direct) replacement = null;
-			if (!session.instant(event, follow) && !(direct && reading && learning.pace().adaptsToActions(learning.level()))) {
+			if (event.action() != Action.DROP && !session.instant(event, follow)
+					&& !(direct && reading && learning.pace().adaptsToActions(learning.level()))) {
 				quietEvent(event);
 				continue;
 			}
@@ -378,31 +381,32 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 	}
 
 	private void rememberFacts() {
-		for (Action action : ObjectEvents.takeFacts()) {
-			quietObservation(new Observation(LearnerNarration.fact(action, learning.level()), null));
-		}
+		ObjectEvents.takeFacts(this::quietEvent).forEach((action, source) ->
+				quietObservation(new Observation(LearnerNarration.fact(action, learning.level(), source), source)));
 	}
 
 	// Resolve simultaneous outcomes once per tick. The strongest direct observation wins,
 	// e.g. a fish over a reel, a trade over opening the window, a result over a closing key.
 	private boolean processFacts(boolean other, boolean menu) {
-		var facts = ObjectEvents.takeFacts();
+		var facts = ObjectEvents.takeFacts(this::quietEvent);
 		Action selected = null;
 		int priority = 0;
-		for (Action action : facts) {
+		for (Action action : facts.keySet()) {
 			menus.observed(action);
 			if (menu && !action.inMenu()) continue;
 			int rank = action.incidental() ? 1 : action.opening() ? 2 : 3;
 			if (action == Action.CATCH_FISH || action == Action.TRADE) rank = 4;
-			if (action == Action.GAIN_XP && facts.contains(Action.GAIN_LEVEL)) continue;
+			if (action == Action.SPEAR_HIT) rank = 5;
+			if (action == Action.GAIN_XP && facts.containsKey(Action.GAIN_LEVEL)) continue;
 			if (rank >= priority && (!other || rank > 2) && (rank > 1 || replacement == null)) {
 				selected = action;
 				priority = rank;
 			}
 		}
-		for (Action action : facts) {
-			var line = LearnerNarration.fact(action, learning.level());
-			var observation = new Observation(line, null);
+		for (var entry : facts.entrySet()) {
+			Action action = entry.getKey();
+			var line = LearnerNarration.fact(action, learning.level(), entry.getValue());
+			var observation = new Observation(line, entry.getValue());
 			if (action == selected) announce(line, observation, false);
 			else quietObservation(observation);
 		}
@@ -495,14 +499,34 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 				&& (voice.speechTicks() == SpeechTiming.UNKNOWN || caption.readingAge() < voice.speechTicks());
 	}
 
+	private boolean retryHeld(Action action, Event source) {
+		if (session.heldEntry() == 0) return false;
+		var entry = history.entry(session.heldEntry());
+		if (entry == null || entry.status() != Status.QUIET || entry.level() != learning.level()
+				|| entry.card().sentence().action() != action || entry.observation() == null
+				|| !Objects.equals(entry.observation().source(), source)) return false;
+		// Keep the exact original wording, even if another paraphrase is available.
+		announce(entry.card().sentence(), entry.observation(), true, entry);
+		return true;
+	}
+
 	private void announceCore(Action action, Event block) {
+		if (retryHeld(action, block)) return;
 		var original = action.learnerMovement() ? narration.movement(action, learning.level()) : next(action);
 		announceAvailable(new Observation(original, block), original, true);
 	}
 
+	private boolean quietRepeatedDrop(Event event) {
+		if (event.action() != Action.DROP || session.firstDrop(playingTicks)) return false;
+		quietEvent(event);
+		return true;
+	}
+
 	private void quietEvent(Event event) {
 		// A second confirmed click can be too close for another prompt. It is still an occurrence.
-		quietObservation(new Observation(vocabulary.render(event, 0), event));
+		if (event.action().fixed())
+			quietObservation(new Observation(LearnerNarration.fact(event.action(), learning.level(), event), event));
+		else if (vocabulary.supports(event)) quietObservation(new Observation(vocabulary.render(event, 0), event));
 	}
 
 	private void quietObservation(Observation observation) {
@@ -511,6 +535,7 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 	}
 
 	private void announceEvent(Event event, boolean held) {
+		if (held && retryHeld(event.action(), event)) return;
 		var original = vocabulary.next(event, ThreadLocalRandom.current());
 		// A target-only recording is preferable to a weapon-only fallback. Never mix audio and text.
 		var backup = event.action() == Action.ATTACK ? vocabulary.render(event.withoutTool(), 1) : original;
@@ -550,7 +575,12 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 	}
 
 	AnkiCard remember(Action action) {
-		return remember(next(action));
+		var line = next(action);
+		return remember(switch (action) {
+			case TIME_EARLY, TIME_MORNING, TIME_FORENOON, TIME_NOON, TIME_AFTERNOON, TIME_EVENING, TIME_NIGHT,
+					FOOD_FULL, FOOD_PARTIAL, FOOD_LOW, FOOD_EMPTY -> narration.core(line, null, learning.level());
+			default -> line;
+		});
 	}
 
 	private Sentence next(Action action) {
@@ -564,11 +594,15 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 	}
 
 	private void announce(Sentence line, Observation observation, boolean held) {
+		announce(line, observation, held, null);
+	}
+
+	private void announce(Sentence line, Observation observation, boolean held, ActionLog.Entry pending) {
 		if (NarrationScheduler.direct(line.action()) && !line.action().playerState()) replacement = null;
 		if (learning.understood(line)) return;
 		var level = learning.level();
 		var current = caption.current();
-		boolean combat = line.action() == Action.ATTACK && current != null && current.action() != Action.ATTACK;
+		boolean combat = line.action().melee() && current != null && !current.action().melee();
 		int wordDelay = learning.pace().adaptsToActions(level) && NarrationScheduler.direct(line.action())
 				? wordDelay() : 0;
 		// In Practice the first result must remain audible even when a fast crafter
@@ -584,9 +618,11 @@ public class ComprehensibleInputClient implements ClientModInitializer {
 				observation == null ? null : observation.source(),
 				manualReading || replaying, wordDelay > 0 || caption.reading() && !automaticWord()
 						&& !practiceResult && !replaceAmbient, combat, current == null ? null : current.action());
-		var card = capture(line);
+		var card = pending == null ? capture(line) : pending.card();
 		var shown = decision == NarrationScheduler.Decision.SHOW;
-		long id = history.add(card, observation, shown ? Status.SHOWN : Status.QUIET, level);
+		long id = pending == null ? history.add(card, observation, shown ? Status.SHOWN : Status.QUIET, level) : pending.id();
+		if (pending != null && shown) history.status(id, Status.SHOWN);
+		if (held && !shown) session.notedWhileReading(line.action(), id);
 		// Repeats and quiet movement stay searchable without changing the HUD or Y replay target.
 		if (decision == NarrationScheduler.Decision.SKIP) return;
 		remember(card, observation);

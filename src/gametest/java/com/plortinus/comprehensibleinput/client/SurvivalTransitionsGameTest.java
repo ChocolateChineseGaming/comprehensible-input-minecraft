@@ -17,7 +17,7 @@ public final class SurvivalTransitionsGameTest implements FabricClientGameTest {
 					game.run("fill -3 169 2 3 169 17 water");
 					context.waitTicks(6);
 					context.runOnClient(c -> c.options.keyUp.setDown(true));
-					game.expect(ENTER_WATER, "我下水了。");
+					game.expect(ENTER_WATER, "我进水里了。");
 					game.expect(WADE, "我在水里走。");
 					context.runOnClient(c -> c.options.keyUp.setDown(false));
 					game.idle();
@@ -32,7 +32,7 @@ public final class SurvivalTransitionsGameTest implements FabricClientGameTest {
 						c.options.keyJump.setDown(false);
 						c.options.keyUp.setDown(false);
 					});
-					game.expect(LEAVE_WATER, "我上岸了。");
+					game.expect(LEAVE_WATER, "我从水里出来了。");
 					game.idle();
 
 					game.run("fill -4 160 1 4 168 19 stone");
@@ -42,7 +42,7 @@ public final class SurvivalTransitionsGameTest implements FabricClientGameTest {
 					context.waitTicks(20);
 					long dives = game.count(DIVE);
 					context.runOnClient(c -> c.options.keyJump.setDown(true));
-					game.expect(SURFACE, "我浮出水面了。");
+					game.expect(SURFACE, "我浮上来了。");
 					game.unchanged(DIVE, dives);
 					context.runOnClient(c -> c.options.keyJump.setDown(false));
 					game.run("tp @p 0.5 170 0.5 0 16");
@@ -52,7 +52,7 @@ public final class SurvivalTransitionsGameTest implements FabricClientGameTest {
 					game.run("fill 0 170 4 0 177 4 stone");
 					game.run("fill 0 170 3 0 177 3 ladder[facing=north]");
 					game.run("tp @p 0.5 176 3.5 0 25");
-					game.expect(DOWN_LADDER, "我在下梯子。");
+					game.expect(DOWN_LADDER, "我在往下爬。");
 					game.run("tp @p 0.5 170 0.5 0 16");
 					game.run("fill 0 170 3 0 177 4 air");
 					game.idle();
@@ -76,7 +76,7 @@ public final class SurvivalTransitionsGameTest implements FabricClientGameTest {
 							new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(SurvivalSession.SITE.below()),
 									Direction.UP, SurvivalSession.SITE.below(), false)));
 					context.waitFor(c -> !c.player.getMainHandItem().is(Items.BED.red()));
-					game.expect(PLACE, "我放下了床。");
+					game.expect(PLACE, "我放了一张床。");
 					game.useBlock(Direction.UP);
 					game.expect(SET_SPAWN, "重生点设置好了。");
 					game.idle();
@@ -84,7 +84,7 @@ public final class SurvivalTransitionsGameTest implements FabricClientGameTest {
 					game.run("time set midnight");
 					context.waitTicks(5);
 					game.useBlock(Direction.UP);
-					game.expect(SLEEP_BED, "我躺下了。");
+					game.expect(SLEEP_BED, "我上床了。");
 					game.unchanged(SET_SPAWN, spawn);
 					context.waitFor(c -> !c.player.isSleeping() && c.gui.screen() == null, 220);
 					game.expect(WAKE_UP, "我醒了。");

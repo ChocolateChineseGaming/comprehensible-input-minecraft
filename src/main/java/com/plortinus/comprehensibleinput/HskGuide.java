@@ -36,7 +36,7 @@ public final class HskGuide {
 	private static final Map<String, Frame> FIXED = new HashMap<>();
 	private static final List<Slot> SLOTS = new ArrayList<>();
 	private static final Rank UNKNOWN = new Rank("unknown", null);
-	private static final Pattern COUNT = Pattern.compile("(这|[一二两三四五六七八九十]+)(.)(.+)");
+	private static final Pattern COUNT = Pattern.compile("(这|那|几|[零一二两三四五六七八九十百千]+)(.)(.+)");
 	private static final Pattern CLOCK = Pattern.compile("现在是(凌晨|早上|上午|中午|下午|傍晚|晚上)"
 			+ "([零一二两三四五六七八九十]+)点(整|[零一二三四五六七八九十]+分)");
 

@@ -9,7 +9,7 @@ import static com.plortinus.comprehensibleinput.Action.*;
 import static com.plortinus.comprehensibleinput.LearningLevel.BEGINNER;
 
 public final class VoicePack {
-	private record Selection(String blocks, String items, String craft, String entities, String craftStacks, String counted,
+	private record Selection(String blocks, String items, String craft, String craftStacks,
 			String beginnerBlocks, String beginnerItems, String beginnerCraft,
 			String storage, String furnace, String offhand) {}
 	public record Reading(String chinese, int rate) {}
@@ -33,22 +33,39 @@ public final class VoicePack {
 		this.vocabulary = vocabulary;
 		learner = new LearnerNarration(library, vocabulary);
 		Selection selection = Vocabulary.read("survival", new TypeToken<>() {});
-		// Generate the words a learner will actually hear. Object IDs, stack sizes and
-		// paraphrases can share one reading, but the normal and slow rates cannot.
+		// Prepare action and environment sentences. Lookups use on-demand speech.
+		// Objects and stack sizes can share a reading, but two speech rates cannot.
 		learner.examples(studyLevel).forEach(this::study);
 		study(new Event(RING_BELL, "block/minecraft:bell", 1));
 		study(new Event(PRESS_BUTTON, "block/minecraft:stone_button", 1));
 		study(new Event(PULL_LEVER, "block/minecraft:lever", 1));
 		study(new Event(TUNE_NOTE, "block/minecraft:note_block", 1));
+		study(new Event(SHOOT_CROSSBOW, "item/minecraft:crossbow", 3));
 		for (Action action : Action.values()) {
 			if (action.fixed()) study(LearnerNarration.fact(action, studyLevel));
 			if (action.learnerMovement()) study(learner.movement(action, studyLevel));
-			if (action.vehicleChange()) study(LearnerNarration.vehicleChange(action));
+			if (action.vehicleChange()) study(LearnerNarration.vehicleChange(action, studyLevel));
 			if (action.playerState()) {
 				var state = LearnerNarration.playerState(action);
 				study(state, BEGINNER);
 				study(state, LearningLevel.INTERMEDIATE);
 			}
+		}
+		// The same action can name different objects or results. Include a witness for
+		// each reading without putting any examples in the player's history.
+		for (var source : List.of(
+				new Event(POT_FLOWER, "block/minecraft:poppy", 1),
+				new Event(POT_FLOWER, "block/minecraft:dandelion", 1),
+				new Event(CROSSBOW_FIREWORK, "item/minecraft:crossbow", 3),
+				new Event(REMOVE_HELMET, "item/minecraft:leather_helmet", 1),
+				new Event(REMOVE_HELMET, "item/minecraft:turtle_helmet", 1),
+				new Event(REMOVE_CHESTPLATE, "item/minecraft:leather_chestplate", 1),
+				new Event(REMOVE_LEGGINGS, "item/minecraft:leather_leggings", 1),
+				new Event(REMOVE_BOOTS, "item/minecraft:iron_boots", 1),
+				new Event(ADD_FUEL, "item/minecraft:coal", 1),
+				new Event(THROW_POTION, "item/minecraft:splash_potion", 1),
+				new Event(THROW_POTION, "item/minecraft:splash_potion", 1, true))) {
+			study(LearnerNarration.fact(source.action(), studyLevel, source));
 		}
 		// Intermediate can choose any short paraphrase. Recording only the first one
 		// makes later occurrences fall back to a faster Classic take.
@@ -57,13 +74,13 @@ public final class VoicePack {
 		library.actions().values().forEach(group -> group.forEach(this::add));
 		for (var key : selection.blocks.split(" ")) {
 			String block = "block/minecraft:" + key;
-			for (Action action : List.of(BREAK_BLOCK, PLACE, OPEN, LOOK)) variants(new Event(action, block, 1));
+			for (Action action : List.of(BREAK_BLOCK, PLACE, OPEN)) variants(new Event(action, block, 1));
 		}
+		variants(new Event(DROP, "item/minecraft:apple", 1));
 		for (var key : selection.items.split(" ")) {
 			String item = "item/minecraft:" + key;
-			for (Action action : List.of(PICKUP, HOLD, DROP, EAT, FINISH_EATING)) variants(new Event(action, item, 1));
+			for (Action action : List.of(PICKUP, EAT, FINISH_EATING)) variants(new Event(action, item, 1));
 			variants(new Event(PICKUP, item, 2));
-			study(new Event(DROP, item, 2));
 		}
 		for (var key : selection.craft.split(" ")) variants(new Event(CRAFT, "item/minecraft:" + key, 1));
 		for (String material : List.of("wooden", "stone", "copper", "iron", "golden", "diamond")) {
@@ -71,35 +88,17 @@ public final class VoicePack {
 			study(tool);
 			study(tool.withCraftMaterial());
 		}
-		// All outputs above one share the same spoken wording for a craft event.
+		// Exact quantities are separate readings from a generic stack.
+		for (String output : List.of("oak_planks", "bowl", "torch"))
+			study(new Event(CRAFT, "item/minecraft:" + output, 4));
 		for (var key : selection.craftStacks.split(" ")) variants(new Event(CRAFT, "item/minecraft:" + key, 2));
-		for (var key : selection.counted.split(" ")) {
-			for (int n = 1; n <= 3; n++) variants(new Event(HAVE, "item/minecraft:" + key, n));
-		}
-		for (var key : selection.entities.split(" ")) variants(new Event(LOOK, "entity/minecraft:" + key, 1));
 		vocabulary.gearEvents().forEach(this::variants);
-		for (int hour = 0; hour < 24; hour++) add(new Environment(hour * 60, null, null, null).clock());
 
 		addBeginnerActions(library, selection);
 		// History and pending Anki exports keep the wording heard at the time.
 		// Replay-only readings never participate in live sentence selection.
 		for (String text : Vocabulary.read("legacy-readings", new TypeToken<List<String>>() {}))
 			graded.add(new Reading(text, BEGINNER.speechRate));
-
-		// Different item IDs can have the same spoken name. Store one word per text and speed.
-		for (String key : vocabulary.keys()) {
-			if (!key.startsWith("item/")) continue;
-			hotbar(new Event(HOTBAR, key, 1));
-			if (key.endsWith(":potion") || key.endsWith("_potion")) hotbar(new Event(HOTBAR, key, 1, true));
-		}
-	}
-
-	private void hotbar(Event event) {
-		if (!vocabulary.supports(event)) return;
-		var original = vocabulary.render(event, 0);
-		for (var level : List.of(BEGINNER, LearningLevel.INTERMEDIATE)) {
-			study(learner.event(event, level, original), level);
-		}
 	}
 
 	private void addBeginnerActions(SentenceLibrary library, Selection selection) {
@@ -116,7 +115,6 @@ public final class VoicePack {
 		for (var key : selection.beginnerItems.split(" ")) {
 			for (int count : List.of(1, 2)) {
 				study(new Event(PICKUP, "item/minecraft:" + key, count));
-				study(new Event(DROP, "item/minecraft:" + key, count));
 			}
 		}
 		for (var key : selection.craft.split(" ")) study(new Event(CRAFT, "item/minecraft:" + key, 2));
@@ -125,6 +123,16 @@ public final class VoicePack {
 		}
 		for (String key : vocabulary.keys()) {
 			if (key.startsWith("block/")) {
+				for (var placement : Vocabulary.placements(key))
+					study(new Event(PLACE, key, 1).withPlacement(placement));
+				if (Vocabulary.removedPlant(key, false) == PICK_FLOWER || key.equals("block/minecraft:flowering_azalea")
+						|| key.equals("block/minecraft:azalea") || key.equals("block/minecraft:pitcher_plant")) {
+					study(new Event(BREAK_BLOCK, key, 1));
+					study(new Event(PLACE, key, 1));
+				} else if (key.equals("block/minecraft:bamboo_sapling") || key.equals("block/minecraft:bamboo")
+						|| key.equals("block/minecraft:flower_pot")) {
+					study(new Event(PLACE, key, 1));
+				}
 				if (Vocabulary.door(key)) {
 					study(new Event(OPEN_DOOR, key, 1));
 					study(new Event(CLOSE_DOOR, key, 1));
@@ -141,16 +149,26 @@ public final class VoicePack {
 					study(learner.core(original, new Event(BREAK_BLOCK, key, 1), studyLevel));
 				}
 			} else if (key.startsWith("item/")) {
+				for (int count : List.of(1, 2)) {
+					var output = new Event(CRAFT, key, count);
+					if (Vocabulary.recoveredFromGrid(output)) study(output);
+				}
 				study(new Event(EAT, key, 1));
 				study(new Event(FINISH_EATING, key, 1));
 				study(new Event(DRINK, key, 1));
+				study(new Event(PLACE_CUSHION, key, 1));
 			} else if (key.startsWith("entity/")) {
+				study(new Event(RELEASE_FISH, key, 1));
 				study(new Event(FEED, key, 1));
 				study(new Event(TAME, key, 1));
 				study(new Event(DEFEAT, key, 1));
-				// All sword materials share one reading per target.
+				// Different materials share the same spoken weapon name and verb.
 				study(new Event(ATTACK, key, 1));
-				study(new Event(ATTACK, key, 1, false, "item/minecraft:iron_sword"));
+				if (Vocabulary.attackTarget(key)) {
+					for (var weapon : List.of("iron_sword", "iron_axe", "iron_spear", "mace", "trident"))
+						study(new Event(ATTACK, key, 1, false, "item/minecraft:" + weapon));
+					study(LearnerNarration.fact(SPEAR_HIT, studyLevel, new Event(SPEAR_HIT, key, 1)));
+				}
 			}
 		}
 	}
@@ -160,13 +178,11 @@ public final class VoicePack {
 
 	private void collect(Event event, boolean includeOriginal) {
 		if (!vocabulary.keys().contains(event.object())) throw new IllegalArgumentException("Unknown pack object " + event.object());
-		if (!vocabulary.supports(event)) return;
-		// Explicit dictionary questions and counts keep their precise, normal recordings.
-		boolean automatic = event.action() != LOOK && event.action() != HOLD && event.action() != HAVE;
+		if (!vocabulary.supports(event) || event.action().onDemandSpeech()) return;
 		for (int i = 0; i < vocabulary.variantCount(event); i++) {
 			var original = vocabulary.render(event, i);
 			if (includeOriginal) add(original);
-			if (automatic) study(learner.describe(new Observation(original, event), studyLevel));
+			study(learner.describe(new Observation(original, event), studyLevel));
 		}
 	}
 
@@ -188,7 +204,7 @@ public final class VoicePack {
 
 	public List<Reading> readings(boolean bundledCore) {
 		var result = new ArrayList<Reading>(size());
-		// Prepare all the slow readings before the Intermediate names on a fresh install.
+		// Prepare slower sentences first on a fresh install.
 		result.addAll(graded);
 		result.sort(Comparator.comparingInt(Reading::rate));
 		for (Sentence line : lines(bundledCore)) result.add(new Reading(line.chinese(), SystemVoices.NORMAL_RATE));

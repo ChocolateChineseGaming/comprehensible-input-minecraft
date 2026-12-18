@@ -53,7 +53,7 @@ class HotbarWordTest {
 		assertThrows(IllegalArgumentException.class, () -> new Sentence("bad", "木棍", stick.pinyin(), "stick", HOLD));
 	}
 
-	@Test void everyNonemptyItemHasAlignedWordsAndRateSpecificAudio() {
+	@Test void everyNonemptyItemHasAlignedWordsWithoutPreRecordingThem() {
 		var ordered = new VoicePack(LIBRARY, WORDS).readings(true);
 		var recordings = Set.copyOf(ordered);
 		assertEquals(ordered.size(), recordings.size());
@@ -75,7 +75,7 @@ class HotbarWordTest {
 				assertFalse(line.english().isBlank());
 				assertFalse(line.chinese().contains("。"));
 				assertTrue(line.chinese().equals(WORDS.wordFor(e).chinese()) || WORDS.name(e).equals(line.detail()), key);
-				assertTrue(recordings.contains(new VoicePack.Reading(line.chinese(), level.speechRate)), key);
+				assertFalse(recordings.contains(new VoicePack.Reading(line.chinese(), level.speechRate)), key);
 			}
 		}
 		assertEquals(1685, items);
@@ -85,7 +85,7 @@ class HotbarWordTest {
 				var water = word(bottle, level);
 				assertTrue(water.chinese().endsWith("水瓶"));
 				assertNotEquals(word(selected(potion), level).chinese(), water.chinese());
-				assertTrue(recordings.contains(new VoicePack.Reading(water.chinese(), level.speechRate)));
+				assertFalse(recordings.contains(new VoicePack.Reading(water.chinese(), level.speechRate)));
 			}
 		}
 		assertFalse(WORDS.supports(new Event(HOTBAR, "item/mod:unknown", 1)));

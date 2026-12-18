@@ -148,7 +148,7 @@ public final class WorkshopGameTest implements FabricClientGameTest {
 				expect(context, mod, heard, WEAR_HEAD, "我戴上了头盔。");
 				context.waitTicks(45);
 				server.runCommand("item replace entity @p armor.feet with iron_boots");
-				expect(context, mod, heard, WEAR_ARMOR, "我穿上了靴子。");
+				expect(context, mod, heard, WEAR_ARMOR, "我穿上了鞋。");
 				// Repeat the craft check with the player's two-by-two grid and a different result.
 				context.runOnClient(c -> mod.selectLevel(LearningLevel.INTERMEDIATE));
 				for (int i = 0; i < 4; i++) server.runCommand("item replace entity @p inventory." + i + " with sand");

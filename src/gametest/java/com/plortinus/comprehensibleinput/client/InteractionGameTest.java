@@ -33,8 +33,16 @@ public final class InteractionGameTest implements FabricClientGameTest {
 	private void expect(ClientGameTestContext context, ComprehensibleInputClient mod, List<String> heard,
 			Action action, String text) {
 		context.waitFor(c -> mod.caption.visible() && mod.caption.current().action() == action
-				&& mod.caption.current().chinese().equals(text) && heard.contains(text), 115);
-		System.out.println("Verified actual game playback " + action + " " + text);
+				&& mod.caption.current().chinese().equals(text), 115);
+		var card = context.computeOnClient(c -> mod.currentOrLatest());
+		if (action == LOOK && Voice.PORTABLE && card.suffix() != null)
+			throw new AssertionError("Tab should not require packaged names");
+		if (action == LOOK && card.voice().isEmpty() && !Boolean.getBoolean("comprehensibleInput.requireLocalTts")) {
+			System.out.println("Verified name card without system speech " + text);
+		} else {
+			context.waitFor(c -> heard.contains(text), 115);
+			System.out.println("Verified actual game playback " + action + " " + text);
+		}
 		context.takeScreenshot("interaction-" + action.key());
 	}
 
@@ -81,7 +89,7 @@ public final class InteractionGameTest implements FabricClientGameTest {
 				server.runCommand("setblock 0 170 3 stone_button[face=floor]");
 				context.waitFor(c -> c.level.getBlockState(DEVICE).is(Blocks.STONE_BUTTON));
 				use(context, Direction.UP);
-				expect(context, mod, heard, PRESS_BUTTON, "我按了按钮。");
+				expect(context, mod, heard, PRESS_BUTTON, "我按了一下按钮。");
 				server.runCommand("setblock 0 170 3 lever[face=floor]");
 				context.waitFor(c -> c.level.getBlockState(DEVICE).is(Blocks.LEVER));
 				use(context, Direction.UP);

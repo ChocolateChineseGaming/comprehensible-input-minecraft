@@ -24,7 +24,19 @@ class EnvironmentTest {
 		assertThrows(IllegalStateException.class, () -> reading(-1).clock());
 	}
 
-	@Test void allClockCardsHaveAlignedPinyinAndDistinctKeys() {
+	@Test void periodsChangeAtEachTeachingBoundaryAndNeverInventATime() {
+		int[] boundaries = {0, 300, 540, 720, 780, 1080, 1140, 1440};
+		Action[] parts = {TIME_EARLY, TIME_MORNING, TIME_FORENOON, TIME_NOON,
+				TIME_AFTERNOON, TIME_EVENING, TIME_NIGHT};
+		assertNull(reading(-1).period());
+		assertNull(reading(1440).period());
+		for (int i = 0; i < parts.length; i++) {
+			assertEquals(parts[i], reading(boundaries[i]).period());
+			assertEquals(parts[i], reading(boundaries[i + 1] - 1).period());
+		}
+	}
+
+	@Test void legacyClockCardsHaveAlignedPinyinAndDistinctKeys() {
 		var keys = new HashSet<String>();
 		for (int i = 0; i < 1440; i++) {
 			var clock = reading(i).clock();

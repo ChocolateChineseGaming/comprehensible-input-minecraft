@@ -20,15 +20,15 @@ class NarrationSchedulerTest {
 
 	@Test void rowingCanFollowBoardingButPassengerMotionDoesNotInterrupt() {
 		var narrator = new LearnerNarration(LIBRARY, WORDS);
-		var board = LearnerNarration.vehicleChange(BOARD_BOAT);
+		var board = LearnerNarration.vehicleChange(BOARD_BOAT, BEGINNER);
 		var rowing = narrator.movement(ROW_BOAT, BEGINNER);
 		assertEquals(SHOW, scheduler.decide(1, BEGINNER, NarrationPace.DEFAULT, board, null, false, false, false));
 		assertEquals(REPLACE, scheduler.decide(10, BEGINNER, NarrationPace.DEFAULT, rowing, null, false, true, false));
 		assertEquals(HISTORY, scheduler.decide(10, BEGINNER, NarrationPace.DEFAULT, core(RIDE_BOAT), null, false, true, false));
 		assertEquals(HISTORY, scheduler.decide(10, BEGINNER, NarrationPace.DEFAULT, rowing, null, true, true, false));
-		for (var action : List.of(BOARD_BOAT, LEAVE_BOAT, MOUNT_HORSE, DISMOUNT_HORSE, MOUNT_CAMEL, DISMOUNT_CAMEL)) {
+		for (var action : Action.values()) if (action.vehicleChange()) {
 			scheduler.reset();
-			var change = LearnerNarration.vehicleChange(action);
+			var change = LearnerNarration.vehicleChange(action, INTERMEDIATE);
 			assertEquals(HISTORY, scheduler.decide(1, INTERMEDIATE, IMMERSIVE.withMode(NarrationPace.Mode.ON_DEMAND),
 					change, null, false, false, false));
 			assertEquals(SHOW, scheduler.decide(2, INTERMEDIATE, IMMERSIVE, change, null, false, false, false));

@@ -1,0 +1,425 @@
+[
+  {
+    "action": "SLEEP_BED",
+    "name": "default",
+    "beginner": ["我上床了。", "Wǒ shàng chuáng le", "I got into bed."],
+    "intermediate": ["我躺到床上了。", "Wǒ tǎng dào chuáng shàng le", "I lay down on the bed."]
+  },
+  {
+    "action": "CLOSE_INVENTORY",
+    "name": "default",
+    "beginner": ["我收起了背包。", "Wǒ shōu qǐ le bēi bāo", "I put my backpack away."],
+    "intermediate": ["我关掉了背包界面。", "Wǒ guān diào le bēi bāo jiè miàn", "I closed the inventory screen."]
+  },
+  {
+    "action": "CLIMB_LADDER",
+    "name": "default",
+    "beginner": ["我在往上爬。", "Wǒ zài wǎng shàng pá", "I'm climbing up."],
+    "intermediate": ["我正顺着梯子往上爬。", "Wǒ zhèng shùn zhe tī zi wǎng shàng pá", "I'm climbing up the ladder."]
+  },
+  {
+    "action": "DOWN_LADDER",
+    "name": "default",
+    "beginner": ["我在往下爬。", "Wǒ zài wǎng xià pá", "I'm climbing down."],
+    "intermediate": ["我正顺着梯子往下爬。", "Wǒ zhèng shùn zhe tī zi wǎng xià pá", "I'm climbing down the ladder."]
+  },
+  {
+    "action": "ENTER_WATER",
+    "name": "default",
+    "beginner": ["我进水里了。", "Wǒ jìn shuǐ lǐ le", "I got into the water."],
+    "intermediate": ["我进到水里了。", "Wǒ jìn dào shuǐ lǐ le", "I got into the water."]
+  },
+  {
+    "action": "FILL_WATER",
+    "name": "default",
+    "beginner": ["我打了一桶水。", "Wǒ dǎ le yì tǒng shuǐ", "I filled a bucket with water."],
+    "intermediate": ["我用铁桶打了水。", "Wǒ yòng tiě tǒng dǎ le shuǐ", "I scooped up some water with an iron bucket."]
+  },
+  {
+    "action": "POUR_WATER",
+    "name": "default",
+    "beginner": ["我把水倒出来了。", "Wǒ bǎ shuǐ dào chū lai le", "I poured the water out."],
+    "intermediate": ["我把桶里的水倒出来了。", "Wǒ bǎ tǒng lǐ de shuǐ dào chū lai le", "I poured the water out of the bucket."]
+  },
+  {
+    "action": "THROW_SNOWBALL",
+    "name": "default",
+    "beginner": ["我把雪球丢出去了。", "Wǒ bǎ xuě qiú diū chū qu le", "I threw the snowball."],
+    "intermediate": ["我扔出了一个雪球。", "Wǒ rēng chū le yí ge xuě qiú", "I threw a snowball."]
+  },
+  {
+    "action": "WEATHER_DRY",
+    "name": "default",
+    "beginner": ["现在没下雨。", "Xiàn zài méi xià yǔ", "It's not raining right now."]
+  },
+  {
+    "action": "REMOVE_BOOTS",
+    "name": "default",
+    "beginner": ["我脱下了鞋。", "Wǒ tuō xià le xié", "I took off my shoes."]
+  },
+  {
+    "action": "MILK",
+    "name": "default",
+    "beginner": ["我拿到牛奶了。", "Wǒ ná dào niú nǎi le", "I got some milk."]
+  },
+  {
+    "action": "PRESS_BUTTON",
+    "name": "default",
+    "beginner": ["我按了一下按钮。", "Wǒ àn le yí xià àn niǔ", "I pressed the button once."]
+  },
+  {
+    "action": "STRIP_LOG",
+    "name": "default",
+    "beginner": ["我去掉了树皮。", "Wǒ qù diào le shù pí", "I removed the bark."]
+  },
+  {
+    "action": "SHOOT_BOW",
+    "name": "default",
+    "beginner": ["我放了一箭。", "Wǒ fàng le yí jiàn", "I fired an arrow."]
+  },
+  {
+    "action": "SHIELD_BLOCK",
+    "name": "default",
+    "beginner": ["我用盾牌挡了一下。", "Wǒ yòng dùn pái dǎng le yí xià", "I blocked an attack with my shield."]
+  },
+  {
+    "action": "SURFACE",
+    "name": "default",
+    "beginner": ["我浮上来了。", "Wǒ fú shàng lai le", "I floated up to the surface."]
+  },
+  {
+    "action": "UNPOT_FLOWER",
+    "name": "default",
+    "beginner": ["我把花拿出来了。", "Wǒ bǎ huā ná chū lai le", "I took the flower out."]
+  },
+  {
+    "action": "OPEN_INVENTORY",
+    "name": "default",
+    "intermediate": ["我把背包打开了。", "Wǒ bǎ bēi bāo dǎ kāi le", "I opened my inventory."]
+  },
+  {
+    "action": "SWIM",
+    "name": "default",
+    "intermediate": ["我正在游泳。", "Wǒ zhèng zài yóu yǒng", "I'm swimming right now."]
+  },
+  {
+    "action": "LEAVE_WATER",
+    "name": "default",
+    "intermediate": ["我已经从水里出来了。", "Wǒ yǐ jīng cóng shuǐ lǐ chū lai le", "I'm out of the water now."]
+  },
+  {
+    "action": "ROW_BOAT",
+    "name": "default",
+    "intermediate": ["我正划着船呢。", "Wǒ zhèng huá zhe chuán ne", "I'm rowing the boat right now."]
+  },
+  {
+    "action": "BOARD_BOAT",
+    "name": "default",
+    "intermediate": ["我坐上了船。", "Wǒ zuò shàng le chuán", "I got into the boat."]
+  },
+  {
+    "action": "LEAVE_BOAT",
+    "name": "default",
+    "intermediate": ["我从船上下来了。", "Wǒ cóng chuán shàng xià lai le", "I got out of the boat."]
+  },
+  {
+    "action": "MOUNT_HORSE",
+    "name": "default",
+    "intermediate": ["我骑上马了。", "Wǒ qí shàng mǎ le", "I got on the horse."]
+  },
+  {
+    "action": "RIDE_HORSE",
+    "name": "default",
+    "intermediate": ["我正骑着马呢。", "Wǒ zhèng qí zhe mǎ ne", "I'm riding a horse right now."]
+  },
+  {
+    "action": "DISMOUNT_HORSE",
+    "name": "default",
+    "intermediate": ["我从马上下来了。", "Wǒ cóng mǎ shàng xià lai le", "I got off the horse."]
+  },
+  {
+    "action": "ADD_FUEL",
+    "name": "coal",
+    "registry": "item",
+    "objects": ["coal"],
+    "beginner": ["我加了些煤。", "Wǒ jiā le xiē méi", "I added some coal."],
+    "intermediate": ["我往炉子里加了煤。", "Wǒ wǎng lú zi lǐ jiā le méi", "I added coal to the furnace."]
+  },
+  {
+    "action": "REMOVE_HELMET",
+    "name": "leather_helmet",
+    "registry": "item",
+    "objects": ["leather_helmet"],
+    "count": 1,
+    "beginner": ["我脱了帽子。", "Wǒ tuō le mào zi", "I took off my hat."]
+  },
+  {
+    "action": "WEAR_ARMOR",
+    "name": "put_on_jacket",
+    "registry": "item",
+    "objects": ["leather_chestplate"],
+    "count": 1,
+    "beginner": ["我把上衣穿上了。", "Wǒ bǎ shàng yī chuān shàng le", "I put on my top."]
+  },
+  {
+    "action": "WEAR_ARMOR",
+    "name": "put_on_boots",
+    "registry": "item",
+    "objects": ["chainmail_boots", "copper_boots", "diamond_boots", "golden_boots", "iron_boots", "leather_boots", "netherite_boots"],
+    "count": 1,
+    "beginner": ["我穿上了鞋。", "Wǒ chuān shàng le xié", "I put on my shoes."]
+  },
+  {
+    "action": "REMOVE_BOOTS",
+    "name": "iron_boots",
+    "registry": "item",
+    "objects": ["iron_boots"],
+    "count": 1,
+    "intermediate": ["我脱下了铁靴子。", "Wǒ tuō xià le tiě xuē zi", "I took off my iron boots."]
+  },
+  {
+    "action": "FINISH_EATING",
+    "name": "melon_slice",
+    "registry": "item",
+    "objects": ["melon_slice"],
+    "count": 1,
+    "beginner": ["我吃了一块西瓜。", "Wǒ chī le yí kuài xī guā", "I ate a piece of watermelon."],
+    "intermediate": ["我吃了一片西瓜。", "Wǒ chī le yí piàn xī guā", "I ate a slice of watermelon."]
+  },
+  {
+    "action": "HARVEST",
+    "name": "wheat",
+    "registry": "block",
+    "objects": ["wheat"],
+    "count": 1,
+    "beginner": ["我收了小麦。", "Wǒ shōu le xiǎo mài", "I harvested wheat."],
+    "intermediate": ["我收获了小麦。", "Wǒ shōu huò le xiǎo mài", "I harvested the wheat."]
+  },
+  {
+    "action": "PICKUP",
+    "name": "wheat",
+    "registry": "item",
+    "objects": ["wheat"],
+    "count": 1,
+    "beginner": ["我拿到了小麦。", "Wǒ ná dào le xiǎo mài", "I got some wheat."],
+    "intermediate": ["我捡到了小麦。", "Wǒ jiǎn dào le xiǎo mài", "I picked up some wheat."]
+  },
+  {
+    "action": "PICKUP",
+    "name": "wood",
+    "registry": "item",
+    "objects": ["acacia_log", "birch_log", "cherry_log", "dark_oak_log", "jungle_log", "mangrove_log", "oak_log", "pale_oak_log", "poplar_log", "spruce_log"],
+    "count": 1,
+    "beginner": ["我拿到了木头。", "Wǒ ná dào le mù tou", "I got some wood."],
+    "intermediate": ["我捡到了木头。", "Wǒ jiǎn dào le mù tou", "I picked up some wood."]
+  },
+  {
+    "action": "PICKUP",
+    "name": "book",
+    "registry": "item",
+    "objects": ["book"],
+    "count": 1,
+    "beginner": ["我拿到了一本书。", "Wǒ ná dào le yì běn shū", "I got a book."],
+    "intermediate": ["我捡到了一本书。", "Wǒ jiǎn dào le yì běn shū", "I picked up a book."]
+  },
+  {
+    "action": "PICKUP",
+    "name": "paper",
+    "registry": "item",
+    "objects": ["paper"],
+    "count": 1,
+    "beginner": ["我拿到了一张纸。", "Wǒ ná dào le yì zhāng zhǐ", "I got a sheet of paper."],
+    "intermediate": ["我捡到了一张纸。", "Wǒ jiǎn dào le yì zhāng zhǐ", "I picked up a sheet of paper."]
+  },
+  {
+    "action": "PICKUP",
+    "name": "stick",
+    "registry": "item",
+    "objects": ["stick"],
+    "count": 1,
+    "beginner": ["我拿到了一根木棍。", "Wǒ ná dào le yì gēn mù gùn", "I got a stick."],
+    "intermediate": ["我捡到了一根木棍。", "Wǒ jiǎn dào le yì gēn mù gùn", "I picked up a stick."]
+  },
+  {
+    "action": "PICKUP",
+    "name": "arrow",
+    "registry": "item",
+    "objects": ["arrow"],
+    "count": 1,
+    "beginner": ["我拿到了一支箭。", "Wǒ ná dào le yì zhī jiàn", "I got an arrow."],
+    "intermediate": ["我捡到了一支箭。", "Wǒ jiǎn dào le yì zhī jiàn", "I picked up an arrow."]
+  },
+  {
+    "action": "PICKUP",
+    "name": "egg",
+    "registry": "item",
+    "objects": ["egg", "brown_egg", "blue_egg"],
+    "count": 1,
+    "beginner": ["我拿到了一个鸡蛋。", "Wǒ ná dào le yí ge jī dàn", "I got an egg."],
+    "intermediate": ["我捡到了一个鸡蛋。", "Wǒ jiǎn dào le yí ge jī dàn", "I picked up an egg."]
+  },
+  {
+    "action": "PICKUP",
+    "name": "poppy",
+    "registry": "item",
+    "objects": ["poppy", "red_tulip"],
+    "count": 1,
+    "beginner": ["我拿到花了。", "Wǒ ná dào huā le", "I got the flower."],
+    "intermediate": ["我捡到了一朵红花。", "Wǒ jiǎn dào le yì duǒ hóng huā", "I picked up a red flower."]
+  },
+  {
+    "action": "PICK_FLOWER",
+    "name": "poppy",
+    "registry": "block",
+    "objects": ["poppy", "red_tulip"],
+    "count": 1,
+    "intermediate": ["我摘了一朵花。", "Wǒ zhāi le yì duǒ huā", "I picked a flower."]
+  },
+  {
+    "action": "POT_FLOWER",
+    "name": "red_flower",
+    "registry": "block",
+    "objects": ["poppy", "red_tulip"],
+    "count": 1,
+    "intermediate": ["我把一朵红花放进了花盆。", "Wǒ bǎ yì duǒ hóng huā fàng jìn le huā pén", "I put a red flower in the flowerpot."]
+  },
+  {
+    "action": "OFFHAND",
+    "name": "bucket",
+    "registry": "item",
+    "objects": ["bucket"],
+    "count": 1,
+    "beginner": ["我拿着铁桶。", "Wǒ ná zhe tiě tǒng", "I'm holding an iron bucket."],
+    "intermediate": ["我提着一个空桶。", "Wǒ tí zhe yí ge kōng tǒng", "I'm carrying an empty bucket."]
+  },
+  {
+    "action": "OFFHAND",
+    "name": "water_bucket",
+    "registry": "item",
+    "objects": ["water_bucket"],
+    "count": 1,
+    "beginner": ["我拿着一桶水。", "Wǒ ná zhe yì tǒng shuǐ", "I'm holding a bucket of water."],
+    "intermediate": ["我提着一桶水。", "Wǒ tí zhe yì tǒng shuǐ", "I'm carrying a bucket of water."]
+  },
+  {
+    "action": "PLACE",
+    "name": "torch",
+    "registry": "block",
+    "objects": ["torch"],
+    "count": 1,
+    "beginner": ["我放了火把。", "Wǒ fàng le huǒ bǎ", "I placed a torch."],
+    "intermediate": ["我把火把放好了。", "Wǒ bǎ huǒ bǎ fàng hǎo le", "I put the torch in place."]
+  },
+  {
+    "action": "PLACE",
+    "name": "wall_torch",
+    "registry": "block",
+    "objects": ["wall_torch"],
+    "count": 1,
+    "beginner": ["我放了火把。", "Wǒ fàng le huǒ bǎ", "I placed a torch."]
+  },
+  {
+    "action": "FINISH_REMOVE",
+    "name": "torch",
+    "registry": "block",
+    "objects": ["torch", "wall_torch"],
+    "count": 1,
+    "beginner": ["我打掉了火把。", "Wǒ dǎ diào le huǒ bǎ", "I knocked the torch off."]
+  },
+  {
+    "action": "FINISH_REMOVE",
+    "name": "crafting_table",
+    "registry": "block",
+    "objects": ["crafting_table"],
+    "count": 1,
+    "beginner": ["我拆了工作台。", "Wǒ chāi le gōng zuò tái", "I took the crafting table apart."]
+  },
+  {
+    "action": "PLACE",
+    "name": "cake",
+    "registry": "block",
+    "objects": ["cake"],
+    "count": 1,
+    "beginner": ["我把蛋糕放下了。", "Wǒ bǎ dàn gāo fàng xià le", "I put the cake down."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "shears",
+    "registry": "item",
+    "objects": ["shears"],
+    "count": 1,
+    "beginner": ["我做了一把剪刀。", "Wǒ zuò le yì bǎ jiǎn dāo", "I made a pair of shears."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "bucket",
+    "registry": "item",
+    "objects": ["bucket"],
+    "count": 1,
+    "beginner": ["我做了一个铁桶。", "Wǒ zuò le yí ge tiě tǒng", "I made an iron bucket."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "flower_pot",
+    "registry": "item",
+    "objects": ["flower_pot"],
+    "count": 1,
+    "beginner": ["我做了一个花盆。", "Wǒ zuò le yí ge huā pén", "I made a flowerpot."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "fishing_rod",
+    "registry": "item",
+    "objects": ["fishing_rod"],
+    "count": 1,
+    "beginner": ["我做了一根鱼竿。", "Wǒ zuò le yì gēn yú gān", "I made a fishing rod."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "cake",
+    "registry": "item",
+    "objects": ["cake"],
+    "count": 1,
+    "beginner": ["我做了一个蛋糕。", "Wǒ zuò le yí ge dàn gāo", "I made a cake."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "boat",
+    "registry": "item",
+    "objects": ["acacia_boat", "birch_boat", "cherry_boat", "dark_oak_boat", "jungle_boat", "mangrove_boat", "oak_boat", "pale_oak_boat", "poplar_boat", "spruce_boat"],
+    "count": 1,
+    "beginner": ["我做了一条船。", "Wǒ zuò le yì tiáo chuán", "I made a boat."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "four_planks",
+    "registry": "item",
+    "objects": ["acacia_planks", "birch_planks", "cherry_planks", "crimson_planks", "dark_oak_planks", "jungle_planks", "mangrove_planks", "oak_planks", "pale_oak_planks", "poplar_planks", "spruce_planks", "warped_planks"],
+    "count": 4,
+    "beginner": ["我做了四块木板。", "Wǒ zuò le sì kuài mù bǎn", "I made four wooden planks."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "four_bowls",
+    "registry": "item",
+    "objects": ["bowl"],
+    "count": 4,
+    "beginner": ["我做了四个碗。", "Wǒ zuò le sì ge wǎn", "I made four bowls."]
+  },
+  {
+    "action": "CRAFT",
+    "name": "torches",
+    "registry": "item",
+    "objects": ["torch"],
+    "count": 4,
+    "beginner": ["我做了一些火把。", "Wǒ zuò le yì xiē huǒ bǎ", "I made some torches."]
+  },
+  {
+    "action": "COLLECT_OUTPUT",
+    "name": "baked_potato",
+    "registry": "item",
+    "objects": ["baked_potato"],
+    "count": 1,
+    "beginner": ["我拿出了烤土豆。", "Wǒ ná chū le kǎo tǔ dòu", "I took out the baked potato."]
+  }
+]

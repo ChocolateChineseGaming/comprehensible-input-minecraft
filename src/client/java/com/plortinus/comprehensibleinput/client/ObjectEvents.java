@@ -1,12 +1,16 @@
 package com.plortinus.comprehensibleinput.client;
 
 import com.plortinus.comprehensibleinput.Action;
+import com.plortinus.comprehensibleinput.LearningLevel;
 import com.plortinus.comprehensibleinput.Vocabulary;
 import com.plortinus.comprehensibleinput.Vocabulary.Event;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.function.BooleanSupplier;
+import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,6 +23,7 @@ import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -28,7 +33,9 @@ import net.minecraft.world.phys.HitResult;
 // Only the latest incidental pickup competes for speech. Other items can still be reviewed.
 public final class ObjectEvents {
 	private static Event pending, held;
-	private static final LinkedHashSet<Action> facts = new LinkedHashSet<>();
+	// Most facts need no object. Keep the actual stack's identity when it changes the words.
+	private static final LinkedHashMap<Action, Event> facts = new LinkedHashMap<>();
+	private static final List<Event> related = new ArrayList<>();
 	private static final LinkedHashSet<Event> pickups = new LinkedHashSet<>();
 	private static boolean pickupLast;
 	private static LocalPlayer jumper;
@@ -63,32 +70,58 @@ public final class ObjectEvents {
 
 	// The integrated server can confirm results that a remote client can only predict.
 	public static void confirmed(ServerPlayer player, Event event) {
-		confirmed(player, event, () -> true);
+		if (event != null) local(player, () -> submit(event));
 	}
 
 	public static void fact(Action action) {
-		if (action != null) facts.addLast(action);
+		if (action != null) facts.putLast(action, null);
 	}
 
 	public static void confirmed(ServerPlayer player, Action action) {
-		if (action != null) local(player, () -> fact(action));
+		confirmedFact(player, action, null);
 	}
 
-	static List<Action> takeFacts() {
-		var result = List.copyOf(facts);
+	public static void confirmedFact(ServerPlayer player, Action action, Event source) {
+		if (action != null) local(player, () -> facts.putLast(action, source));
+	}
+
+	static void confirmedSpear(ServerPlayer player, List<Event> results) {
+		local(player, () -> {
+			// A single thrust may also kill, or reach several different targets.
+			// Keep every result in history without queueing a string of captions.
+			var primary = results.stream().filter(e -> e.action() == Action.SPEAR_HIT)
+					.findFirst().orElse(results.getFirst());
+			for (var result : results) {
+				if (result == primary && result.action() == Action.DEFEAT) submit(result);
+				else if (result == primary && !facts.containsKey(result.action())) facts.putLast(result.action(), result);
+				else related.add(result);
+			}
+		});
+	}
+
+	static Map<Action, Event> takeFacts(Consumer<Event> historyOnly) {
+		related.forEach(historyOnly);
+		related.clear();
+		if (facts.isEmpty()) return Map.of();
+		var result = new LinkedHashMap<>(facts);
 		facts.clear();
 		return result;
 	}
 
-	static void removedBlock(ServerPlayer player, BlockState before, BooleanSupplier beginner) {
+	static void removedBlock(ServerPlayer player, BlockState before, Supplier<LearningLevel> level) {
 		String object = "block/" + BuiltInRegistries.BLOCK.getKey(before.getBlock());
-		Action action = Vocabulary.removedPlant(object, before.getBlock() instanceof CropBlock crop && crop.isMaxAge(before));
-		if (action != null) confirmed(player, new Event(action, object, 1), beginner);
-		else if ((action = Vocabulary.finishedBlock(object)) != null) confirmed(player, new Event(action, object, 1));
-	}
-
-	private static void confirmed(ServerPlayer player, Event event, BooleanSupplier enabled) {
-		if (event != null) local(player, () -> { if (enabled.getAsBoolean()) submit(event); });
+		Action plant = Vocabulary.removedPlant(object, before.getBlock() instanceof CropBlock crop && crop.isMaxAge(before));
+		if (plant != null) {
+			// Read client settings on the client thread. Grass and crop prompts stay beginner-only.
+			local(player, () -> {
+				var current = level.get();
+				if (current == LearningLevel.BEGINNER || current == LearningLevel.INTERMEDIATE && plant == Action.PICK_FLOWER)
+					submit(new Event(plant, object, 1));
+			});
+		} else {
+			var action = Vocabulary.finishedBlock(object);
+			if (action != null) confirmed(player, new Event(action, object, 1));
+		}
 	}
 
 	private static void local(ServerPlayer player, Runnable accepted) {
@@ -117,8 +150,13 @@ public final class ObjectEvents {
 	}
 
 	static void clear() {
-		facts.clear();
+		clearFacts();
 		clearObjects();
+	}
+
+	static void clearFacts() {
+		facts.clear();
+		related.clear();
 	}
 
 	private static void clearObjects() {
@@ -189,7 +227,7 @@ public final class ObjectEvents {
 			else if (input.is(material)) head++;
 			else return event;
 		}
-		// Repairing two worn tools also yields a pickaxe but consumes no stone/wood/etc.
+		// Mention the material only when the grid confirms both head and handle.
 		return head == 3 && handle == 2 ? event.withCraftMaterial() : event;
 	}
 
@@ -206,7 +244,11 @@ public final class ObjectEvents {
 
 	public static Event block(Action action, BlockState state) {
 		if (state.isAir()) return null;
-		return new Event(action, "block/" + BuiltInRegistries.BLOCK.getKey(state.getBlock()), 1);
+		// Breaking a cluster removes every candle together. One hit on turtle eggs
+		// removes just one egg, and a candle cake is a separate block.
+		int count = action == Action.BREAK_BLOCK && state.getBlock() instanceof CandleBlock
+				? state.getValue(CandleBlock.CANDLES) : 1;
+		return new Event(action, "block/" + BuiltInRegistries.BLOCK.getKey(state.getBlock()), count);
 	}
 
 	static Event pointedObject(Minecraft client) {
@@ -232,7 +274,7 @@ public final class ObjectEvents {
 		return nearest == null ? target(client) : item(Action.LOOK, nearest.getItem(), 1);
 	}
 
-	static Event target(Minecraft client) {
+	private static Event target(Minecraft client) {
 		if (client.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
 			return block(Action.LOOK, client.level.getBlockState(hit.getBlockPos()));
 		}

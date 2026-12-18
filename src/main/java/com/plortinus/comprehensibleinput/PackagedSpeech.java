@@ -39,8 +39,18 @@ public final class PackagedSpeech {
 		return rate == SystemVoices.NORMAL_RATE ? PACKS.getOrDefault(voice, Map.of()).get(text) : null;
 	}
 
-	/** Offer a newly recorded line on demand without rewriting a silent occurrence in History. */
+	/** Keep the text and rate of a saved query if its old clip has been retired. */
+	static boolean retiredClip(AnkiCard card) {
+		var line = card.sentence();
+		return portable() && PUBLIC_NARRATOR.equals(card.voice()) && card.audio() == null
+				&& card.suffix() != null && card.suffix().startsWith("pack_")
+				&& line.action().onDemandSpeech()
+				&& recording(PUBLIC_NARRATOR, line.chinese(), card.rate()) == null;
+	}
+
+	/** Resolve audio on demand without overwriting the original History entry. */
 	public static AnkiCard forHistory(AnkiCard card, LearningLevel level) {
+		if (retiredClip(card)) return new AnkiCard(card.sentence(), "", null, null, card.rate());
 		if (!portable() || !card.voice().isEmpty() || card.audio() != null || card.suffix() != null) return card;
 		// Old text-only entries lost the requested rate. Never substitute a different sentence.
 		for (int rate : new int[]{level.speechRate, card.rate(), LearningLevel.BEGINNER.speechRate,

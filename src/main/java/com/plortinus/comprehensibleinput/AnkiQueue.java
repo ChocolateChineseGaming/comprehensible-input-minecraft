@@ -141,6 +141,13 @@ public final class AnkiQueue {
 	private String send(AnkiCard card, byte[] cached) throws Exception {
 		if (card.audio() == null && !card.voice().isEmpty()) {
 			try {
+				// Retry an older query card only with matching audio. Keep it
+				// pending if this device cannot supply the requested Mandarin voice.
+				if (PackagedSpeech.retiredClip(card)) {
+					String local = SystemVoices.installed().stream().findFirst()
+							.orElseThrow(() -> new IOException("Voice unavailable"));
+					card = new AnkiCard(card.sentence(), local, null, null, card.rate());
+				}
 				if (speech != null && cached == null && card.suffix() == null) {
 					cached = speech.lookup(card.voice(), card.sentence().chinese(), card.rate()).get();
 					if (cached == null) {

@@ -23,9 +23,14 @@ jobs:
         run: chmod +x ./gradlew
       - name: restore verified Serena audio
         run: |
-          curl --fail --silent --show-error --location --retry 3 \
-            --output "$RUNNER_TEMP/serena.jar" \
-            https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases/download/v1.0.0-serena.7/mandarin-immersion-1.0.0-serena.7.jar
+          jar="mandarin-immersion-1.0.0-serena.9.jar"
+          github="https://github.com/ChocolateChineseGaming/comprehensible-input-minecraft/releases/download/v1.0.0-serena.9"
+          curseforge="https://edge.forgecdn.net/files/10408/311"
+          fetch_audio() {
+            curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+              --output "$RUNNER_TEMP/serena.jar" "$1/$jar"
+          }
+          fetch_audio "$github" || fetch_audio "$curseforge"
           python3 tools/release/package.py restore --jar "$RUNNER_TEMP/serena.jar"
       - name: build
         run: ./gradlew --no-configuration-cache -PclientTests build gametestClasses

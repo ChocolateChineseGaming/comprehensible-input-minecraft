@@ -13,7 +13,7 @@ public record Environment(int minute, Action weather, Action health, Action food
 	}
 
 	public Action period() {
-		if (minute < 0) return null;
+		if (minute < 0 || minute >= 1440) return null;
 		int hour = minute / 60;
 		if (hour < 5) return TIME_EARLY;
 		if (hour < 9) return TIME_MORNING;
@@ -35,6 +35,7 @@ public record Environment(int minute, Action weather, Action health, Action food
 		return level >= 20 ? FOOD_FULL : level <= 6 ? FOOD_LOW : FOOD_PARTIAL;
 	}
 
+	// Legacy card format for saved data and compatibility tests. Live queries use period().
 	public String clockText() {
 		return String.format(Locale.ROOT, "%02d:%02d", minute / 60, minute % 60);
 	}

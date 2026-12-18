@@ -7,10 +7,10 @@ The author's dedication covers the code only.
 
 The offline Mandarin narration is synthetic. All clips were generated
 locally with the Serena preset of Qwen3-TTS-12Hz-1.7B-CustomVoice,
-using the 8-bit MLX conversion. No model weights, operating system
+using the BF16 MLX conversion. No model weights, operating system
 recordings or player recordings are included.
 https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
-https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit
+https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16
 https://www.apache.org/licenses/LICENSE-2.0
 
 The learning levels draw on New HSK (2025), compiled by Mani.

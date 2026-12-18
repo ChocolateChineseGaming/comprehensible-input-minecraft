@@ -81,6 +81,13 @@
       ["我正在给弩上弦。", "Wǒ zhèng zài gěi nǔ shàng xián", "I'm cocking my crossbow right now."]
     ]
   },
+  "raise_spear": {
+    "kind": "item", "targets": "wooden_spear stone_spear copper_spear iron_spear golden_spear diamond_spear netherite_spear",
+    "lines": [
+      ["我举着{object}。", "Wǒ jǔ zhe", "I'm holding up {object}."],
+      ["我正举着{object}。", "Wǒ zhèng jǔ zhe", "I'm holding up {object}."]
+    ]
+  },
   "raise_trident": {
     "kind": "item", "targets": "trident",
     "lines": [

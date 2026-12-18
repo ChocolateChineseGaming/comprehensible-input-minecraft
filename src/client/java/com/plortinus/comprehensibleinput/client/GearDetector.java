@@ -47,6 +47,7 @@ public final class GearDetector {
 				case BOW -> DRAW_BOW;
 				case CROSSBOW -> LOAD_CROSSBOW;
 				case TRIDENT -> RAISE_TRIDENT;
+				case SPEAR -> SpearAttack.spear(stack) ? RAISE_SPEAR : null;
 				case SPYGLASS -> SPY;
 				case TOOT_HORN -> HORN;
 				case BRUSH -> BRUSH;

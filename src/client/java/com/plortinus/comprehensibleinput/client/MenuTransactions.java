@@ -1,6 +1,7 @@
 package com.plortinus.comprehensibleinput.client;
 
 import com.plortinus.comprehensibleinput.Action;
+import com.plortinus.comprehensibleinput.Vocabulary.Event;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.component.DataComponents;
@@ -23,6 +24,34 @@ public final class MenuTransactions {
 		@Override public boolean equals(Object obj) {
 			return obj instanceof Stack s && ItemStack.isSameItemSameComponents(sample, s.sample);
 		}
+	}
+
+	// One accepted menu click can invoke ResultSlot.onTake many times. Keep the
+	// total within this click, even when two clicks happen on the same tick.
+	private static final ScopedValue<CraftResult> CRAFTING = ScopedValue.newInstance();
+	private static final class CraftResult {
+		private final ServerPlayer player;
+		private Event result;
+		private boolean mixed;
+
+		CraftResult(ServerPlayer player) { this.player = player; }
+
+		void add(Event next) {
+			if (result == null) result = next;
+			else if (result.object().equals(next.object()) && result.water() == next.water())
+				result = new Event(CRAFT, next.object(), result.count() + next.count(), next.water());
+			else mixed = true;
+		}
+
+		void confirm() {
+			if (!mixed && result != null) ObjectEvents.confirmed(player, result);
+		}
+	}
+
+	public static void crafted(ServerPlayer player, Event output) {
+		if (output == null) return;
+		if (CRAFTING.isBound() && CRAFTING.get().player == player) CRAFTING.get().add(output);
+		else ObjectEvents.confirmed(player, output);
 	}
 
 	private final Map<Stack, Integer> storage = new HashMap<>();
@@ -85,13 +114,19 @@ public final class MenuTransactions {
 		int before = owned(menu, player, output);
 		int input = cutter ? menu.getSlot(StonecutterMenu.INPUT_SLOT).getItem().getCount() : 0;
 
-		apply.run();
+		if (menu instanceof InventoryMenu || menu instanceof CraftingMenu) {
+			var craft = new CraftResult(player);
+			ScopedValue.where(CRAFTING, craft).run(apply);
+			craft.confirm();
+		} else apply.run();
 
 		if (storageMenu) transferred(menu, player);
 		if (menu instanceof InventoryMenu) {
 			for (int i = 0; i < WORN.length; i++) {
-				if (!armor[i].isEmpty() && player.getItemBySlot(WORN[i]).isEmpty())
-					ObjectEvents.confirmed(player, removed(armor[i], WORN[i]));
+				if (armor[i].isEmpty() || !player.getItemBySlot(WORN[i]).isEmpty()) continue;
+				Action action = removed(armor[i], WORN[i]);
+				if (action != null)
+					ObjectEvents.confirmedFact(player, action, ObjectEvents.item(action, armor[i], 1));
 			}
 		}
 		if (!player.getOffhandItem().isEmpty() && !ItemStack.isSameItemSameComponents(offhand, player.getOffhandItem()))
@@ -100,7 +135,8 @@ public final class MenuTransactions {
 		if (furnace) {
 			var added = menu.getSlot(AbstractFurnaceMenu.FUEL_SLOT).getItem();
 			if (added.has(DataComponents.COOKING_FUEL) && added.getCount() > matching(fuel, added))
-				ObjectEvents.confirmed(player, ADD_FUEL);
+				ObjectEvents.confirmedFact(player, ADD_FUEL,
+						ObjectEvents.item(ADD_FUEL, added, added.getCount() - matching(fuel, added)));
 			int taken = output.getCount() - matching(menu.getSlot(AbstractFurnaceMenu.RESULT_SLOT).getItem(), output);
 			if (taken > 0 && owned(menu, player, output) - before == taken)
 				ObjectEvents.confirmed(player, ObjectEvents.item(COLLECT_OUTPUT, output, taken));

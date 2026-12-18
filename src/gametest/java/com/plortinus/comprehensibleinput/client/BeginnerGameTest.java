@@ -242,13 +242,13 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 				if (context.computeOnClient(c -> mod.caption.visible())) throw new AssertionError("Jump showed a card");
 				// Collect immediately on landing. No movement timer should delay the pickup.
 				world.getServer().runCommand("execute at @p run summon item ~ ~ ~ {Item:{id:'minecraft:stick',count:1}}");
-				context.waitFor(c -> mod.caption.current() != null && mod.caption.current().chinese().equals("我捡到了木棍。"), 15);
+				context.waitFor(c -> mod.caption.current() != null && mod.caption.current().chinese().equals("我拿到了一根木棍。"), 15);
 				var stick = context.computeOnClient(c -> mod.currentOrLatest());
 				context.takeScreenshot("beginner-jump-pickup-stick");
 				context.runOnClient(c -> c.options.keyShift.setDown(true));
 				expectQuietMovement(context, mod, "我蹲着。", beforeMovement, stick);
 				context.runOnClient(c -> c.options.keyShift.setDown(false));
-				if (voice) context.waitFor(c -> heard.size() == 5 && heard.getLast().equals("我捡到了木棍。"), 100);
+				if (voice) context.waitFor(c -> heard.size() == 5 && heard.getLast().equals("我拿到了一根木棍。"), 100);
 				context.waitFor(c -> !mod.caption.visible(), 200);
 
 				// Run away from the earlier plant drops, then walk after a separate pickup.
@@ -279,11 +279,11 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 				context.waitTicks(80);
 				String apple = "execute at @p run summon item ~ ~ ~ {Item:{id:'minecraft:apple',count:1}}";
 				world.getServer().runCommand(apple);
-				context.waitFor(c -> mod.recent.getFirst().sentence().chinese().equals("我捡到了苹果。"), 15);
+				context.waitFor(c -> mod.recent.getFirst().sentence().chinese().equals("我捡到了一个苹果。"), 15);
 				context.runOnClient(c -> {
 					if (!mod.caption.current().chinese().equals("我捡到了甘蔗。")) throw new AssertionError("Pickup interrupted a card");
 					if (voice && (!heard.equals(List.of("我在挖土。", "我在敲木头。", "我除掉了草。", "我摘了一朵花。",
-							"我捡到了木棍。", "我捡到了沙子。", "我捡到了甘蔗。")) || times.getLast() - times.getFirst() >= 1200))
+							"我拿到了一根木棍。", "我捡到了沙子。", "我捡到了甘蔗。")) || times.getLast() - times.getFirst() >= 1200))
 						throw new AssertionError(heard + " " + times);
 					if (mod.recent.stream().anyMatch(a -> a.sentence().action() == Action.CHOPPING))
 						throw new AssertionError("Bare hand reported as chopping");
@@ -292,7 +292,7 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 				context.waitFor(c -> !mod.caption.reading(), 80);
 				// A real second pickup, less than 30 ticks after the first one.
 				world.getServer().runCommand(apple);
-				expect(context, mod, "我捡到了苹果。", "pickup");
+				expect(context, mod, "我捡到了一个苹果。", "pickup");
 				// Stop a new action before the apple card expires. It is history only, even after the fade.
 				var crop = context.computeOnClient(c -> c.player.blockPosition().south(2));
 				world.getServer().runCommand("setblock " + position(crop) + " stone");
@@ -325,18 +325,18 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 						});
 					}
 				}
-				expect(context, mod, "我收获了小麦。", "harvest");
+				expect(context, mod, "我收了小麦。", "harvest");
 				if (voice) context.waitFor(c -> heard.size() == 10, 100);
 				String looseWheat = "execute at @p run summon item ~ ~ ~ {Item:{id:'minecraft:wheat',count:1}}";
 				// Drops from the real crop may land just beyond pickup range. Guarantee a
 				// separate pickup while the harvest is still visible, then check its own entry.
-				int wheatBefore = context.computeOnClient(c -> mod.history.find(ActionLog.Filter.QUIET, "我捡到了小麦。").size());
+				int wheatBefore = context.computeOnClient(c -> mod.history.find(ActionLog.Filter.QUIET, "我拿到了小麦。").size());
 				world.getServer().runCommand(looseWheat);
-				context.waitFor(c -> mod.history.find(ActionLog.Filter.QUIET, "我捡到了小麦。").size() > wheatBefore, 30);
+				context.waitFor(c -> mod.history.find(ActionLog.Filter.QUIET, "我拿到了小麦。").size() > wheatBefore, 30);
 				context.runOnClient(c -> {
 					if (mod.caption.current().action() != Action.HARVEST || mod.currentOrLatest().sentence().action() != Action.HARVEST)
 						throw new AssertionError("A pickup replaced the harvest");
-					if (voice && !heard.subList(7, 10).equals(List.of("我捡到了苹果。", "我捡到了种子。", "我收获了小麦。")))
+					if (voice && !heard.subList(7, 10).equals(List.of("我捡到了一个苹果。", "我捡到了种子。", "我收了小麦。")))
 						throw new AssertionError(heard);
 					checkSimultaneous(mod);
 					System.out.println("Verified fresh pickups, simultaneous event priority and mature wheat only");
@@ -353,12 +353,12 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 				VoiceMenuTest.clickSlot(context, 0);
 				context.waitFor(c -> c.gui.screen() instanceof InventoryScreen && mod.caption.showingCraft()
 						&& c.player.inventoryMenu.getCarried().is(Items.OAK_PLANKS)
-						&& (!voice || heard.size() == 11 && heard.getLast().equals("我做了木板。")), 100);
+						&& (!voice || heard.size() == 11 && heard.getLast().equals("我做了四块木板。")), 100);
 				VoiceMenuTest.clickSlot(context, 9);
 				context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 				context.waitFor(c -> c.gui.screen() == null);
-				expect(context, mod, "我做了木板。", "craft");
-				if (voice) context.waitFor(c -> heard.size() == 11 && heard.getLast().equals("我做了木板。"), 100);
+				expect(context, mod, "我做了四块木板。", "craft");
+				if (voice) context.waitFor(c -> heard.size() == 11 && heard.getLast().equals("我做了四块木板。"), 100);
 				System.out.println("Verified craft narration immediately after reading in inventory");
 
 				// Dig by hand to exercise the core action, then collect a different item while reading.
@@ -385,11 +385,11 @@ public final class BeginnerGameTest implements FabricClientGameTest {
 				// A loose wheat item can be picked up without ever touching a crop.
 				context.waitFor(c -> !mod.caption.visible(), 180);
 				world.getServer().runCommand(looseWheat);
-				expect(context, mod, "我捡到了小麦。", "pickup-wheat");
-				if (voice) context.waitFor(c -> heard.size() == 13 && heard.getLast().equals("我捡到了小麦。"), 100);
+				expect(context, mod, "我拿到了小麦。", "pickup-wheat");
+				if (voice) context.waitFor(c -> heard.size() == 13 && heard.getLast().equals("我拿到了小麦。"), 100);
 				context.runOnClient(c -> {
 					if (mod.caption.current().action() != Action.PICKUP
-							|| !mod.currentOrLatest().sentence().english().equals("I picked up some wheat."))
+							|| !mod.currentOrLatest().sentence().english().equals("I got some wheat."))
 						throw new AssertionError("A loose wheat item was confused with a harvest");
 					System.out.println("Verified separate wheat harvest and pickup captions, audio and replay targets");
 					mod.selectLevel(LearningLevel.INTERMEDIATE);

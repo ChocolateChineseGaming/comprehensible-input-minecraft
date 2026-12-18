@@ -70,7 +70,7 @@ public final class StationsGameTest implements FabricClientGameTest {
 				context.waitFor(c -> c.player.containerMenu.getSlot(2).getItem().is(Items.EMERALD));
 				game.unchanged(TRADE, trade);
 				game.click(2, ContainerInput.PICKUP);
-				game.expect(TRADE, "我交易成功了。");
+				game.expect(TRADE, "交易成功了。");
 				game.click(3, ContainerInput.PICKUP);
 				game.closeMenu();
 				game.unchanged(TRADE, trade + 1);

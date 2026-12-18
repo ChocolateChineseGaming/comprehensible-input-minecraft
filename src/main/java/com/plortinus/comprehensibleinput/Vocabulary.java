@@ -15,8 +15,14 @@ public final class Vocabulary {
 			this(chinese, pinyin, english, article, category, classifier, null, null);
 		}
 	}
-	// Only the crafting grid can attest to the ingredients. Older history entries default to false.
-	public record Event(Action action, String object, int count, boolean water, String tool, boolean materialConfirmed) {
+	public enum Placement { ROOT, EXTENSION, HANGING, STANDING, FROM_ITEM }
+
+	// Older history entries have no placement evidence and default to unconfirmed ingredients.
+	public record Event(Action action, String object, int count, boolean water, String tool, boolean materialConfirmed,
+			Placement placement) {
+		public Event(Action action, String object, int count, boolean water, String tool, boolean materialConfirmed) {
+			this(action, object, count, water, tool, materialConfirmed, null);
+		}
 		public Event(Action action, String object, int count, boolean water, String tool) {
 			this(action, object, count, water, tool, false);
 		}
@@ -24,7 +30,13 @@ public final class Vocabulary {
 		public Event(Action action, String object, int count) { this(action, object, count, false); }
 		public String key() {
 			return action.key() + "_" + object.replace("/minecraft:", "_") + (water ? "_water" : "")
-					+ (tool == null ? "" : "_with_" + tool.replace("/minecraft:", "_"));
+					+ (tool == null ? "" : "_with_" + tool.replace("/minecraft:", "_"))
+					+ (placement == null ? "" : "_" + placement.name().toLowerCase(Locale.ROOT));
+		}
+		public Event withPlacement(Placement evidence) {
+			if (action != Action.PLACE || count != 1 || !placements(object).contains(Objects.requireNonNull(evidence)))
+				throw new IllegalArgumentException("Invalid placement evidence for " + object);
+			return new Event(action, object, count, water, tool, materialConfirmed, evidence);
 		}
 		public Event withoutTool() { return tool == null ? this : new Event(action, object, count, water); }
 		public Event withCraftMaterial() {
@@ -39,12 +51,13 @@ public final class Vocabulary {
 	private final Map<String, List<List<String>>> templates = read("templates", new TypeToken<>() {});
 	private record GearRule(String kind, String targets, String offlineTargets, List<List<String>> lines,
 			List<List<String>> withTool) {}
+	private static final Map<String, GearRule> GEAR = read("gear", new TypeToken<>() {});
+	private static final Set<String> ATTACK_TARGETS = Set.of(GEAR.get("attack").targets.split(" "));
 	private final Map<Action, Set<String>> gear = new EnumMap<>(Action.class);
 	private final List<Event> offlineGear = new ArrayList<>();
 
 	public Vocabulary() {
-		Map<String, GearRule> rules = read("gear", new TypeToken<>() {});
-		rules.forEach((name, rule) -> {
+		GEAR.forEach((name, rule) -> {
 			var action = Action.valueOf(name.toUpperCase(Locale.ROOT));
 			if (!action.generated || templates.putIfAbsent(name, rule.lines) != null || rule.lines.size() < 2)
 				throw new IllegalArgumentException(name);
@@ -68,6 +81,10 @@ public final class Vocabulary {
 	}
 
 	List<Event> gearEvents() { return List.copyOf(offlineGear); }
+
+	static boolean attackTarget(String key) {
+		return key.startsWith("entity/minecraft:") && ATTACK_TARGETS.contains(key.substring("entity/minecraft:".length()));
+	}
 
 	public Event attack(Event held, Event target) {
 		if (target == null || target.action != Action.ATTACK || !target.object.startsWith("entity/")
@@ -100,6 +117,12 @@ public final class Vocabulary {
 		};
 	}
 
+	// A picked plant is a block, but its item carries the reviewed classifier.
+	boolean singleBlossom(Event event) {
+		var item = words.get(event.object.replace("block/", "item/"));
+		return item != null && item.classifier.equals("朵");
+	}
+
 	public Sentence lookup(Event event) {
 		if (!supports(event) || event.action != Action.LOOK) throw new IllegalArgumentException("Invalid lookup");
 		var word = wordFor(event);
@@ -119,30 +142,78 @@ public final class Vocabulary {
 		return key.endsWith("_door") || key.endsWith("_trapdoor") || key.endsWith("_fence_gate");
 	}
 
+	public static boolean stackablePlant(String key) {
+		return key.equals("block/minecraft:sugar_cane") || key.equals("block/minecraft:cactus");
+	}
+
+	// A planted crop or a wire is a different object from the stack used to place it.
+	// Only these exact pairs can supply the missing noun in a placement sentence.
+	public static String placementItem(String block) {
+		return switch (block) {
+			case "block/minecraft:torchflower_crop" -> "minecraft:torchflower_seeds";
+			case "block/minecraft:pitcher_crop" -> "minecraft:pitcher_pod";
+			case "block/minecraft:cocoa" -> "minecraft:cocoa_beans";
+			case "block/minecraft:cave_vines" -> "minecraft:glow_berries";
+			case "block/minecraft:redstone_wire" -> "minecraft:redstone";
+			case "block/minecraft:powder_snow" -> "minecraft:powder_snow_bucket";
+			default -> null;
+		};
+	}
+
+	public static List<Placement> placements(String key) {
+		if (stackablePlant(key)) return List.of(Placement.ROOT, Placement.EXTENSION);
+		if (key.equals("block/minecraft:lantern") || key.equals("block/minecraft:soul_lantern"))
+			return List.of(Placement.HANGING, Placement.STANDING);
+		return placementItem(key) == null ? List.of() : List.of(Placement.FROM_ITEM);
+	}
+
+	// 26.4 small_flowers. The broader flowers tag includes leaves, shrubs and a propagule.
+	public static boolean pottableFlower(String key) {
+		if (!key.startsWith("block/minecraft:")) return false;
+		return switch (key.substring("block/minecraft:".length())) {
+			case "poppy", "dandelion", "blue_orchid", "allium", "azure_bluet", "cornflower",
+					"lily_of_the_valley", "oxeye_daisy", "red_tulip", "orange_tulip", "pink_tulip", "white_tulip",
+					"open_eyeblossom", "closed_eyeblossom", "wither_rose", "torchflower", "golden_dandelion" -> true;
+			default -> false;
+		};
+	}
+
+	static boolean tallFlower(String key) {
+		return switch (key) {
+			case "block/minecraft:sunflower", "block/minecraft:lilac", "block/minecraft:peony",
+					"block/minecraft:rose_bush" -> true;
+			default -> false;
+		};
+	}
+
 	// Avoid guessing from a drop. Only the original crop block knows whether it was mature.
 	public static Action removedPlant(String block, boolean mature) {
 		if (!block.startsWith("block/minecraft:")) return null;
+		if (pottableFlower(block) || tallFlower(block)) return Action.PICK_FLOWER;
 		return switch (block.substring("block/minecraft:".length())) {
 			case "short_grass", "tall_grass" -> Action.CLEAR_GRASS;
 			case "wheat", "potatoes", "carrots", "beetroots" -> mature ? Action.HARVEST : null;
-			case "poppy", "dandelion", "blue_orchid", "allium", "azure_bluet", "cornflower",
-					"lily_of_the_valley", "oxeye_daisy", "red_tulip", "orange_tulip", "pink_tulip",
-					"white_tulip" -> Action.PICK_FLOWER;
+			case "wildflowers", "pink_petals", "cactus_flower", "spore_blossom", "chorus_flower" -> Action.PICK_FLOWER;
 			default -> null;
 		};
 	}
 
 	public boolean supports(Event event) {
 		if (event == null || event.count < 1) return false;
+		if (event.placement != null && (event.action != Action.PLACE || event.count != 1
+				|| !placements(event.object).contains(event.placement))) return false;
 		if (event.materialConfirmed && (event.action != Action.CRAFT || event.count != 1
 				|| !event.object.endsWith("_pickaxe"))) return false;
 		if (event.tool != null && (event.action != Action.ATTACK || !gear.get(Action.STRIKE).contains(event.tool))) return false;
 		Word word = wordFor(event);
 		if (word == null || Set.of("item/minecraft:air", "block/minecraft:air", "block/minecraft:cave_air",
 				"block/minecraft:void_air").contains(event.object)) return false;
-		if (gear.containsKey(event.action)) return event.count == 1 && !event.water && gear.get(event.action).contains(event.object);
+		// One crossbow trigger can launch multiple arrows. The count is the confirmed projectile count.
+		if (gear.containsKey(event.action)) return (event.count == 1 || event.action == Action.SHOOT_CROSSBOW)
+				&& !event.water && gear.get(event.action).contains(event.object);
 		if (event.count != 1 && switch (event.action) {
-			case PLACE, BREAK_BLOCK, OPEN, OPEN_DOOR, CLOSE_DOOR, EAT, FINISH_EATING, DRINK -> true;
+			case BREAK_BLOCK -> event.count > 4 || !(event.object.equals("block/minecraft:candle") || event.object.endsWith("_candle"));
+			case PLACE, OPEN, OPEN_DOOR, CLOSE_DOOR, EAT, FINISH_EATING, DRINK -> true;
 			case LOOK -> !event.object.startsWith("item/");
 			default -> false;
 		}) return false;
@@ -162,6 +233,8 @@ public final class Vocabulary {
 							"entity/minecraft:mannequin").contains(event.object);
 			case FEED -> event.count == 1 && FEEDABLE.contains(event.object);
 			case TAME -> event.count == 1 && TAMABLE.contains(event.object);
+			case PLACE_CUSHION -> event.count == 1 && !event.water && item && event.object.endsWith("_cushion");
+			case RELEASE_FISH -> event.count == 1 && !event.water && bucketFish(event.object);
 			case FINISH_DIG, FINISH_REMOVE -> event.count == 1 && finishedBlock(event.object) == event.action;
 			case BREAK_BLOCK, PLACE -> block;
 			case CLEAR_GRASS, PICK_FLOWER, HARVEST -> event.count == 1 && removedPlant(event.object, true) == event.action;
@@ -177,6 +250,14 @@ public final class Vocabulary {
 		};
 	}
 
+	public static boolean bucketFish(String object) {
+		return switch (object) {
+			case "entity/minecraft:cod", "entity/minecraft:salmon", "entity/minecraft:tropical_fish",
+					"entity/minecraft:pufferfish" -> true;
+			default -> false;
+		};
+	}
+
 	private static final Set<String> TAMABLE = Set.of("entity/minecraft:wolf", "entity/minecraft:cat",
 			"entity/minecraft:parrot", "entity/minecraft:horse", "entity/minecraft:donkey", "entity/minecraft:mule",
 			"entity/minecraft:llama", "entity/minecraft:trader_llama", "entity/minecraft:nautilus",
@@ -187,21 +268,33 @@ public final class Vocabulary {
 			"entity/minecraft:mooshroom", "entity/minecraft:bee", "entity/minecraft:turtle", "entity/minecraft:frog",
 			"entity/minecraft:sniffer", "entity/minecraft:armadillo");
 
+	// Only a confirmed removal may use these result verbs. Harvesting and picking up
+	// a drop are separate observations, even when the block vanished in one tick.
+	static boolean knockedOff(String object) {
+		return switch (object) {
+			case "block/minecraft:flower_pot", "block/minecraft:icicle", "block/minecraft:mushroom_stem",
+					"block/minecraft:brown_mushroom_block", "block/minecraft:red_mushroom_block" -> true;
+			default -> false;
+		};
+	}
+
 	public static Action finishedBlock(String object) {
 		if (!object.startsWith("block/minecraft:")) return null;
+		if (knockedOff(object)) return Action.FINISH_REMOVE;
 		return switch (object.substring("block/minecraft:".length())) {
 			case "sand", "red_sand", "dirt", "gravel", "clay", "mud", "snow", "snow_block", "stone", "deepslate",
 					"cobblestone", "coal_ore", "iron_ore", "gold_ore", "diamond_ore", "copper_ore",
 					"deepslate_coal_ore", "deepslate_iron_ore", "deepslate_diamond_ore" -> Action.FINISH_DIG;
 			case "torch", "wall_torch", "ladder", "crafting_table", "furnace", "chest", "barrel",
-					"smoker", "blast_furnace", "brewing_stand", "bookshelf", "scaffolding" -> Action.FINISH_REMOVE;
+					"smoker", "blast_furnace", "brewing_stand", "bookshelf", "scaffolding",
+					"bee_nest", "dried_kelp_block" -> Action.FINISH_REMOVE;
 			default -> null;
 		};
 	}
 
 	public Sentence next(Event event, RandomGenerator random) {
 		if (!supports(event)) throw new IllegalArgumentException("Invalid action and object: " + event);
-		if (event.action == Action.HOTBAR) return render(event, 0);
+		if (event.action == Action.HOTBAR || event.action == Action.DROP) return render(event, 0);
 		var variants = variants(event);
 		int skip = last.getOrDefault(event.key(), -1);
 		int index = random.nextInt(skip < 0 || variants.size() == 1 ? variants.size() : variants.size() - 1);
@@ -214,6 +307,18 @@ public final class Vocabulary {
 	private static final String[] READINGS = {"líng","yī","èr","sān","sì","wǔ","liù","qī","bā","jiǔ","shí"};
 
 	static String number(int n, List<String> py, boolean useLiang) {
+		if (n < 0 || n > 9999) throw new IllegalArgumentException("Unsupported count: " + n);
+		if (n >= 100) {
+			int unit = n >= 1000 ? 1000 : 100;
+			String prefix = number(n / unit, py, useLiang) + (unit == 1000 ? "千" : "百");
+			py.add(unit == 1000 ? "qiān" : "bǎi");
+			int rest = n % unit;
+			if (rest == 0) return prefix;
+			if (rest < unit / 10) prefix += number(0, py, false);
+			// 10 starts with 十, but 110 ends in 一十. Only a standalone 2 takes 两.
+			if (rest >= 10 && rest < 20) prefix += number(1, py, false);
+			return prefix + number(rest, py, false);
+		}
 		if (n == 0) {
 			py.add(READINGS[0]);
 			return NUMBERS[0];
@@ -243,7 +348,7 @@ public final class Vocabulary {
 		String key = object.substring(object.indexOf(':') + 1);
 		return key.endsWith("_log") || (key.startsWith("potted_") && key.endsWith("_sapling"))
 				|| switch (key) {
-					case "bamboo_sapling", "furnace", "torch", "redstone_torch", "soul_torch", "painting",
+					case "bamboo_sapling", "furnace", "torch", "redstone_torch", "soul_torch", "painting", "powder_snow_bucket",
 							"snowball", "cookie", "turtle_helmet", "stone", "cobblestone", "ice", "obsidian",
 							"dirt", "cooked_cod", "cooked_salmon", "cooked_beef", "porkchop", "cooked_porkchop" -> true;
 					default -> false;
@@ -271,7 +376,26 @@ public final class Vocabulary {
 		return noun + "s";
 	}
 
+	// A grid output proves what was taken. Gems, crops and raw materials can be
+	// recovered from a storage block. A single ingot also has distinct recipes.
+	static boolean recoveredFromGrid(Event event) {
+		if (event.action != Action.CRAFT) return false;
+		return switch (event.object) {
+			case "item/minecraft:wheat", "item/minecraft:coal", "item/minecraft:diamond",
+					"item/minecraft:emerald", "item/minecraft:dried_kelp", "item/minecraft:melon",
+					"item/minecraft:melon_seeds", "item/minecraft:pumpkin_seeds", "item/minecraft:honey_bottle",
+					"item/minecraft:raw_iron", "item/minecraft:raw_copper", "item/minecraft:raw_gold",
+					"item/minecraft:redstone", "item/minecraft:lapis_lazuli", "item/minecraft:slime_ball" -> true;
+			case "item/minecraft:iron_ingot", "item/minecraft:copper_ingot", "item/minecraft:gold_ingot",
+					"item/minecraft:netherite_ingot", "item/minecraft:iron_nugget", "item/minecraft:copper_nugget",
+					"item/minecraft:gold_nugget" -> event.count > 1;
+			default -> false;
+		};
+	}
+
 	private List<List<String>> variants(Event event) {
+		if (recoveredFromGrid(event)) return templates.get("collect_output");
+		if (event.action == Action.FINISH_REMOVE && knockedOff(event.object)) return templates.get("knock_off");
 		return templates.get(event.tool == null ? event.action.key() : "attack_with_tool");
 	}
 
@@ -292,7 +416,9 @@ public final class Vocabulary {
 					template.get(1).replace("{tool}", String.join(" ", tool.pinyin)),
 					template.get(2).replace("{tool}", tool.article + " " + tool.english.toLowerCase(Locale.ROOT)));
 		}
-		String id = "obj_" + event.key() + "_" + index;
+		// History retains the actual stack in the observation. Every ordinary drop teaches one sentence.
+		String id = event.action == Action.DROP ? "study_drop_any_0" : "obj_" + event.key() + "_" + index;
+		if (recoveredFromGrid(event)) id += "_output";
 		if (event.action == Action.WEAR_HEAD || event.action == Action.WEAR_ARMOR) id += "_put_on";
 		if (!template.getFirst().contains("{object}")) {
 			return new Sentence(id, template.getFirst(), List.of(template.get(1).split(" ")), template.get(2), event.action);
@@ -303,6 +429,11 @@ public final class Vocabulary {
 			template = List.of(template.getFirst().replace("吃", "喝"), template.get(1).replace("chī", "hē"), template.get(2));
 		}
 		Word word = wordFor(event);
+		// Say the conjunction naturally. Lookup and the inventory detail keep the registry name.
+		if (event.object.equals("item/minecraft:writable_book")) {
+			word = new Word("书和笔", List.of("shū", "hé", "bǐ"), word.english, word.article, word.category, "");
+			id += "_pair";
+		}
 		if (event.action == Action.DRINK) {
 			word = switch (event.object) {
 				case "item/minecraft:milk_bucket" -> new Word("牛奶", List.of("niú", "nǎi"), "milk", "", "drink", "");
@@ -323,7 +454,7 @@ public final class Vocabulary {
 		String chineseNoun = word.chinese;
 		boolean countable = !word.classifier.isEmpty() && switch (event.action) {
 			case BREAK_BLOCK, EAT, DRINK, SHOVELING, PICKAXE_MINING, CLIPPING, STRIKE, WEAR_HEAD, WEAR_ARMOR -> false;
-			case HAVE -> event.count < 100;
+			case HAVE -> event.count <= 9999;
 			default -> event.count == 1;
 		};
 		if (countable) {
@@ -340,7 +471,11 @@ public final class Vocabulary {
 		String chinese = template.getFirst().replace("{object}", quantity + chineseNoun);
 		if (event.action == Action.LOOK || !suffix.isEmpty() || (event.action == Action.DRINK && event.object.endsWith(":ominous_bottle"))) id += "_v2";
 		if (countable) id += (revisedCount(event.object) ? "_unit2" : "") + "_n" + event.count;
+		else if (event.action == Action.HAVE) id += "_qty" + event.count;
 		else if (event.count > 1 && !word.article.isEmpty()) id += "_many";
-		return new Sentence(id, chinese, py, template.get(2).replace("{object}", english), event.action);
+		// The inventory counts game items. A stack of wheat does not tell us how
+		// many stalks, grains or bundles it represents. Keep that count visual.
+		String detail = event.action == Action.HAVE && !countable ? wordFor(event).chinese + " × " + event.count : null;
+		return new Sentence(id, chinese, py, template.get(2).replace("{object}", english), event.action, detail);
 	}
 }

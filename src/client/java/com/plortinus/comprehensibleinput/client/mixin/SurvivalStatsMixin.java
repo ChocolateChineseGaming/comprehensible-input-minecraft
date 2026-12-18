@@ -3,6 +3,7 @@ package com.plortinus.comprehensibleinput.client.mixin;
 import com.plortinus.comprehensibleinput.Action;
 import com.plortinus.comprehensibleinput.Vocabulary.Event;
 import com.plortinus.comprehensibleinput.client.ObjectEvents;
+import com.plortinus.comprehensibleinput.client.SpearAttack;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +29,7 @@ abstract class SurvivalStatsMixin {
 		if (amount <= 0) return;
 		var player = (ServerPlayer) (Object) this;
 		if (stat.getType() == Stats.CUSTOM) {
+			if (stat.getValue().equals(Stats.DAMAGE_DEALT) && SpearAttack.active(player)) return;
 			ObjectEvents.confirmed(player, custom((Identifier) stat.getValue()));
 		} else if (stat.getType() == Stats.ITEM_USED && stat.getValue() instanceof Item item) {
 			ObjectEvents.confirmed(player, used(item));
@@ -39,7 +41,7 @@ abstract class SurvivalStatsMixin {
 		} else if (stat.getType() == Stats.ENTITY_KILLED && stat.getValue() instanceof EntityType<?> type) {
 			// A generic MOB_KILLS counter would lose the actual target.
 			if (type != EntityTypes.PLAYER && type != EntityTypes.ARMOR_STAND && type != EntityTypes.MANNEQUIN)
-				ObjectEvents.confirmed(player, new Event(DEFEAT, "entity/" + BuiltInRegistries.ENTITY_TYPE.getKey(type), 1));
+				SpearAttack.defeat(player, new Event(DEFEAT, "entity/" + BuiltInRegistries.ENTITY_TYPE.getKey(type), 1));
 		}
 	}
 
@@ -59,11 +61,9 @@ abstract class SurvivalStatsMixin {
 		if (id.equals(Stats.INTERACT_WITH_CAMPFIRE)) return ADD_CAMPFIRE;
 		if (id.equals(Stats.FISH_CAUGHT)) return CATCH_FISH;
 		if (id.equals(Stats.ANIMALS_BRED)) return BREED;
-		if (id.equals(Stats.POT_FLOWER)) return POT_FLOWER;
 		if (id.equals(Stats.ENCHANT_ITEM)) return ENCHANT;
 		if (id.equals(Stats.PLAY_NOTEBLOCK)) return PLAY_NOTE;
 		if (id.equals(Stats.PLAY_RECORD)) return START_RECORD;
-		if (id.equals(Stats.FILL_CAULDRON)) return FILL_CAULDRON;
 		if (id.equals(Stats.CLEAN_ARMOR)) return WASH_ARMOR;
 		if (id.equals(Stats.CLEAN_BANNER)) return WASH_BANNER;
 		if (id.equals(Stats.DAMAGE_DEALT)) return HIT_TARGET;
@@ -76,7 +76,6 @@ abstract class SurvivalStatsMixin {
 		if (item == Items.EGG || item == Items.BROWN_EGG || item == Items.BLUE_EGG) return THROW_EGG;
 		if (item == Items.SNOWBALL) return THROW_SNOWBALL;
 		if (item == Items.ENDER_PEARL) return THROW_PEARL;
-		if (item == Items.SPLASH_POTION || item == Items.LINGERING_POTION) return THROW_POTION;
 		if (item == Items.MAP) return MAKE_MAP;
 		if (item == Items.ENDER_EYE) return THROW_EYE;
 		if (item == Items.FIREWORK_ROCKET) return LAUNCH_FIREWORK;

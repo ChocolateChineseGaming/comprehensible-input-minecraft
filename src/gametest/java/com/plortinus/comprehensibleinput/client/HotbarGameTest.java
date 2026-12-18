@@ -6,6 +6,7 @@ import com.plortinus.comprehensibleinput.ActionLog;
 import com.plortinus.comprehensibleinput.LearningLevel;
 import com.plortinus.comprehensibleinput.NarrationPace;
 import com.plortinus.comprehensibleinput.PackagedSpeech;
+import com.plortinus.comprehensibleinput.Vocabulary.Event;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
@@ -57,8 +58,15 @@ public final class HotbarGameTest implements FabricClientGameTest {
 			var previousVoice = context.computeOnClient(c -> mod.selectedVoice);
 			boolean pinyin = context.computeOnClient(c -> prefs.pinyin());
 			boolean english = context.computeOnClient(c -> prefs.english());
-			boolean packed = !PackagedSpeech.voices().isEmpty();
-			boolean voice = packed || context.computeOnClient(c -> mod.canSynthesize(Voice.FALLBACK.getFirst()));
+			boolean voice = context.computeOnClient(c -> {
+				var word = mod.vocabulary.render(new Event(Action.HOTBAR, "item/minecraft:stick", 1), 0);
+				var reader = mod.readingVoice(Voice.FALLBACK.getFirst(), word, LearningLevel.BEGINNER);
+				if (Voice.PORTABLE && reader.bundledSuffix() != null)
+					throw new AssertionError("Expected on-demand speech for item names");
+				return reader.bundledSuffix() != null || mod.canSynthesize(reader);
+			});
+			if (!voice && Boolean.getBoolean("comprehensibleInput.requireLocalTts"))
+				throw new AssertionError("No Mandarin voice for item names");
 			var heard = new ArrayList<String>();
 			SoundEventListener listener = (sound, event, range, relative) -> {
 				if (!(sound instanceof SpeechSound)) return;
@@ -66,10 +74,10 @@ public final class HotbarGameTest implements FabricClientGameTest {
 				var line = card.sentence();
 				if (line.action() == Action.HOTBAR) {
 					if (card.rate() != prefs.level().speechRate) throw new AssertionError("Wrong voice rate " + card);
-					if (packed) {
-						String id = PackagedSpeech.recording(Voice.FALLBACK.getFirst().name(), line.chinese(), card.rate());
-						if (id == null || !id.equals(sound.getIdentifier().getPath()) || !id.equals(card.suffix()))
-							throw new AssertionError("Wrong hotbar clip " + card);
+					if (Voice.PORTABLE) {
+						if (card.suffix() != null || !mod.canSynthesize(new Voice(card))
+								|| PackagedSpeech.recording(PackagedSpeech.PUBLIC_NARRATOR, line.chinese(), card.rate()) != null)
+							throw new AssertionError("Expected a local hotbar reading " + card);
 					}
 				}
 				heard.add(line.chinese());
@@ -82,7 +90,7 @@ public final class HotbarGameTest implements FabricClientGameTest {
 				mod.selectPace(NarrationPace.DEFAULT);
 				if (!pinyin) prefs.togglePinyin();
 				if (!english) prefs.toggleEnglish();
-				mod.selectedVoice = packed ? new Voice("Unavailable test voice", null) : Voice.FALLBACK.getFirst();
+				mod.selectedVoice = Voice.FALLBACK.getFirst();
 				c.getSoundManager().addListener(listener);
 			});
 			try {
@@ -268,7 +276,7 @@ public final class HotbarGameTest implements FabricClientGameTest {
 				System.out.println("Verified distinct pickaxe materials and level-specific tool names");
 				// Equip just after the word starts. The item leaves the hand
 				// immediately, but the sound needs time to reach the second syllable.
-				if (Voice.PORTABLE) {
+				if (Voice.PORTABLE && voice) {
 					context.waitFor(c -> c.gui.screen() == null && !c.isPaused());
 					world.getServer().runCommand(put + "6 with iron_helmet");
 					context.waitFor(c -> c.player.getInventory().getItem(6).is(Items.IRON_HELMET));

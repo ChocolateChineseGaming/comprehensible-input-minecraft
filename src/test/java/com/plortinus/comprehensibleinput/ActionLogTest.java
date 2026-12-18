@@ -72,9 +72,13 @@ class ActionLogTest {
 		try (var log = new ActionLog(file)) {
 			long first = log.add(card, oak, Status.SHOWN);
 			long second = log.add(card, birch, Status.QUIET);
+			long occurred = log.entry(second).time();
 			log.status(first, Status.INTERRUPTED);
 			log.updateVoice(first, fallback);
 			log.status(second, Status.SHOWN);
+			assertEquals(occurred, log.entry(second).time());
+			assertEquals(birch, log.entry(second).observation());
+			assertEquals(Status.SHOWN, log.entry(second).status());
 			log.add(card, oak, Status.QUIET);
 			assertEquals(List.of(3L, 2L, 1L), log.find(ALL, "").stream().map(ActionLog.Entry::id).toList());
 		}
@@ -97,6 +101,7 @@ class ActionLogTest {
 		var file = temp.resolve("log.jsonl");
 		try (var log = new ActionLog(file)) {
 			for (int i = 1; i <= 2 * ActionLog.LIMIT; i++) log.add(card, oak, Status.SHOWN);
+			assertNull(log.entry(1));
 			log.status(1, Status.INTERRUPTED);
 			log.status(2 * ActionLog.LIMIT - 1, Status.REPLACED);
 		}

@@ -4,6 +4,7 @@ import com.plortinus.comprehensibleinput.Action;
 import com.plortinus.comprehensibleinput.Vocabulary.Event;
 import com.plortinus.comprehensibleinput.client.GearDetector;
 import com.plortinus.comprehensibleinput.client.ObjectEvents;
+import com.plortinus.comprehensibleinput.client.SpearAttack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(MultiPlayerGameMode.class)
 abstract class InteractionMixin {
+	// Remote clients can witness the local thrust, but cannot attribute server damage.
+	@Inject(method = "piercingAttack", at = @At("RETURN"))
+	private void remoteJab(CallbackInfo ci) {
+		var client = Minecraft.getInstance();
+		var player = client.player;
+		if (client.getSingleplayerServer() == null && player != null && !player.isSpectator()
+				&& SpearAttack.spear(player.getMainHandItem())) ObjectEvents.fact(Action.SPEAR_JAB);
+	}
+
 	// This is an attack request against an entity. It proves neither contact nor damage.
 	@Inject(method = "attack", at = @At("HEAD"))
 	private void attackRequested(Player player, Entity target, CallbackInfo ci) {

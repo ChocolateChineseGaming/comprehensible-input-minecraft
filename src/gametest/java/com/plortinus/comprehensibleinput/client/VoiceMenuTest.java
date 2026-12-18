@@ -3,7 +3,7 @@ package com.plortinus.comprehensibleinput.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.plortinus.comprehensibleinput.Action;
 import com.plortinus.comprehensibleinput.ActionLog;
-import com.plortinus.comprehensibleinput.Environment;
+import com.plortinus.comprehensibleinput.Vocabulary.Event;
 import com.plortinus.comprehensibleinput.LearningLevel;
 import com.plortinus.comprehensibleinput.PackagedSpeech;
 import net.fabricmc.api.ClientModInitializer;
@@ -292,14 +292,17 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.takeScreenshot("apple-count");
 			lookupToHistory(context);
 			checkHistory(context, "三个苹果");
-			context.clickScreenButton("Back");
-			context.clickScreenButton("Items & World");
-			context.clickScreenButton("comprehensible-input.looking");
-			lookupToHistory(context);
-			checkHistory(context, "书架");
 			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
+			context.getInput().pressKey(InputConstants.KEY_TAB);
+			context.waitFor(c -> mod.caption.visible() && mod.caption.current().chinese().equals("书架"), 30);
+			context.runOnClient(c -> {
+				var saved = mod.history.find(ActionLog.Filter.ALL, "书架").getFirst().card().sentence();
+				if (saved.action() != Action.LOOK || !saved.chinese().equals("书架"))
+					throw new AssertionError("Expected just the name from Tab: " + saved);
+			});
+			context.waitFor(c -> !mod.caption.visible(), 180);
 			context.runOnClient(c -> {
 				c.options.keyAttack.setDown(true);
 				c.gameMode.startDestroyBlock(log, Direction.NORTH);
@@ -318,7 +321,7 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.waitForScreen(LearningScreen.class);
 			context.clickScreenButton("History");
 			checkHistory(context, "破坏");
-			checkHistory(context, "一个苹果");
+			checkHistory(context, "我把东西扔出去了");
 			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
@@ -400,11 +403,15 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			world.getServer().runCommand("weather clear");
 			context.waitFor(c -> EnvironmentNarrator.read(c).minute() == 840, 80);
 			context.waitTicks(70);
-			for (String name : new String[]{"clock", "weather", "health", "food", "daypart"}) {
+			for (String name : new String[]{"daypart", "weather", "health", "food"}) {
 				context.getInput().pressKey(InputConstants.KEY_J);
 				context.waitTicks(6);
 				context.runOnClient(c -> {
 					if (c.gui.screen() != null || c.isPaused()) throw new AssertionError("Shortcut paused gameplay");
+					var answer = mod.currentOrLatest().sentence();
+					if (name.equals("daypart") && (answer.action() != Action.TIME_AFTERNOON
+							|| !answer.chinese().endsWith("现在是下午。") || answer.english().contains(":")))
+						throw new AssertionError("Expected the afternoon, without hours and minutes: " + answer);
 				});
 				context.takeScreenshot("quick-" + name);
 			}
@@ -413,22 +420,19 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 			context.clickScreenButton("comprehensible-input.mandarin");
 			context.waitForScreen(LearningScreen.class);
 			context.clickScreenButton("History");
-			for (String zh : new String[]{"下午两点整", "现在是下午。", "没下雨", "生命值", "饥饿值"}) checkHistory(context, zh);
+			for (String zh : new String[]{"现在是下午。", "没下雨", "生命值", "饥饿值"}) checkHistory(context, zh);
 			context.clickScreenButton("Back");
 			context.clickScreenButton("Items & World");
 			context.takeScreenshot("environment");
-			context.clickScreenButton("comprehensible-input.clock");
-			context.waitTicks(8);
-			context.takeScreenshot("game-clock");
-			context.clickScreenButton("Back");
 			for (String key : new String[]{"daypart", "weather", "health", "food"}) {
 				context.clickScreenButton("comprehensible-input." + key);
 				context.waitTicks(3);
+				if (key.equals("daypart")) context.takeScreenshot("game-daypart");
 				context.clickScreenButton("Back");
 			}
 			context.clickScreenButton("Back");
 			context.clickScreenButton("History");
-			for (String zh : new String[]{"下午两点整", "下午", "没下雨", "生命值", "饥饿值"}) checkHistory(context, zh);
+			for (String zh : new String[]{"下午", "没下雨", "生命值", "饥饿值"}) checkHistory(context, zh);
 			backToPause(context);
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitFor(c -> c.gui.screen() == null);
@@ -475,9 +479,8 @@ public final class VoiceMenuTest implements FabricClientGameTest {
 				var original = mod.selectedVoice;
 				mod.selectedVoice = Voice.FALLBACK.getFirst();
 				// A pending disk read or synthesis must never speak over the next answer.
-				mod.requestReading(mod.remember(new Environment(843, null, null, null).clock()));
-				// Exact hours are packaged. A minute-specific answer may need synthesis.
-				if (packed) mod.requestReading(mod.remember(new Environment(780, null, null, null).clock()));
+				mod.requestReading(mod.remember(new Event(Action.HAVE, "item/minecraft:coal", 17)));
+				if (packed) mod.requestReading(mod.remember(Action.TIME_AFTERNOON));
 				else mod.requestReading(mod.remember(Action.MINE_STONE));
 				mod.selectedVoice = original;
 			});

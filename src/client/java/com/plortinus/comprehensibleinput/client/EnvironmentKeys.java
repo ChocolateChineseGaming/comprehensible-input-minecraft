@@ -30,11 +30,10 @@ public final class EnvironmentKeys {
 	}
 
 	private enum Reading {
-		CLOCK, WEATHER, HEALTH, FOOD, DAYPART;
+		DAYPART, WEATHER, HEALTH, FOOD;
 
 		Action action(Environment now) {
 			return switch (this) {
-				case CLOCK -> now.period() == null ? null : Action.CLOCK;
 				case WEATHER -> now.weather();
 				case HEALTH -> now.health();
 				case FOOD -> now.food();
@@ -123,7 +122,7 @@ public final class EnvironmentKeys {
 			client.player.sendOverlayMessage(Component.translatable("comprehensible-input.unavailable"));
 			return false;
 		}
-		mod.requestReading(action == Action.CLOCK ? mod.remember(now.clock()) : mod.remember(action));
+		mod.requestReading(mod.remember(action));
 		if (cycling) {
 			next = available(now, index + 1);
 			remaining = 160;

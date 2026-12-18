@@ -77,7 +77,11 @@ final class SurvivalSession implements AutoCloseable {
 	}
 
 	void useBlock(Direction side) {
-		context.runOnClient(c -> c.gameMode.useItemOn(c.player, InteractionHand.MAIN_HAND,
+		useBlock(side, InteractionHand.MAIN_HAND);
+	}
+
+	void useBlock(Direction side, InteractionHand hand) {
+		context.runOnClient(c -> c.gameMode.useItemOn(c.player, hand,
 				new BlockHitResult(Vec3.atCenterOf(SITE).relative(side, .45), side, SITE, false)));
 	}
 

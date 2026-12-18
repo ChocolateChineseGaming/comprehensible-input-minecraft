@@ -130,7 +130,7 @@ public final class TravelGameTest implements FabricClientGameTest {
 				server.runCommand("ride @p mount @e[type=horse,limit=1]");
 				context.waitFor(c -> mod.caption.current() != null && mod.caption.current().action() == MOUNT_HORSE);
 				server.runCommand("ride @p dismount");
-				context.waitFor(c -> !mod.history.find(ActionLog.Filter.QUIET, "我下马了").isEmpty(), 20);
+				context.waitFor(c -> !mod.history.find(ActionLog.Filter.QUIET, "我从马上下来了").isEmpty(), 20);
 				context.runOnClient(c -> {
 					if (mod.caption.visible()) throw new AssertionError("Quiet dismount left the mount card on screen");
 					if (mod.currentOrLatest().sentence().action() != DISMOUNT_HORSE)
@@ -140,7 +140,7 @@ public final class TravelGameTest implements FabricClientGameTest {
 				});
 				server.runCommand("execute at @p run summon minecraft:oak_chest_boat ~ ~ ~");
 				server.runCommand("ride @p mount @e[type=minecraft:oak_chest_boat,limit=1]");
-				context.waitFor(c -> !mod.history.find(ActionLog.Filter.QUIET, "我上船了").isEmpty());
+				context.waitFor(c -> !mod.history.find(ActionLog.Filter.QUIET, "我坐上了船").isEmpty());
 				context.runOnClient(c -> {
 					if (mod.caption.visible()) throw new AssertionError("On-demand boarding spoke");
 				});

@@ -130,7 +130,7 @@
     ["我打开了交易界面。", "Wǒ dǎ kāi le jiāo yì jiè miàn", "I opened the trading screen."]
   ],
   "trade": [
-    ["我交易成功了。", "Wǒ jiāo yì chéng gōng le", "I made a trade."],
+    ["交易成功了。", "Jiāo yì chéng gōng le", "The trade went through."],
     ["我完成了一笔交易。", "Wǒ wán chéng le yì bǐ jiāo yì", "I completed a trade."]
   ],
   "add_fuel": [
@@ -154,7 +154,7 @@
     ["我换了只手拿东西。", "Wǒ huàn le zhī shǒu ná dōng xi", "I switched the item to my other hand."]
   ],
   "swap_both": [
-    ["我换了手里的东西。", "Wǒ huàn le shǒu lǐ de dōng xi", "I changed what I was holding."],
+    ["我手里的东西对调了。", "Wǒ shǒu lǐ de dōng xi duì diào le", "The items in my hands switched places."],
     ["我把两手的东西对调了。", "Wǒ bǎ liǎng shǒu de dōng xi duì diào le", "I swapped the items in my hands."]
   ],
   "sleep_bed": [
@@ -169,7 +169,7 @@
     ["我进了水里。", "Wǒ jìn le shuǐ lǐ", "I got into the water."]
   ],
   "leave_water": [
-    ["我上岸了。", "Wǒ shàng àn le", "I got out of the water onto land."],
+    ["我从水里出来了。", "Wǒ cóng shuǐ lǐ chū lái le", "I got out of the water."],
     ["我从水里出来了。", "Wǒ cóng shuǐ lǐ chū lái le", "I got out of the water."]
   ],
   "surface": [
@@ -180,7 +180,7 @@
     ["我的经验等级提高了。", "Wǒ de jīng yàn děng jí tí gāo le", "My experience level went up."]
   ],
   "gain_xp": [
-    ["我得到了经验。", "Wǒ dé dào le jīng yàn", "I gained experience."],
+    ["我得到了经验值。", "Wǒ dé dào le jīng yàn zhí", "I gained experience points."],
     ["我获得了经验值。", "Wǒ huò dé le jīng yàn zhí", "I gained experience points."]
   ],
   "out_of_air": [
@@ -195,7 +195,8 @@
     ["我喝完了一瓶水。", "Wǒ hē wán le yì píng shuǐ", "I finished a bottle of water."]
   ],
   "finish_milk": [
-    ["我喝完牛奶了。", "Wǒ hē wán niú nǎi le", "I finished drinking the milk."]
+    ["我喝完奶了。", "Wǒ hē wán nǎi le", "I finished drinking the milk."],
+    ["我把奶喝完了。", "Wǒ bǎ nǎi hē wán le", "I finished drinking the milk."]
   ],
   "finish_honey": [
     ["我喝完蜂蜜了。", "Wǒ hē wán fēng mì le", "I finished drinking the honey."]
@@ -212,7 +213,7 @@
     ["我用桶打了水。", "Wǒ yòng tǒng dǎ le shuǐ", "I collected water in a bucket."]
   ],
   "fill_lava": [
-    ["我装了岩浆。", "Wǒ zhuāng le yán jiāng", "I collected lava."],
+    ["我装了一桶岩浆。", "Wǒ zhuāng le yì tǒng yán jiāng", "I filled a bucket with lava."],
     ["我用桶装了岩浆。", "Wǒ yòng tǒng zhuāng le yán jiāng", "I collected lava in a bucket."]
   ],
   "pour_water": [
@@ -248,6 +249,18 @@
     ["我钓到鱼了。", "Wǒ diào dào yú le", "I caught a fish."],
     ["我钓到了一条鱼。", "Wǒ diào dào le yì tiáo yú", "I caught a fish."]
   ],
+  "pot_contents": [
+    ["花盆里有东西了。", "Huā pén lǐ yǒu dōng xi le", "There's something in the flowerpot now."],
+    ["我往花盆里放了东西。", "Wǒ wǎng huā pén lǐ fàng le dōng xi", "I put something in the flowerpot."]
+  ],
+  "pot_blossom": [
+    ["我把花放进花盆里了。", "Wǒ bǎ huā fàng jìn huā pén lǐ le", "I put the flower in the flowerpot."],
+    ["我把花种进花盆了。", "Wǒ bǎ huā zhòng jìn huā pén le", "I planted the flower in a pot."]
+  ],
+  "unpot_flower": [
+    ["我拿出了花。", "Wǒ ná chū le huā", "I took the flower out."],
+    ["我从花盆里拿出了花。", "Wǒ cóng huā pén lǐ ná chū le huā", "I took the flower out of the pot."]
+  ],
   "pot_flower": [
     ["我种了盆栽。", "Wǒ zhòng le pén zāi", "I potted a plant."],
     ["我把植物种进了花盆。", "Wǒ bǎ zhí wù zhòng jìn le huā pén", "I put the plant in a flower pot."]
@@ -262,11 +275,47 @@
   "place_minecart": [
     ["我放下了矿车。", "Wǒ fàng xià le kuàng chē", "I placed a minecart."]
   ],
+  "hang_painting": [
+    ["我挂了一幅画。", "Wǒ guà le yì fú huà", "I hung up a painting."],
+    ["我把画挂上了。", "Wǒ bǎ huà guà shàng le", "I hung up the painting."]
+  ],
+  "place_cushion": [
+    ["我放下了{object}。", "Wǒ fàng xià le {object}", "I put down {object}."],
+    ["我放了个{object}。", "Wǒ fàng le ge {object}", "I put down {object}."]
+  ],
+  "release_fish": [
+    ["我放出了一条{object}。", "Wǒ fàng chū le yì tiáo {object}", "I let {object} out."],
+    ["我把{object}放出来了。", "Wǒ bǎ {object} fàng chū lái le", "I let {object} out."]
+  ],
   "tool_broke": [
     ["我的工具坏了。", "Wǒ de gōng jù huài le", "My tool broke."]
   ],
   "hit_target": [
     ["我打中了。", "Wǒ dǎ zhòng le", "I landed a hit."]
+  ],
+  "spear_jab": [
+    ["我刺了一下。", "Wǒ cì le yí xià", "I jabbed with my spear."],
+    ["我用矛刺了一下。", "Wǒ yòng máo cì le yí xià", "I made a thrust with my spear."]
+  ],
+  "spear_hit": [
+    ["我刺中了。", "Wǒ cì zhòng le", "My thrust landed."],
+    ["我用矛刺中了。", "Wǒ yòng máo cì zhòng le", "I landed a hit with my spear."]
+  ],
+  "spear_hit_target": [
+    ["我刺中了{object}。", "Wǒ cì zhòng le {object}", "I hit {object} with my spear."],
+    ["我用矛刺中了{object}。", "Wǒ yòng máo cì zhòng le {object}", "I hit {object} with my spear."]
+  ],
+  "throw_trident": [
+    ["我扔出了三叉戟。", "Wǒ rēng chū le sān chā jǐ", "I threw my trident."],
+    ["我把三叉戟扔出去了。", "Wǒ bǎ sān chā jǐ rēng chū qu le", "I threw my trident."]
+  ],
+  "crossbow_firework": [
+    ["我发射了烟花。", "Wǒ fā shè le yān huā", "I launched a firework."],
+    ["我用弩发射了烟花。", "Wǒ yòng nǔ fā shè le yān huā", "I launched a firework with my crossbow."]
+  ],
+  "firework_volley": [
+    ["我放了些烟花。", "Wǒ fàng le xiē yān huā", "I set off some fireworks."],
+    ["我用弩发射了些烟花。", "Wǒ yòng nǔ fā shè le xiē yān huā", "I launched several fireworks with my crossbow."]
   ],
   "enchant": [
     ["我附魔了。", "Wǒ fù mó le", "I enchanted an item."],
@@ -291,7 +340,7 @@
     ["我扔了药水。", "Wǒ rēng le yào shuǐ", "I threw a potion."]
   ],
   "make_map": [
-    ["我做了地图。", "Wǒ zuò le dì tú", "I made a map."],
+    ["我做了一张地图。", "Wǒ zuò le yì zhāng dì tú", "I made a map."],
     ["我做了一张地图。", "Wǒ zuò le yì zhāng dì tú", "I made a map."]
   ],
   "down_ladder": [
@@ -312,30 +361,34 @@
     ["我在滑翔。", "Wǒ zài huá xiáng", "I'm gliding."],
     ["我正在滑翔。", "Wǒ zhèng zài huá xiáng", "I'm gliding."]
   ],
+  "talk_with_villager": [
+    ["我跟村民说话了。", "Wǒ gēn cūn mín shuō huà le", "I talked to a villager."]
+  ],
   "talk_villager": [
     ["我和村民说话了。", "Wǒ hé cūn mín shuō huà le", "I talked to a villager."],
     ["我跟村民交谈了。", "Wǒ gēn cūn mín jiāo tán le", "I talked to a villager."]
   ],
   "fill_cauldron": [
-    ["我往锅里加了东西。", "Wǒ wǎng guō lǐ jiā le dōng xi", "I added something to the cauldron."],
-    ["我往炼药锅里加了东西。", "Wǒ wǎng liàn yào guō lǐ jiā le dōng xi", "I added something to the cauldron."]
+    ["我把锅装满了。", "Wǒ bǎ guō zhuāng mǎn le", "I filled the cauldron."],
+    ["我把炼药锅装满了。", "Wǒ bǎ liàn yào guō zhuāng mǎn le", "I filled the cauldron."]
   ],
   "wash_armor": [
-    ["我洗了盔甲。", "Wǒ xǐ le kuī jiǎ", "I washed my armor."]
+    ["我洗掉了染料。", "Wǒ xǐ diào le rǎn liào", "I washed off the dye."],
+    ["我洗掉了装备上的染料。", "Wǒ xǐ diào le zhuāng bèi shang de rǎn liào", "I washed the dye off the gear."]
   ],
   "wash_banner": [
-    ["我洗了旗子。", "Wǒ xǐ le qí zi", "I washed the banner."]
+    ["我洗掉了一层图案。", "Wǒ xǐ diào le yì céng tú àn", "I washed off one layer of the pattern."],
+    ["我洗掉了旗子上的一层图案。", "Wǒ xǐ diào le qí zi shang de yì céng tú àn", "I washed one pattern layer off the banner."]
   ],
   "cut_stone": [
     ["我用了切石机。", "Wǒ yòng le qiē shí jī", "I used the stonecutter."],
     ["我用了一次切石机。", "Wǒ yòng le yí cì qiē shí jī", "I used the stonecutter."]
   ],
   "pick_berries": [
-    ["我摘了浆果。", "Wǒ zhāi le jiāng guǒ", "I picked berries."],
-    ["我摘了一些浆果。", "Wǒ zhāi le yì xiē jiāng guǒ", "I picked some berries."]
+    ["我摘了浆果。", "Wǒ zhāi le jiāng guǒ", "I picked berries."]
   ],
   "store": [
-    ["我放进了{object}。", "Wǒ fàng jìn le {object}", "I put {object} in."],
+    ["我把{object}放进去了。", "Wǒ bǎ {object} fàng jìn qù le", "I put {object} in."],
     ["我把{object}放进去了。", "Wǒ bǎ {object} fàng jìn qù le", "I put {object} away."]
   ],
   "take_out": [
@@ -350,8 +403,20 @@
     ["我取出了{object}。", "Wǒ qǔ chū le {object}", "I took {object} out."],
     ["我把{object}取出来了。", "Wǒ bǎ {object} qǔ chū lái le", "I took {object} out."]
   ],
+  "carry_bucket": [
+    ["我提着{object}。", "Wǒ tí zhe {object}", "I'm carrying {object}."],
+    ["我手里提着{object}。", "Wǒ shǒu lǐ tí zhe {object}", "I'm carrying {object} in my hand."]
+  ],
+  "bucket_creature": [
+    ["桶里有{object}。", "Tǒng lǐ yǒu {object}", "There's {object} in the bucket."],
+    ["桶里装着{object}。", "Tǒng lǐ zhuāng zhe {object}", "The bucket holds {object}."]
+  ],
+  "bottled_honey": [
+    ["瓶子里有蜂蜜。", "Píng zi lǐ yǒu fēng mì", "There's honey in the bottle."],
+    ["瓶子里装着蜂蜜。", "Píng zi lǐ zhuāng zhe fēng mì", "The bottle contains honey."]
+  ],
   "offhand": [
-    ["我用副手拿{object}。", "Wǒ yòng fù shǒu ná {object}", "I'm holding {object} in my off hand."],
+    ["我用副手拿着{object}。", "Wǒ yòng fù shǒu ná zhe {object}", "I'm holding {object} in my off hand."],
     ["我把{object}放到了副手。", "Wǒ bǎ {object} fàng dào le fù shǒu", "I put {object} in my off hand."]
   ],
   "feed": [
@@ -376,11 +441,46 @@
   ],
   "finish_remove": [
     ["我拆掉了{object}。", "Wǒ chāi diào le {object}", "I removed {object}."],
+    ["我把{object}拆掉了。", "Wǒ bǎ {object} chāi diào le", "I removed {object}."]
+  ],
+  "knock_off": [
+    ["我敲掉了{object}。", "Wǒ qiāo diào le {object}", "I knocked off {object}."],
+    ["我把{object}敲掉了。", "Wǒ bǎ {object} qiāo diào le", "I knocked off {object}."]
+  ],
+  "take_down_ladder": [
+    ["我拆掉了{object}。", "Wǒ chāi diào le {object}", "I removed {object}."],
     ["我把{object}拆下来了。", "Wǒ bǎ {object} chāi xià lái le", "I removed {object}."]
   ],
+  "pickup_leaves": [
+    ["我捡到了落叶。", "Wǒ jiǎn dào le luò yè", "I picked up fallen leaves."],
+    ["我把枯叶捡起来了。", "Wǒ bǎ kū yè jiǎn qǐ lai le", "I picked up the dead leaves."]
+  ],
+  "pickup_milk_bucket": [
+    ["我捡到了一桶奶。", "Wǒ jiǎn dào le yì tǒng nǎi", "I picked up a bucket of milk."],
+    ["我把那桶奶捡起来了。", "Wǒ bǎ nà tǒng nǎi jiǎn qǐ lai le", "I picked up that bucket of milk."]
+  ],
+  "pickup_water_bucket": [
+    ["我捡到了一桶水。", "Wǒ jiǎn dào le yì tǒng shuǐ", "I picked up a bucket of water."],
+    ["我把那桶水捡起来了。", "Wǒ bǎ nà tǒng shuǐ jiǎn qǐ lai le", "I picked up that bucket of water."]
+  ],
+  "pickup_honey_bottle": [
+    ["我捡到了一瓶蜂蜜。", "Wǒ jiǎn dào le yì píng fēng mì", "I picked up a bottle of honey."],
+    ["我把那瓶蜂蜜捡起来了。", "Wǒ bǎ nà píng fēng mì jiǎn qǐ lai le", "I picked up that bottle of honey."]
+  ],
+  "finish_melon": [
+    ["我吃了一片西瓜。", "Wǒ chī le yí piàn xī guā", "I ate a slice of melon."],
+    ["我把这片西瓜吃完了。", "Wǒ bǎ zhè piàn xī guā chī wán le", "I finished eating this slice of melon."]
+  ],
+  "craft_coarse_dirt": [
+    ["我做了些砂土。", "Wǒ zuò le xiē shā tǔ", "I made some coarse dirt."],
+    ["我做了几块砂土。", "Wǒ zuò le jǐ kuài shā tǔ", "I made several blocks of coarse dirt."]
+  ],
   "put_hopper": [
-    ["我放进了{object}。", "Wǒ fàng jìn le {object}", "I put {object} in."],
+    ["我把{object}放进去了。", "Wǒ bǎ {object} fàng jìn qù le", "I put {object} in."],
     ["我往漏斗里放了{object}。", "Wǒ wǎng lòu dǒu lǐ fàng le {object}", "I put {object} in the hopper."]
+  ],
+  "take_from_hopper": [
+    ["我从漏斗里拿了{object}。", "Wǒ cóng lòu dǒu lǐ ná le {object}", "I took {object} from the hopper."]
   ],
   "take_hopper": [
     ["我拿出了{object}。", "Wǒ ná chū le {object}", "I took {object} out."],
@@ -397,6 +497,10 @@
   ],
   "wake_up": [
     ["我醒了。", "Wǒ xǐng le", "I woke up."]
+  ],
+  "sit_down": [
+    ["我坐下了。", "Wǒ zuò xià le", "I sat down."],
+    ["我坐到坐垫上了。", "Wǒ zuò dào zuò diàn shang le", "I sat down on the cushion."]
   ],
   "board_boat": [
     ["我上船了。", "Wǒ shàng chuán le", "I got in the boat."]
@@ -418,11 +522,35 @@
   ],
   "dive": [
     ["我在潜水。", "Wǒ zài qián shuǐ", "I'm diving."],
-    ["我在水下游泳。", "Wǒ zài shuǐ xià yóu yǒng", "I'm swimming underwater."]
+    ["我正在潜水。", "Wǒ zhèng zài qián shuǐ", "I'm diving."]
   ],
   "slash": [
     ["我在砍{object}。", "Wǒ zài kǎn {object}", "I'm slashing at {object}."],
     ["我用剑砍{object}。", "Wǒ yòng jiàn kǎn {object}", "I'm slashing at {object} with a sword."]
+  ],
+  "chop_at": [
+    ["我在砍{object}。", "Wǒ zài kǎn {object}", "I'm hacking at {object}."],
+    ["我用斧头砍{object}。", "Wǒ yòng fǔ tou kǎn {object}", "I'm swinging an axe at {object}."]
+  ],
+  "smash_at": [
+    ["我在砸{object}。", "Wǒ zài zá {object}", "I'm swinging my mace at {object}."],
+    ["我用重锤砸{object}。", "Wǒ yòng zhòng chuí zá {object}", "I'm swinging a mace at {object}."]
+  ],
+  "thrust_at": [
+    ["我在刺{object}。", "Wǒ zài cì {object}", "I'm thrusting at {object}."],
+    ["我用{tool}刺{object}。", "Wǒ yòng {tool} cì {object}", "I'm thrusting at {object} with {tool}."]
+  ],
+  "swing_blade": [
+    ["我砍了一下。", "Wǒ kǎn le yí xià", "I took a swing."],
+    ["我用{tool}砍了一下。", "Wǒ yòng {tool} kǎn le yí xià", "I swung {tool}."]
+  ],
+  "swing_mace": [
+    ["我砸了一下。", "Wǒ zá le yí xià", "I swung my mace."],
+    ["我用重锤砸了一下。", "Wǒ yòng zhòng chuí zá le yí xià", "I swung my mace."]
+  ],
+  "thrust": [
+    ["我刺了一下。", "Wǒ cì le yí xià", "I made a thrust."],
+    ["我用{tool}刺了一下。", "Wǒ yòng {tool} cì le yí xià", "I made a thrust with {tool}."]
   ],
   "row_boat": [
     ["我在划船。", "Wǒ zài huá chuán", "I'm rowing the boat."],
@@ -460,9 +588,33 @@
     ["我除掉了{object}。", "Wǒ chú diào le {object}", "I cleared {object}."],
     ["我把{object}除掉了。", "Wǒ bǎ {object} chú diào le", "I cleared {object}."]
   ],
+  "pick_flowers": [
+    ["我摘了花。", "Wǒ zhāi le huā", "I picked some flowers."]
+  ],
+  "picking": [
+    ["我在摘{object}。", "Wǒ zài zhāi {object}", "I'm picking {object}."],
+    ["我正在摘{object}。", "Wǒ zhèng zài zhāi {object}", "I'm picking {object}."]
+  ],
+  "pick_small_flowers": [
+    ["我摘了些{object}。", "Wǒ zhāi le xiē {object}", "I picked some {object}."]
+  ],
+  "pick_blossom": [
+    ["我摘下了花。", "Wǒ zhāi xià le huā", "I picked the flower."]
+  ],
+  "pull_plant": [
+    ["我在拔{object}。", "Wǒ zài bá {object}", "I'm pulling up {object}."],
+    ["我正在拔{object}。", "Wǒ zhèng zài bá {object}", "I'm pulling up {object}."]
+  ],
+  "pull_up": [
+    ["我拔掉了{object}。", "Wǒ bá diào le {object}", "I pulled up {object}."],
+    ["我把{object}拔掉了。", "Wǒ bǎ {object} bá diào le", "I pulled up {object}."]
+  ],
   "pick_flower": [
     ["我摘了一朵{object}。", "Wǒ zhāi le yì duǒ {object}", "I picked {object}."],
     ["我摘下了{object}。", "Wǒ zhāi xià le {object}", "I picked {object}."]
+  ],
+  "pick_named_flower": [
+    ["我摘了{object}。", "Wǒ zhāi le {object}", "I picked {object}."]
   ],
   "harvest": [
     ["我收获了{object}。", "Wǒ shōu huò le {object}", "I harvested {object}."],
@@ -472,20 +624,28 @@
     ["我在打{object}。", "Wǒ zài dǎ {object}", "I'm attacking {object}."],
     ["我攻击了{object}。", "Wǒ gōng jī le {object}", "I attacked {object}."]
   ],
-  "attack_with_tool": [
-    ["我用{tool}攻击了{object}。", "Wǒ yòng {tool} gōng jī le {object}", "I attacked {object} with {tool}."]
-  ],
   "pickup": [
     ["我捡到了{object}。", "Wǒ jiǎn dào le {object}", "I picked up {object}."],
     ["我把{object}捡起来了。", "Wǒ bǎ {object} jiǎn qǐ lai le", "I picked up {object}."]
   ],
-  "drop": [
-    ["我扔出了{object}。", "Wǒ rēng chū le {object}", "I dropped {object}."],
-    ["我把{object}扔出去了。", "Wǒ bǎ {object} rēng chū qu le", "I dropped {object}."]
-  ],
   "place": [
     ["我放下了{object}。", "Wǒ fàng xià le {object}", "I placed {object}."],
     ["我把{object}放下了。", "Wǒ bǎ {object} fàng xià le", "I put down {object}."]
+  ],
+  "craft_paper": [
+    ["我做了几张纸。", "Wǒ zuò le jǐ zhāng zhǐ", "I made several sheets of paper."]
+  ],
+  "craft_bowl": [
+    ["我做了几个碗。", "Wǒ zuò le jǐ ge wǎn", "I made several bowls."]
+  ],
+  "craft_planks": [
+    ["我做了几块木板。", "Wǒ zuò le jǐ kuài mù bǎn", "I made some wooden planks."]
+  ],
+  "craft_pants": [
+    ["我做了一条皮裤。", "Wǒ zuò le yì tiáo pí kù", "I made a pair of leather pants."]
+  ],
+  "take_ingots": [
+    ["我取出了下界合金锭。", "Wǒ qǔ chū le xià jiè hé jīn dìng", "I took out the netherite ingots."]
   ],
   "craft": [
     ["我做了{object}。", "Wǒ zuò le {object}", "I made {object}."],
@@ -506,6 +666,26 @@
   "plant": [
     ["我种了{object}。", "Wǒ zhòng le {object}", "I planted {object}."],
     ["我把{object}种下了。", "Wǒ bǎ {object} zhòng xià le", "I planted {object}."]
+  ],
+  "plant_cocoa": [
+    ["我种了可可。", "Wǒ zhòng le kě kě", "I planted cocoa."],
+    ["我把可可豆种下了。", "Wǒ bǎ kě kě dòu zhòng xià le", "I planted the cocoa beans."]
+  ],
+  "plant_glow_berries": [
+    ["我种了发光浆果。", "Wǒ zhòng le fā guāng jiāng guǒ", "I planted glow berries."],
+    ["我把发光浆果种上了。", "Wǒ bǎ fā guāng jiāng guǒ zhòng shàng le", "I planted the glow berries."]
+  ],
+  "pour_powder_snow": [
+    ["我倒出了细雪。", "Wǒ dào chū le xì xuě", "I poured out the powder snow."],
+    ["我把细雪倒出来了。", "Wǒ bǎ xì xuě dào chū lái le", "I poured the powder snow out."]
+  ],
+  "lay_redstone": [
+    ["我铺了红石粉。", "Wǒ pū le hóng shí fěn", "I laid down redstone dust."],
+    ["我把红石粉铺上了。", "Wǒ bǎ hóng shí fěn pū shàng le", "I laid down the redstone dust."]
+  ],
+  "hang_lantern": [
+    ["我挂上了{object}。", "Wǒ guà shàng le {object}", "I hung up {object}."],
+    ["我把{object}挂上了。", "Wǒ bǎ {object} guà shàng le", "I hung up {object}."]
   ],
   "place_torch": [
     ["我插上了{object}。", "Wǒ chā shàng le {object}", "I put up {object}."],
@@ -543,6 +723,18 @@
     ["我在敲{object}。", "Wǒ zài qiāo {object}", "I'm hitting {object}."],
     ["我正在敲{object}。", "Wǒ zhèng zài qiāo {object}", "I'm hitting {object}."]
   ],
+  "take_down_banner": [
+    ["我在取下{object}。", "Wǒ zài qǔ xià {object}", "I'm taking down {object}."],
+    ["我正在取下{object}。", "Wǒ zhèng zài qǔ xià {object}", "I'm taking down {object}."]
+  ],
+  "take_up_carpet": [
+    ["我在拆{object}。", "Wǒ zài chāi {object}", "I'm taking up {object}."],
+    ["我正在拆{object}。", "Wǒ zhèng zài chāi {object}", "I'm taking up {object}."]
+  ],
+  "dig_moss": [
+    ["我在挖{object}。", "Wǒ zài wā {object}", "I'm digging up {object}."],
+    ["我正在挖{object}。", "Wǒ zhèng zài wā {object}", "I'm digging up {object}."]
+  ],
   "dismantle": [
     ["我在拆{object}。", "Wǒ zài chāi {object}", "I'm taking apart {object}."],
     ["我正在拆{object}。", "Wǒ zhèng zài chāi {object}", "I'm taking apart {object}."]
@@ -563,6 +755,18 @@
     ["我在挖{object}。", "Wǒ zài wā {object}", "I'm digging {object}."],
     ["我正在挖{object}。", "Wǒ zhèng zài wā {object}", "I'm digging {object}."]
   ],
+  "place_path": [
+    ["这里多了一段土路。", "Zhè lǐ duō le yí duàn tǔ lù", "There’s a new stretch of dirt path here."]
+  ],
+  "place_farmland": [
+    ["这里多了一块耕地。", "Zhè lǐ duō le yí kuài gēng dì", "There’s a new patch of farmland here."]
+  ],
+  "place_one": [
+    ["我放了一个{object}。", "Wǒ fàng le yí ge {object}", "I placed {object}."]
+  ],
+  "place_section": [
+    ["我放了一段{object}。", "Wǒ fàng le yí duàn {object}", "I placed a section of {object}."]
+  ],
   "place_one_block": [
     ["我放了一块{object}。", "Wǒ fàng le yí kuài {object}", "I placed a block of {object}."]
   ],
@@ -582,6 +786,15 @@
     ["我在剪{object}。", "Wǒ zài jiǎn {object}", "I'm trimming {object}."],
     ["我在用剪刀剪{object}。", "Wǒ zài yòng jiǎn dāo jiǎn {object}", "I'm trimming {object} with shears."]
   ],
+  "wear_cap": [
+    ["我把皮帽子戴上了。", "Wǒ bǎ pí mào zi dài shàng le", "I put on the leather cap."]
+  ],
+  "wear_jacket": [
+    ["我把皮外套穿上了。", "Wǒ bǎ pí wài tào chuān shàng le", "I put on the leather tunic."]
+  ],
+  "wear_pants": [
+    ["我把皮裤穿上了。", "Wǒ bǎ pí kù chuān shàng le", "I put on the leather pants."]
+  ],
   "wear_head": [
     ["我戴上了{object}。", "Wǒ dài shàng le {object}", "I put on {object}."],
     ["我把{object}戴上了。", "Wǒ bǎ {object} dài shàng le", "I put on {object}."]
@@ -594,13 +807,33 @@
     ["我剪下了羊毛。", "Wǒ jiǎn xià le yáng máo", "I sheared the wool off the sheep."],
     ["我给羊剪了毛。", "Wǒ gěi yáng jiǎn le máo", "I sheared the sheep."]
   ],
+  "spy": [
+    ["我在用望远镜。", "Wǒ zài yòng wàng yuǎn jìng", "I'm using a spyglass."],
+    ["我正在用望远镜。", "Wǒ zhèng zài yòng wàng yuǎn jìng", "I'm using a spyglass."]
+  ],
   "guard": [
     ["我举着盾牌。", "Wǒ jǔ zhe dùn pái", "I'm holding up my shield."],
-    ["我举着盾牌防御。", "Wǒ jǔ zhe dùn pái fáng yù", "I'm defending with my shield raised."]
+    ["我正举着盾牌。", "Wǒ zhèng jǔ zhe dùn pái", "I'm holding up my shield."]
   ],
   "shield_block": [
-    ["盾牌挡住了伤害。", "Dùn pái dǎng zhù le shāng hài", "My shield blocked damage."],
-    ["我用盾牌挡住了伤害。", "Wǒ yòng dùn pái dǎng zhù le shāng hài", "I blocked damage with my shield."]
+    ["我挡了一下。", "Wǒ dǎng le yí xià", "I blocked with my shield."],
+    ["我用盾牌挡了一下。", "Wǒ yòng dùn pái dǎng le yí xià", "I blocked with my shield."]
+  ],
+  "raise_spear": [
+    ["我举着矛。", "Wǒ jǔ zhe máo", "I'm holding my spear up."],
+    ["我正举着矛。", "Wǒ zhèng jǔ zhe máo", "I'm holding my spear up."]
+  ],
+  "shoot_bow": [
+    ["我射了一箭。", "Wǒ shè le yí jiàn", "I shot an arrow."],
+    ["我用弓射出了一支箭。", "Wǒ yòng gōng shè chū le yì zhī jiàn", "I shot an arrow with my bow."]
+  ],
+  "shoot_crossbow": [
+    ["我射了一箭。", "Wǒ shè le yí jiàn", "I shot an arrow."],
+    ["我用弩射出了一支箭。", "Wǒ yòng nǔ shè chū le yì zhī jiàn", "I fired an arrow from my crossbow."]
+  ],
+  "crossbow_volley": [
+    ["我射了几支箭。", "Wǒ shè le jǐ zhī jiàn", "I shot several arrows."],
+    ["我用弩射出了几支箭。", "Wǒ yòng nǔ shè chū le jǐ zhī jiàn", "I fired several arrows from my crossbow."]
   ],
   "strip_log": [
     ["我剥掉了树皮。", "Wǒ bō diào le shù pí", "I stripped off the bark."],
@@ -616,5 +849,140 @@
   "drink_milk": [
     ["我在喝奶。", "Wǒ zài hē nǎi", "I'm drinking milk."],
     ["我正在喝奶。", "Wǒ zhèng zài hē nǎi", "I'm drinking milk."]
+  ],
+  "remove_cap": [
+    ["我摘下了帽子。", "Wǒ zhāi xià le mào zi", "I took off my hat."],
+    ["我摘下了皮帽子。", "Wǒ zhāi xià le pí mào zi", "I took off my leather cap."]
+  ],
+  "remove_jacket": [
+    ["我脱下了外套。", "Wǒ tuō xià le wài tào", "I took off my jacket."],
+    ["我脱下了皮外套。", "Wǒ tuō xià le pí wài tào", "I took off my leather jacket."]
+  ],
+  "remove_pants": [
+    ["我脱下了裤子。", "Wǒ tuō xià le kù zi", "I took off my pants."],
+    ["我脱下了皮裤。", "Wǒ tuō xià le pí kù", "I took off my leather pants."]
+  ],
+  "remove_shell": [
+    ["我摘下了海龟壳。", "Wǒ zhāi xià le hǎi guī ké", "I took off my turtle shell."]
+  ],
+  "throw_water": [
+    ["我扔出了一瓶水。", "Wǒ rēng chū le yì píng shuǐ", "I threw a bottle of water."]
+  ],
+  "throw_bottle": [
+    ["我扔出了一个瓶子。", "Wǒ rēng chū le yí ge píng zi", "I threw a bottle."]
+  ],
+  "add_cane": [
+    ["我加了一节甘蔗。", "Wǒ jiā le yì jié gān zhè", "I added a section of sugar cane."]
+  ],
+  "add_cactus": [
+    ["我加了一节仙人掌。", "Wǒ jiā le yì jié xiān rén zhǎng", "I added a section of cactus."]
+  ],
+  "place_bamboo": [
+    ["我放了一节竹子。", "Wǒ fàng le yì jié zhú zi", "I placed a section of bamboo."]
+  ],
+  "plant_small_flowers": [
+    ["我种了些{object}。", "Wǒ zhòng le xiē {object}", "I planted some {object}."]
+  ],
+  "hang_blossom": [
+    ["我挂上了花。", "Wǒ guà shàng le huā", "I hung up a flower."],
+    ["我挂上了孢子花。", "Wǒ guà shàng le bāo zǐ huā", "I hung up a spore blossom."]
+  ],
+  "place_cactus_flower": [
+    ["我放了一朵花。", "Wǒ fàng le yì duǒ huā", "I placed a flower."],
+    ["我放了一朵仙人掌花。", "Wǒ fàng le yì duǒ xiān rén zhǎng huā", "I placed a cactus flower."]
+  ],
+  "place_grass": [
+    ["我放了一个草方块。", "Wǒ fàng le yí ge cǎo fāng kuài", "I placed a grass block."]
+  ],
+  "place_scaffolding": [
+    ["我搭了脚手架。", "Wǒ dā le jiǎo shǒu jià", "I put up scaffolding."],
+    ["我搭了一段脚手架。", "Wǒ dā le yí duàn jiǎo shǒu jià", "I put up a section of scaffolding."]
+  ],
+  "place_bell": [
+    ["我装上了钟。", "Wǒ zhuāng shàng le zhōng", "I installed a bell."],
+    ["我装好了一口钟。", "Wǒ zhuāng hǎo le yì kǒu zhōng", "I installed a bell."]
+  ],
+  "wall_sign": [
+    ["我挂上了牌子。", "Wǒ guà shàng le pái zi", "I hung up a sign."],
+    ["我把牌子挂在墙上了。", "Wǒ bǎ pái zi guà zài qiáng shang le", "I hung a sign on the wall."]
+  ],
+  "hang_sign": [
+    ["我挂上了牌子。", "Wǒ guà shàng le pái zi", "I hung up a sign."],
+    ["我挂上了一块告示牌。", "Wǒ guà shàng le yí kuài gào shi pái", "I hung up a sign."]
+  ],
+  "stand_sign": [
+    ["我放了一块牌子。", "Wǒ fàng le yí kuài pái zi", "I placed a sign."],
+    ["我放了一块告示牌。", "Wǒ fàng le yí kuài gào shi pái", "I placed a sign."]
+  ],
+  "wall_torch": [
+    ["我装上了{object}。", "Wǒ zhuāng shàng le {object}", "I mounted {object}."],
+    ["我把{object}装在墙上了。", "Wǒ bǎ {object} zhuāng zài qiáng shang le", "I mounted {object} on the wall."]
+  ],
+  "place_plank": [
+    ["我放了一块木板。", "Wǒ fàng le yí kuài mù bǎn", "I placed a wooden plank."]
+  ],
+  "lay_carpet": [
+    ["我铺了{object}。", "Wǒ pū le {object}", "I laid down {object}."],
+    ["我铺了一块{object}。", "Wǒ pū le yí kuài {object}", "I laid down {object}."]
+  ],
+  "lay_rail": [
+    ["我铺了{object}。", "Wǒ pū le {object}", "I laid {object}."],
+    ["我铺了一段{object}。", "Wǒ pū le yí duàn {object}", "I laid {object}."]
+  ],
+  "place_bed": [
+    ["我放了一张{object}。", "Wǒ fàng le yì zhāng {object}", "I placed {object}."],
+    ["我放了一张{object}。", "Wǒ fàng le yì zhāng {object}", "I placed {object}."]
+  ],
+  "place_wool": [
+    ["我放了一块羊毛。", "Wǒ fàng le yí kuài yáng máo", "I placed a block of wool."]
+  ],
+  "dismantle_wool": [
+    ["我在拆羊毛块。", "Wǒ zài chāi yáng máo kuài", "I'm removing a wool block."],
+    ["我正在拆羊毛块。", "Wǒ zhèng zài chāi yáng máo kuài", "I'm removing a wool block."]
+  ],
+  "food_low": [
+    ["我很饿。", "Wǒ hěn è", "I'm very hungry."],
+    ["我的饥饿条快空了。", "Wǒ de jī è tiáo kuài kōng le", "My hunger bar is almost empty."]
+  ],
+  "food_full": [
+    ["我不饿。", "Wǒ bú è", "I'm not hungry."],
+    ["我的饥饿条满了。", "Wǒ de jī è tiáo mǎn le", "My hunger bar is full."]
+  ],
+  "food_partial": [
+    ["我的饥饿条没满。", "Wǒ de jī è tiáo méi mǎn", "My hunger bar isn't full."],
+    ["我的饥饿条没满。", "Wǒ de jī è tiáo méi mǎn", "My hunger bar isn't full."]
+  ],
+  "food_empty": [
+    ["我的饥饿条空了。", "Wǒ de jī è tiáo kōng le", "My hunger bar is empty."],
+    ["我的饥饿条空了。", "Wǒ de jī è tiáo kōng le", "My hunger bar is empty."]
+  ],
+  "dig_sand_now": [
+    ["我正在挖沙子。", "Wǒ zhèng zài wā shā zi", "I'm digging up sand."]
+  ],
+  "mine_quartz": [
+    ["我在挖石英矿。", "Wǒ zài wā shí yīng kuàng", "I'm mining quartz ore."]
+  ],
+  "craft_output": [
+    ["我取出了{object}。", "Wǒ qǔ chū le {object}", "I took out {object}."],
+    ["我把{object}取出来了。", "Wǒ bǎ {object} qǔ chū lái le", "I took {object} out of the crafting slot."]
+  ],
+  "take_honey": [
+    ["我取出了一瓶蜂蜜。", "Wǒ qǔ chū le yì píng fēng mì", "I took out a bottle of honey."],
+    ["我拿到了一瓶蜂蜜。", "Wǒ ná dào le yì píng fēng mì", "I got a bottle of honey."]
+  ],
+  "take_honey_many": [
+    ["我取出了几瓶蜂蜜。", "Wǒ qǔ chū le jǐ píng fēng mì", "I took out several bottles of honey."],
+    ["我拿到了几瓶蜂蜜。", "Wǒ ná dào le jǐ píng fēng mì", "I got several bottles of honey."]
+  ],
+  "take_melon": [
+    ["我拿到了一个西瓜。", "Wǒ ná dào le yí ge xī guā", "I got a melon."],
+    ["我把西瓜取出来了。", "Wǒ bǎ xī guā qǔ chū lái le", "I took the melon out of the crafting slot."]
+  ],
+  "take_grid_seeds": [
+    ["我拿出了{object}。", "Wǒ ná chū le {object}", "I took out {object}."],
+    ["我取出了{object}。", "Wǒ qǔ chū le {object}", "I took out {object}."]
+  ],
+  "process_stone": [
+    ["我加工了石头。", "Wǒ jiā gōng le shí tou", "I worked the stone."]
   ]
 }

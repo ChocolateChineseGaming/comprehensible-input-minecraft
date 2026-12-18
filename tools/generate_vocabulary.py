@@ -83,17 +83,23 @@ def category(kind, key, info):
 
 def counted_english(key, english, measure):
     # Return the singular noun phrase. Pluralization acts on the head noun.
-    if key.endswith(("_seeds", "_planks")):
+    if key.endswith("_planks"):
         return english.removesuffix("s")
     if key in ("cooked_cod", "cooked_salmon", "cooked_beef", "porkchop", "cooked_porkchop"):
         return english
     if key == "shears":
         return "pair of shears"
+    if key == "leather_leggings":
+        return "pair of leather pants"
+    if key == "string":
+        return "piece of string"
+    if key.endswith("_fence"):
+        return "section of " + english
     if key == "dried_kelp":
         return "sheet of dried kelp"
     if measure == "块" and (key.endswith(("_ore", "_wood", "_wool")) or key in
             ("stone", "deepslate", "cobbled_deepslate", "obsidian", "ice", "cobblestone",
-             "granite", "diorite", "andesite", "dirt", "clay")):
+             "granite", "diorite", "andesite", "dirt", "clay", "glass", "mud", "netherrack", "sandstone", "red_sandstone")):
         return "block of " + english
     unit = {"双": "pair", "碗": "bowl", "根": "stalk", "张": "sheet", "块": "piece"}[measure]
     return unit + " of " + english
@@ -104,19 +110,24 @@ def entry(path, info, zh, en):
     text, english = zh[info["translation"]], en[info["translation"]]
     measure = classifier(kind, key)
     mass = (kind != "entity" and key in MASS) or english.endswith((" Ore"," Wood"," Wool"," Glass"," Terracotta"," Concrete"," Powder"," Coral"," Copper"," Sandstone"," Carpet"," Dye"," Coral Block"," Ice"," Armor"))
-    plural = english.endswith(("s","Leaves")) and not english.endswith(("Glass","Grass","Compass","Cactus","Fungus","Moss","Bus","Cross","Axolotls"))
+    plural = english.endswith(("s","Leaves")) and not english.endswith(("Glass","Grass","Compass","Cactus","Fungus","Moss","Bus","Cross","Axolotls","Nautilus"))
     article = "" if mass or plural else ("an" if english[0].lower() in "aeiou" else "a")
     if english.startswith("TNT") and article:
         article = "a"
     row = dict(chinese=text, pinyin=pronunciation(text), english=english, article=article,
                category=category(kind, key, info), classifier=measure)
-    if measure and not article:
+    if measure and (not article or key in ("glass", "mud") or key.endswith("_fence")):
         row["countEnglish"] = counted_english(key, english.lower(), measure)
     # The classifier already supplies the word for slice or pot in counted phrases.
     if measure == "盆":
         row["countChinese"] = text.removesuffix("盆栽")
     if key == "melon_slice":
         row["countChinese"] = text.removesuffix("片")
+    if key == "powder_snow_bucket":
+        row["countChinese"] = text.removesuffix("桶")
+        row["countEnglish"] = "bucket of powder snow"
+    if measure == "捆" and key == "hay_block":
+        row["countChinese"] = text.removesuffix("捆")
     return row
 
 

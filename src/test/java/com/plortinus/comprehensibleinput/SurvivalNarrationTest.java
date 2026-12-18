@@ -49,8 +49,8 @@ class SurvivalNarrationTest {
 	@Test void useResultsOnlyWithTheCorrectObjects() {
 		assertEquals("我挖掉了沙子。", beginner(FINISH_DIG, "block/minecraft:sand", 1));
 		assertEquals("我挖掉了煤矿石。", beginner(FINISH_DIG, "block/minecraft:coal_ore", 1));
-		assertEquals("我取下了火把。", beginner(FINISH_REMOVE, "block/minecraft:torch", 1));
-		assertEquals("我放进了木头。", beginner(STORE, "item/minecraft:oak_log", 3));
+		assertEquals("我打掉了火把。", beginner(FINISH_REMOVE, "block/minecraft:torch", 1));
+		assertEquals("我把木头放进去了。", beginner(STORE, "item/minecraft:oak_log", 3));
 		assertEquals("我拿出了木头。", beginner(TAKE_OUT, "item/minecraft:oak_log", 3));
 		assertEquals("我喂了牛。", beginner(FEED, "entity/minecraft:cow", 1));
 		assertEquals("我杀死了羊。", beginner(DEFEAT, "entity/minecraft:sheep", 1));

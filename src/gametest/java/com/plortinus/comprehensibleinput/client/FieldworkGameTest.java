@@ -27,10 +27,10 @@ public final class FieldworkGameTest implements FabricClientGameTest {
 				game.site("water");
 				game.use();
 				context.waitFor(c -> c.player.getMainHandItem().is(Items.WATER_BUCKET));
-				game.expect(FILL_WATER, "我装了一桶水。");
+				game.expect(FILL_WATER, "我打了一桶水。");
 				game.use();
 				context.waitFor(c -> c.player.getMainHandItem().is(Items.BUCKET));
-				game.expect(POUR_WATER, "我倒出了水。");
+				game.expect(POUR_WATER, "我把水倒出来了。");
 				game.run("fill -2 170 1 2 170 5 air");
 
 				game.held("fishing_rod");
@@ -67,7 +67,7 @@ public final class FieldworkGameTest implements FabricClientGameTest {
 				game.held("bucket");
 				context.runOnClient(c -> c.gameMode.interact(c.player, cow, new EntityHitResult(cow), InteractionHand.MAIN_HAND));
 				context.waitFor(c -> c.player.getMainHandItem().is(Items.MILK_BUCKET));
-				game.expect(MILK, "我挤了牛奶。");
+				game.expect(MILK, "我拿到牛奶了。");
 
 				long drinks = game.count(FINISH_MILK);
 				game.use();
@@ -78,7 +78,7 @@ public final class FieldworkGameTest implements FabricClientGameTest {
 				context.runOnClient(c -> c.options.keyUse.setDown(true));
 				context.waitFor(c -> c.player.getMainHandItem().is(Items.BUCKET), 85);
 				context.runOnClient(c -> c.options.keyUse.setDown(false));
-				game.expect(FINISH_MILK, "我喝完牛奶了。");
+				game.expect(FINISH_MILK, "我喝完奶了。");
 
 				game.held("torch");
 				context.getInput().pressKey(InputConstants.KEY_F);
@@ -88,7 +88,7 @@ public final class FieldworkGameTest implements FabricClientGameTest {
 				});
 				game.held("snowball");
 				game.use();
-				game.expect(THROW_SNOWBALL, "我扔了雪球。");
+				game.expect(THROW_SNOWBALL, "我把雪球丢出去了。");
 			}
 		}
 	}

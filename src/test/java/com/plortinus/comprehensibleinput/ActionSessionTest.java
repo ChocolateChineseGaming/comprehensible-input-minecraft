@@ -2,11 +2,26 @@ package com.plortinus.comprehensibleinput;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ActionSessionTest {
 	private final ActionSession session = new ActionSession();
+
+	@Test void dropsUseASlidingPauseIndependentOfTheHeldActionClock() {
+		assertTrue(session.firstDrop(0));
+		// World and inventory share one clock. Even a long burst outlasts
+		// the ordinary repeat timer without queuing a second prompt.
+		for (int tick = 0; tick <= 900; tick += 30) {
+			session.reading(tick % 60 == 0);
+			assertFalse(session.firstDrop(tick));
+		}
+		assertFalse(session.firstDrop(959));
+		assertTrue(session.firstDrop(1019));
+		session.reset();
+		assertTrue(session.firstDrop(1020));
+	}
 
 	private void expectSilence(boolean chopping, int ticks) {
 		for (int tick = 0; tick < ticks; tick++) {
@@ -95,6 +110,73 @@ class ActionSessionTest {
 		session.reading(false);
 		assertFalse(session.tick(Action.JUMP, null, true));
 		assertTrue(session.instant(new Vocabulary.Event(Action.PICKUP, "item/minecraft:stick", 1), true));
+	}
+
+	@Test
+	void aContinuousSwimKeepsItsLogEntryWhenThePreviousSentenceEnds() {
+		session.reading(true);
+		for (int i = 1; i < Action.SWIM.ticks; i++) assertFalse(session.tick(Action.SWIM));
+		assertTrue(session.tick(Action.SWIM));
+		session.notedWhileReading(Action.SWIM, 48);
+		session.reading(false);
+		assertTrue(session.tick(Action.SWIM));
+		assertEquals(48, session.heldEntry());
+		assertFalse(session.tick(Action.SWIM));
+		session.tick(null);
+		assertEquals(0, session.heldEntry());
+	}
+
+	@Test
+	void aSwimmerBobbingAtTheSurfaceReusesOnlyThePendingLogEntry() {
+		session.reading(true);
+		for (int tick = 1; tick < Action.SWIM.ticks; tick++) assertFalse(session.tick(Action.SWIM));
+		assertTrue(session.tick(Action.SWIM));
+		session.notedWhileReading(Action.SWIM, 72);
+		for (int gap : new int[]{4, 5, 4}) {
+			for (int tick = 0; tick < gap; tick++) {
+				assertFalse(session.tick(null));
+				assertEquals(0, session.heldEntry());
+			}
+			for (int tick = 0; tick < 7; tick++) assertFalse(session.tick(Action.SWIM));
+		}
+		session.reading(false);
+		for (int tick = 8; tick < Action.SWIM.ticks; tick++) assertFalse(session.tick(Action.SWIM));
+		assertTrue(session.tick(Action.SWIM));
+		assertEquals(72, session.heldEntry());
+	}
+
+	@Test
+	void stoppingDivingOrLeavingTheWorldEndsThePendingSwim() {
+		for (int trial = 0; trial < 3; trial++) {
+			session.reset();
+			session.reading(true);
+			for (int tick = 0; tick < Action.SWIM.ticks; tick++) session.tick(Action.SWIM);
+			session.notedWhileReading(Action.SWIM, 52);
+			assertEquals(52, session.heldEntry());
+			session.tick(null);
+			if (trial == 0) for (int i = 0; i < 6; i++) session.tick(null);
+			else if (trial == 1) session.tick(Action.DIVE);
+			else session.reset();
+			session.reading(false);
+			assertFalse(session.tick(Action.SWIM));
+			assertEquals(0, session.heldEntry());
+		}
+	}
+
+	@Test
+	void targetChangeAndRestartNeverReuseAQuietOccurrence() {
+		session.reading(true);
+		assertFalse(session.tick(Action.BREAK_BLOCK, "oak_log"));
+		assertTrue(session.tick(Action.BREAK_BLOCK, "oak_log"));
+		session.notedWhileReading(Action.BREAK_BLOCK, 41);
+		assertEquals(41, session.heldEntry());
+		assertFalse(session.tick(Action.BREAK_BLOCK, "stone"));
+		assertEquals(0, session.heldEntry());
+		assertTrue(session.tick(Action.BREAK_BLOCK, "stone"));
+		session.notedWhileReading(Action.BREAK_BLOCK, 42);
+		assertEquals(42, session.heldEntry());
+		session.reset();
+		assertEquals(0, session.heldEntry());
 	}
 
 	@Test

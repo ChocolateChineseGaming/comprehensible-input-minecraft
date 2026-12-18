@@ -212,19 +212,17 @@ final class MandarinScreen extends LearningMenu {
 		text(label("lookup"), 0);
 		var player = minecraft.player;
 		var held = player.getMainHandItem();
-		object("looking", 19, ObjectEvents.target(minecraft));
-		object("holding", 42, ObjectEvents.item(Action.HOLD, held, held.getCount()));
-		object("quantity", 65, ObjectEvents.inventory(player.getInventory(), held));
+		object("holding", 23, ObjectEvents.item(Action.HOLD, held, held.getCount()));
+		object("quantity", 47, ObjectEvents.inventory(player.getInventory(), held));
 
 		var now = EnvironmentNarrator.read(minecraft);
-		button(label("daypart"), 0, 96, HALF, () -> reveal(mod.remember(now.period()))).active = now.period() != null;
-		button(label("weather"), RIGHT, 96, HALF, () -> reveal(mod.remember(now.weather()))).active = now.weather() != null;
-		button(label("clock"), 0, 119, 170, () -> reveal(mod.remember(now.clock()))).active = now.period() != null;
-		reading(119, now.period() == null ? "—" : now.clockText());
-		button(label("health"), 0, 142, 170, () -> reveal(mod.remember(now.health()))).active = now.health() != null;
-		reading(142, now.health() == null ? "—" : points(player.getHealth()) + " / " + points(player.getMaxHealth()));
-		button(label("food"), 0, 165, 170, () -> reveal(mod.remember(now.food()))).active = now.food() != null;
-		reading(165, now.food() == null ? "—" : player.getFoodData().getFoodLevel() + " / 20");
+		button(label("daypart"), 0, 79, HALF, () -> reveal(mod.remember(now.period()))).active = now.period() != null;
+		button(label("weather"), RIGHT, 79, HALF, () -> reveal(mod.remember(now.weather()))).active = now.weather() != null;
+		button(label("health"), 0, 103, 170, () -> reveal(mod.remember(now.health()))).active = now.health() != null;
+		reading(103, now.health() == null ? "—" : points(player.getHealth()) + " / " + points(player.getMaxHealth()));
+		button(label("food"), 0, 127, 170, () -> reveal(mod.remember(now.food()))).active = now.food() != null;
+		reading(127, now.food() == null ? "—" : player.getFoodData().getFoodLevel() + " / 20");
+		text(label("tabHint"), 161);
 	}
 
 	private void object(String key, int y, Event event) {
@@ -232,7 +230,9 @@ final class MandarinScreen extends LearningMenu {
 		var query = button(label(key), 0, y, 170, () -> reveal(mod.remember(event)));
 		query.active = available;
 		if (!available) query.setTooltip(Tooltip.create(label("objectHint")));
-		reading(y, available ? mod.vocabulary.name(event) : "—");
+		String value = available ? mod.vocabulary.name(event) : "—";
+		if (available && event.action() == Action.HAVE) value = event.count() + " × " + value;
+		reading(y, value);
 	}
 
 	private void reveal(AnkiCard entry) {

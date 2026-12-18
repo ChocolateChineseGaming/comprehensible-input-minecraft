@@ -2,7 +2,7 @@
   "exact": {
     "个": "apple golden_apple enchanted_golden_apple potato baked_potato poisonous_potato chest trapped_chest ender_chest barrel crafting_table pumpkin carved_pumpkin melon egg bucket bowl cauldron compass clock glass_bottle honey_bottle bookshelf shulker_box turtle_helmet snowball chorus_fruit pumpkin_pie cake flower_pot beetroot",
     "颗": "diamond emerald ender_pearl",
-    "根": "carrot golden_carrot stick bone bamboo sugar_cane fishing_rod bamboo_sapling",
+    "根": "carrot golden_carrot stick bone bamboo fishing_rod bamboo_sapling",
     "支": "torch",
     "块": "cookie bread coal charcoal beef cooked_beef porkchop cooked_porkchop mutton cooked_mutton ice stone cobblestone dirt obsidian deepslate cobbled_deepslate granite diorite andesite clay",
     "本": "book",
@@ -19,7 +19,7 @@
   "suffix": {
     "个": "_shulker_box _egg _bucket",
     "块": "_log _wood _planks _ore _ingot _wool",
-    "粒": "_nugget _seeds",
+    "": "_seeds _nugget",
     "棵": "_sapling",
     "艘": "_boat",
     "辆": "_minecart",
@@ -33,11 +33,27 @@
     "件": "_chestplate"
   },
   "item": {
-    "块": "chicken cooked_chicken rabbit cooked_rabbit",
+    "": "writable_book",
+    "桶": "powder_snow_bucket",
+    "支": "arrow spectral_arrow tipped_arrow",
+    "口": "bell",
+    "把": "bow crossbow",
+    "个": "campfire soul_campfire clay_ball ink_sac glow_ink_sac",
+    "张": "cobweb rabbit_hide",
+    "盏": "lantern soul_lantern copper_bulb exposed_copper_bulb weathered_copper_bulb oxidized_copper_bulb waxed_copper_bulb waxed_exposed_copper_bulb waxed_weathered_copper_bulb waxed_oxidized_copper_bulb",
+    "朵": "dandelion poppy allium cornflower oxeye_daisy red_tulip orange_tulip pink_tulip white_tulip cactus_flower",
+    "根": "feather string",
+    "捆": "hay_block",
+    "架": "ladder",
+    "段": "oak_fence",
+    "扇": "oak_fence_gate oak_trapdoor",
+    "面": "shield",
+    "条": "leather_leggings",
+    "块": "chicken cooked_chicken rabbit cooked_rabbit flint glass glass_pane mud netherrack raw_gold raw_copper rotten_flesh sandstone red_sandstone",
     "片": "melon_slice"
   },
   "block": {
-    "": "turtle_egg"
+    "": "turtle_egg blue_orchid azure_bluet lily_of_the_valley"
   },
   "entity": {
     "只": "rabbit chicken cat wolf parrot fox bee bat frog turtle sheep panda goat squid dolphin polar_bear armadillo ocelot spider cave_spider glow_squid",

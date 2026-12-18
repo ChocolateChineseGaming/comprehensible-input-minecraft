@@ -24,7 +24,7 @@ public final class StorageGameTest implements FabricClientGameTest {
 				game.expect(OPEN_INVENTORY, "我打开了背包。");
 				game.idle();
 				game.closeMenu();
-				game.expect(CLOSE_INVENTORY, "我关上了背包。");
+				game.expect(CLOSE_INVENTORY, "我收起了背包。");
 				game.idle();
 
 				game.run("item replace entity @p inventory.0 with oak_log 3");
@@ -41,7 +41,7 @@ public final class StorageGameTest implements FabricClientGameTest {
 				game.unchanged(STORE, stored);
 				game.unchanged(TAKE_OUT, taken);
 				game.click(28, QUICK_MOVE);
-				game.expect(STORE, "我放进了木头。");
+				game.expect(STORE, "我把木头放进去了。");
 				game.click(0, PICKUP);
 				game.click(1, PICKUP);
 				game.unchanged(TAKE_OUT, taken);
@@ -62,7 +62,7 @@ public final class StorageGameTest implements FabricClientGameTest {
 				context.waitForScreen(ContainerScreen.class);
 				context.waitFor(c -> c.player.containerMenu.slots.size() == 90);
 				game.click(54, QUICK_MOVE);
-				game.expect(STORE, "我放进了苹果。");
+				game.expect(STORE, "我把苹果放进去了。");
 				context.takeScreenshot("survival-double-chest");
 				game.closeMenu();
 				game.idle();
@@ -72,7 +72,7 @@ public final class StorageGameTest implements FabricClientGameTest {
 				context.waitForScreen(HopperScreen.class);
 				game.expect(OPEN_HOPPER, "我打开了漏斗。");
 				game.click(5, QUICK_MOVE);
-				game.expect(PUT_HOPPER, "我放进了小麦。");
+				game.expect(PUT_HOPPER, "我把小麦放进去了。");
 				game.click(0, QUICK_MOVE);
 				game.expect(TAKE_HOPPER, "我拿出了小麦。");
 				game.closeMenu();
@@ -93,7 +93,7 @@ public final class StorageGameTest implements FabricClientGameTest {
 				game.click(1, QUICK_MOVE);
 				game.click(3, QUICK_MOVE);
 				game.click(4, QUICK_MOVE);
-				game.expect(ADD_FUEL, "我加了燃料。");
+				game.expect(ADD_FUEL, "我加了些煤。");
 				context.waitFor(c -> c.player.containerMenu.getSlot(2).getItem().is(Items.IRON_INGOT), 300);
 				if (game.count(START_SMELTING) != started + 1) throw new AssertionError("Expected one smelting start");
 				game.unchanged(COLLECT_OUTPUT, output);

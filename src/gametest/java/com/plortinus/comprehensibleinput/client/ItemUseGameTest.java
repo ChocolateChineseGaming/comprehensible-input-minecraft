@@ -28,7 +28,7 @@ public final class ItemUseGameTest implements FabricClientGameTest {
 			try (var game = new SurvivalSession(context, world.getServer()::runCommand)) {
 				game.held("map");
 				game.use();
-				game.expect(MAKE_MAP, "我做了地图。");
+				game.expect(MAKE_MAP, "我做了一张地图。");
 				game.held("firework_rocket");
 				game.site("stone");
 				game.useBlock(Direction.UP);
@@ -36,7 +36,7 @@ public final class ItemUseGameTest implements FabricClientGameTest {
 				game.site("air");
 
 				// A use in the air should preserve the item type even after the last item leaves the hand.
-				game.held("splash_potion");
+				game.held("splash_potion[potion_contents={potion:'minecraft:swiftness'}]");
 				game.use();
 				game.expect(THROW_POTION, "我扔了药水。");
 				game.held("experience_bottle");

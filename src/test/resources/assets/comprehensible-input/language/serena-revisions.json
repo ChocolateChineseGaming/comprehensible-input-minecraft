@@ -1,0 +1,638 @@
+[
+  {
+    "action": "BREAK_BLOCK",
+    "level": "BEGINNER",
+    "registry": "block",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "ancient_debris", "anvil", "azalea_leaves", "bamboo_planks", "bone_block", "brewing_stand",
+      "cartography_table", "cauldron", "dispenser", "dropper", "enchanting_table",
+      "flowering_azalea_leaves", "gold_block", "grindstone", "iron_block", "iron_chain", "lectern", "loom",
+      "magma_block", "mangrove_roots", "moss_carpet", "oak_hanging_sign", "oak_sign", "observer",
+      "packed_ice", "packed_mud", "piston", "quartz_block", "rail", "red_concrete", "red_concrete_powder",
+      "redstone_block", "sculk", "smithing_table", "soul_campfire", "sticky_piston", "stonecutter",
+      "target", "terracotta"
+    ]
+  },
+  {
+    "action": "BREAK_BLOCK",
+    "level": "INTERMEDIATE",
+    "registry": "block",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "ancient_debris", "anvil", "azalea_leaves", "bamboo_planks", "bamboo_slab", "black_concrete_powder",
+      "blackstone", "blast_furnace", "blue_bed", "bone_block", "brewing_stand", "cartography_table",
+      "cauldron", "cyan_terracotta", "dispenser", "dripstone_block", "dropper", "enchanting_table",
+      "gold_block", "gray_concrete_powder", "grindstone", "iron_block", "iron_chain", "lectern", "loom",
+      "magma_block", "mangrove_roots", "moss_carpet", "nether_bricks", "oak_hanging_sign", "oak_sign",
+      "observer", "orange_terracotta", "packed_ice", "packed_mud", "piston", "quartz_block", "rail",
+      "redstone_block", "sculk", "smithing_table", "smoker", "smooth_stone", "soul_campfire", "soul_sand",
+      "soul_soil", "sticky_piston", "stone_slab", "stonecutter", "target", "terracotta", "white_concrete",
+      "white_concrete_powder", "yellow_bed"
+    ]
+  },
+  {
+    "action": "COLLECT_OUTPUT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "leaf_litter", "netherite_scrap", "popped_chorus_fruit", "quartz", "resin_brick", "smooth_quartz",
+      "sponge"
+    ]
+  },
+  {
+    "action": "COLLECT_OUTPUT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "leaf_litter", "lime_dye", "netherite_scrap", "popped_chorus_fruit", "quartz", "resin_brick",
+      "smooth_basalt", "smooth_quartz", "smooth_red_sandstone", "smooth_sandstone", "sponge"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "anvil", "beetroot_soup", "bone_block", "brewing_stand", "bricks", "brush", "cake",
+      "cartography_table", "cauldron", "chest_minecart", "clay", "clock", "comparator", "compass",
+      "copper_ingot", "dispenser", "dropper", "enchanting_table", "ender_chest", "ender_eye", "fishing_rod",
+      "flint_and_steel", "flower_pot", "gold_block", "gold_ingot", "golden_carrot", "grindstone",
+      "hay_block", "hopper", "hopper_minecart", "iron_block", "iron_chain", "iron_ingot", "iron_trapdoor",
+      "item_frame", "lantern", "leather", "lectern", "lever", "loom", "mace", "magma_block", "map",
+      "minecart", "mushroom_stew", "name_tag", "oak_button", "oak_chest_boat", "oak_fence_gate",
+      "oak_pressure_plate", "observer", "packed_ice", "packed_mud", "piston", "pumpkin_pie", "quartz_block",
+      "red_banner", "red_carpet", "red_wool", "redstone_block", "redstone_lamp", "redstone_torch",
+      "repeater", "saddle", "shears", "shulker_box", "smithing_table", "snow_block", "soul_campfire",
+      "soul_lantern", "spyglass", "sticky_piston", "stonecutter", "target", "trapped_chest",
+      "waxed_copper_bars"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 2,
+    "water": false,
+    "objects": [
+      "bamboo_planks", "lead", "tripwire_hook"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 3,
+    "water": false,
+    "objects": [
+      "bone_meal", "firework_rocket", "moss_carpet", "oak_sign", "oak_wood"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 4,
+    "water": false,
+    "objects": [
+      "soul_torch", "wind_charge"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 6,
+    "water": false,
+    "objects": [
+      "oak_hanging_sign", "powered_rail", "scaffolding"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 8,
+    "water": false,
+    "objects": [
+      "cookie", "red_concrete_powder", "red_stained_glass_pane", "red_terracotta"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "anvil", "beetroot_soup", "black_dye", "blast_furnace", "blue_bed", "bone_block", "brewing_stand",
+      "brush", "cake", "cartography_table", "cauldron", "chest_minecart", "clay", "clock", "comparator",
+      "compass", "copper_ingot", "dispenser", "dripstone_block", "dropper", "enchanting_table",
+      "ender_chest", "ender_eye", "fishing_rod", "flint_and_steel", "flower_pot", "gold_block",
+      "gold_ingot", "golden_carrot", "granite", "grindstone", "hay_block", "hopper", "hopper_minecart",
+      "iron_block", "iron_chain", "iron_ingot", "item_frame", "lantern", "leather", "lectern", "lever",
+      "loom", "mace", "magma_block", "map", "minecart", "mushroom_stew", "name_tag", "nether_bricks",
+      "oak_chest_boat", "oak_fence_gate", "observer", "packed_ice", "packed_mud", "piston",
+      "polished_blackstone_pressure_plate", "pumpkin_pie", "purple_banner", "quartz_block", "red_wool",
+      "redstone_block", "redstone_lamp", "redstone_torch", "repeater", "saddle", "shears", "shulker_box",
+      "smithing_table", "smoker", "snow_block", "soul_campfire", "soul_lantern", "spyglass",
+      "sticky_piston", "stone_button", "stonecutter", "target", "trapped_chest", "white_banner",
+      "white_carpet", "white_dye", "yellow_bed"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 2,
+    "water": false,
+    "objects": [
+      "bamboo_planks", "lead", "oak_trapdoor", "tripwire_hook"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 3,
+    "water": false,
+    "objects": [
+      "bone_meal", "firework_rocket", "moss_carpet", "oak_sign", "oak_wood"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 4,
+    "water": false,
+    "objects": [
+      "brick_stairs", "soul_torch", "stone_bricks", "tuff_stairs", "wind_charge"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 6,
+    "water": false,
+    "objects": [
+      "bamboo_slab", "brick_slab", "oak_hanging_sign", "scaffolding", "snow", "stone_slab", "tuff_wall"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 8,
+    "water": false,
+    "objects": [
+      "black_concrete_powder", "cookie", "cyan_terracotta", "gray_concrete_powder", "orange_terracotta",
+      "white_concrete_powder"
+    ]
+  },
+  {
+    "action": "CRAFT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 16,
+    "water": false,
+    "objects": [
+      "copper_bars", "glass_pane", "rail"
+    ]
+  },
+  {
+    "action": "OFFHAND",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "baked_potato", "bone_meal", "bricks", "cod", "cooked_chicken", "cooked_cod", "cooked_porkchop",
+      "crossbow", "diamond_pickaxe", "diamond_sword", "enchanted_golden_apple", "end_rod", "ender_pearl",
+      "fishing_rod", "flint_and_steel", "golden_carrot", "iron_shovel", "lilac", "melon_seeds", "oak_log",
+      "pink_petals", "redstone_torch", "scaffolding", "snowball", "soul_lantern", "soul_torch",
+      "spectral_arrow", "spyglass", "stone_sword", "trident", "wheat", "wind_charge", "writable_book"
+    ]
+  },
+  {
+    "action": "OFFHAND",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "baked_potato", "blue_orchid", "bone_meal", "cod", "cooked_chicken", "cooked_cod", "cooked_porkchop",
+      "cooked_salmon", "crossbow", "diamond_axe", "diamond_pickaxe", "diamond_sword",
+      "enchanted_golden_apple", "end_rod", "ender_pearl", "fishing_rod", "flint_and_steel", "golden_carrot",
+      "iron_shovel", "lily_of_the_valley", "oak_log", "pink_petals", "poppy", "redstone_torch",
+      "scaffolding", "snowball", "soul_lantern", "soul_torch", "spectral_arrow", "spyglass", "stone_axe",
+      "stone_bricks", "stone_sword", "trident", "wheat", "wheat_seeds", "wind_charge"
+    ]
+  },
+  {
+    "action": "PICKUP",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "amethyst_shard", "ancient_debris", "anvil", "azalea_leaves", "bamboo_planks", "beetroot_soup",
+      "blaze_rod", "bone_block", "bone_meal", "brewing_stand", "brick", "bricks", "brush", "cake",
+      "cartography_table", "cauldron", "chest_minecart", "chiseled_nether_bricks", "clay", "clock",
+      "closed_eyeblossom", "cocoa_beans", "comparator", "compass", "cooked_rabbit", "cookie", "copper_ore",
+      "diamond_ore", "dispenser", "dragon_egg", "dried_kelp", "dropper", "elytra", "emerald_ore",
+      "enchanting_table", "ender_chest", "ender_eye", "fern", "filled_map", "firework_rocket",
+      "flint_and_steel", "flower_pot", "flowering_azalea", "flowering_azalea_leaves", "glow_berries",
+      "gold_block", "gold_nugget", "gold_ore", "golden_carrot", "grindstone", "honeycomb", "hopper",
+      "hopper_minecart", "iron_bars", "iron_block", "iron_chain", "iron_nugget", "item_frame", "kelp",
+      "lapis_ore", "lava_bucket", "lead", "lectern", "lever", "loom", "mace", "magma_block",
+      "mangrove_roots", "map", "melon", "minecart", "moss_block", "moss_carpet", "mushroom_stew",
+      "name_tag", "nether_brick", "nether_quartz_ore", "netherite_pickaxe", "netherite_spear",
+      "netherite_sword", "oak_button", "oak_chest_boat", "oak_hanging_sign", "oak_leaves",
+      "oak_pressure_plate", "oak_sign", "oak_wood", "observer", "open_eyeblossom", "packed_ice",
+      "packed_mud", "piston", "pitcher_pod", "poisonous_potato", "potion", "powder_snow_bucket",
+      "pumpkin_pie", "quartz", "quartz_block", "rail", "red_banner", "red_carpet", "red_concrete",
+      "red_concrete_powder", "red_dye", "red_mushroom", "redstone_block", "redstone_lamp", "redstone_ore",
+      "redstone_torch", "repeater", "saddle", "scaffolding", "sculk", "shulker_box", "slime_ball",
+      "smithing_table", "snow", "snow_block", "soul_campfire", "soul_lantern", "soul_sand", "soul_soil",
+      "sponge", "spore_blossom", "spyglass", "sticky_piston", "stonecutter", "stripped_oak_log", "sugar",
+      "tall_dry_grass", "target", "terracotta", "torchflower", "totem_of_undying", "trapped_chest",
+      "trident", "tripwire_hook", "tuff_wall", "vine", "wet_sponge", "wind_charge", "wither_rose",
+      "writable_book"
+    ]
+  },
+  {
+    "action": "PICKUP",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "PICKUP",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "allium", "amethyst_shard", "ancient_debris", "anvil", "azalea_leaves", "azure_bluet",
+      "bamboo_planks", "bamboo_slab", "beetroot_soup", "black_concrete_powder", "black_dye", "blackstone",
+      "blast_furnace", "blaze_rod", "blue_bed", "blue_orchid", "bone_block", "bone_meal", "brewing_stand",
+      "brick", "brick_stairs", "brown_mushroom", "brush", "cake", "cartography_table", "cauldron",
+      "chest_minecart", "clay", "clock", "closed_eyeblossom", "coarse_dirt", "cocoa_beans", "comparator",
+      "compass", "cooked_rabbit", "cookie", "copper_bars", "copper_ore", "cornflower", "cyan_terracotta",
+      "diamond_ore", "dispenser", "dragon_egg", "dried_kelp", "dripstone_block", "dropper", "elytra",
+      "emerald_ore", "enchanting_table", "ender_chest", "ender_eye", "fern", "filled_map",
+      "firework_rocket", "flint_and_steel", "flower_pot", "flowering_azalea", "glow_berries", "gold_block",
+      "gold_nugget", "gold_ore", "golden_carrot", "gray_concrete_powder", "green_dye", "grindstone",
+      "honeycomb", "hopper", "hopper_minecart", "iron_block", "iron_chain", "iron_nugget", "item_frame",
+      "kelp", "lapis_ore", "large_fern", "lava_bucket", "lead", "lectern", "lever", "lily_of_the_valley",
+      "loom", "mace", "magma_block", "mangrove_roots", "map", "melon", "minecart", "moss_block",
+      "moss_carpet", "mushroom_stew", "name_tag", "nether_brick", "nether_bricks", "nether_quartz_ore",
+      "netherite_axe", "netherite_boots", "netherite_chestplate", "netherite_helmet", "netherite_hoe",
+      "netherite_leggings", "netherite_pickaxe", "netherite_shovel", "netherite_spear", "netherite_sword",
+      "oak_chest_boat", "oak_hanging_sign", "oak_leaves", "oak_sign", "oak_wood", "observer",
+      "open_eyeblossom", "orange_terracotta", "oxeye_daisy", "packed_ice", "packed_mud", "piston",
+      "pitcher_pod", "poisonous_potato", "polished_blackstone_pressure_plate", "potion",
+      "powder_snow_bucket", "pumpkin_pie", "purple_banner", "quartz", "quartz_block", "rail",
+      "red_mushroom", "red_tulip", "redstone_block", "redstone_lamp", "redstone_ore", "redstone_torch",
+      "repeater", "rose_bush", "saddle", "scaffolding", "sculk", "short_dry_grass", "shulker_box",
+      "slime_ball", "smithing_table", "smoker", "smooth_stone", "snow", "snow_block", "soul_campfire",
+      "soul_lantern", "soul_sand", "soul_soil", "sponge", "spore_blossom", "spyglass", "sticky_piston",
+      "stone_bricks", "stone_button", "stone_slab", "stonecutter", "stripped_oak_log", "sugar", "sunflower",
+      "tall_grass", "target", "terracotta", "torchflower", "torchflower_seeds", "totem_of_undying",
+      "trapped_chest", "trident", "tripwire_hook", "tuff_stairs", "tuff_wall", "vine", "wet_sponge",
+      "white_banner", "white_carpet", "white_concrete", "white_concrete_powder", "white_dye", "wind_charge",
+      "wither_rose", "yellow_bed"
+    ]
+  },
+  {
+    "action": "PICKUP",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "PLACE",
+    "level": "BEGINNER",
+    "registry": "block",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "ancient_debris", "anvil", "azalea_leaves", "bone_block", "brewing_stand", "cake",
+      "cartography_table", "cauldron", "cocoa", "comparator", "dispenser", "dragon_egg", "dropper",
+      "enchanting_table", "fern", "gold_block", "grindstone", "hopper", "iron_block", "iron_chain", "kelp",
+      "lectern", "loom", "magma_block", "mangrove_roots", "moss_carpet", "observer", "packed_ice",
+      "packed_mud", "piston", "quartz_block", "red_banner", "red_concrete", "red_concrete_powder",
+      "red_mushroom", "redstone_block", "redstone_torch", "repeater", "sculk", "smithing_table",
+      "soul_campfire", "soul_sand", "soul_soil", "sponge", "sticky_piston", "stonecutter", "target",
+      "terracotta", "tripwire_hook", "wet_sponge"
+    ]
+  },
+  {
+    "action": "PLACE",
+    "level": "INTERMEDIATE",
+    "registry": "block",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "ancient_debris", "anvil", "azalea_leaves", "bamboo_slab", "black_concrete_powder", "blackstone",
+      "blast_furnace", "blue_bed", "bone_block", "brewing_stand", "brick_slab", "brick_stairs",
+      "brown_mushroom", "cake", "cartography_table", "cauldron", "cocoa", "comparator", "cyan_terracotta",
+      "dispenser", "dragon_egg", "dripstone_block", "dropper", "enchanting_table", "fern", "gold_block",
+      "gray_concrete_powder", "grindstone", "hopper", "iron_block", "iron_chain", "iron_door",
+      "iron_trapdoor", "kelp", "large_fern", "lectern", "loom", "magma_block", "mangrove_roots",
+      "moss_carpet", "nether_bricks", "nether_quartz_ore", "oak_hanging_sign", "observer",
+      "orange_terracotta", "packed_ice", "packed_mud", "piston", "purple_banner", "quartz_block",
+      "red_mushroom", "redstone_block", "redstone_torch", "repeater", "sculk", "smithing_table", "smoker",
+      "smooth_stone", "soul_campfire", "soul_sand", "soul_soil", "sponge", "sticky_piston", "stone_slab",
+      "stonecutter", "target", "terracotta", "tripwire_hook", "wet_sponge", "white_banner",
+      "white_concrete", "white_concrete_powder", "yellow_bed"
+    ]
+  },
+  {
+    "action": "PUT_HOPPER",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "PUT_HOPPER",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "PUT_HOPPER",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "bamboo", "bamboo_planks", "blue_orchid", "bone_meal", "gold_nugget", "hopper", "iron_nugget", "kelp",
+      "lily_of_the_valley", "minecart", "poppy", "potion", "pumpkin", "rail"
+    ]
+  },
+  {
+    "action": "PUT_HOPPER",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "STORE",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "amethyst_shard", "ancient_debris", "anvil", "azalea_leaves", "bamboo_planks", "beetroot_soup",
+      "blaze_rod", "bone_block", "bone_meal", "brewing_stand", "bricks", "brush", "cake",
+      "cartography_table", "cauldron", "chest_minecart", "chiseled_nether_bricks", "chiseled_stone_bricks",
+      "clock", "closed_eyeblossom", "coal_ore", "cocoa_beans", "comparator", "compass", "cookie",
+      "dispenser", "dragon_egg", "dropper", "elytra", "enchanting_table", "ender_chest", "ender_eye",
+      "fern", "firefly_bush", "flint_and_steel", "flower_pot", "flowering_azalea",
+      "flowering_azalea_leaves", "glow_berries", "gold_block", "golden_carrot", "grindstone", "honeycomb",
+      "hopper", "hopper_minecart", "iron_bars", "iron_block", "iron_chain", "item_frame", "kelp",
+      "lava_bucket", "lead", "leaf_litter", "lectern", "lever", "loom", "mace", "magma_block",
+      "mangrove_roots", "melon", "minecart", "moss_block", "moss_carpet", "mushroom_stew", "name_tag",
+      "netherite_pickaxe", "netherite_spear", "netherite_sword", "oak_button", "oak_chest_boat",
+      "oak_hanging_sign", "oak_leaves", "oak_pressure_plate", "oak_sign", "oak_wood", "observer",
+      "open_eyeblossom", "packed_ice", "packed_mud", "pink_petals", "piston", "pitcher_pod",
+      "poisonous_potato", "potion", "powder_snow_bucket", "pumpkin_pie", "quartz", "quartz_block", "rabbit",
+      "rail", "red_banner", "red_carpet", "red_concrete", "red_concrete_powder", "red_mushroom",
+      "redstone_block", "redstone_lamp", "redstone_torch", "repeater", "rose_bush", "saddle", "scaffolding",
+      "sculk", "shulker_box", "slime_ball", "smithing_table", "snow", "snow_block", "soul_campfire",
+      "soul_lantern", "soul_sand", "soul_soil", "sponge", "spore_blossom", "spyglass", "sticky_piston",
+      "stonecutter", "stripped_oak_log", "sugar", "tall_dry_grass", "target", "torchflower",
+      "trapped_chest", "trident", "tripwire_hook", "tuff_wall", "vine", "wet_sponge", "wind_charge",
+      "wither_rose", "writable_book"
+    ]
+  },
+  {
+    "action": "STORE",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "STORE",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "allium", "amethyst_shard", "ancient_debris", "anvil", "azalea_leaves", "azure_bluet",
+      "bamboo_planks", "bamboo_slab", "beetroot_soup", "black_concrete_powder", "black_dye", "blackstone",
+      "blast_furnace", "blaze_rod", "blue_bed", "blue_orchid", "bone_block", "bone_meal", "brewing_stand",
+      "brick_slab", "brick_stairs", "brown_mushroom", "brush", "cactus_flower", "cake", "cartography_table",
+      "cauldron", "chest_minecart", "clock", "closed_eyeblossom", "coal_ore", "cocoa_beans", "comparator",
+      "compass", "cookie", "copper_bars", "copper_ore", "cornflower", "cyan_terracotta", "diamond_ore",
+      "dispenser", "dragon_egg", "dripstone_block", "dropper", "elytra", "emerald_ore", "enchanting_table",
+      "ender_chest", "ender_eye", "fern", "firefly_bush", "flint_and_steel", "flower_pot",
+      "flowering_azalea", "glow_berries", "gold_block", "gold_ore", "golden_carrot", "gray_concrete_powder",
+      "grindstone", "honeycomb", "hopper", "hopper_minecart", "iron_block", "iron_chain", "iron_ore",
+      "item_frame", "kelp", "lapis_ore", "large_fern", "lava_bucket", "lead", "leaf_litter", "lectern",
+      "lever", "lily_of_the_valley", "loom", "mace", "magma_block", "mangrove_roots", "melon", "minecart",
+      "moss_block", "moss_carpet", "mushroom_stew", "name_tag", "nether_bricks", "nether_quartz_ore",
+      "netherite_axe", "netherite_boots", "netherite_chestplate", "netherite_helmet", "netherite_hoe",
+      "netherite_leggings", "netherite_pickaxe", "netherite_shovel", "netherite_spear", "netherite_sword",
+      "oak_chest_boat", "oak_hanging_sign", "oak_leaves", "oak_sign", "oak_wood", "observer",
+      "open_eyeblossom", "orange_terracotta", "oxeye_daisy", "packed_ice", "packed_mud", "peony",
+      "pink_petals", "piston", "pitcher_pod", "poisonous_potato", "polished_blackstone_pressure_plate",
+      "potion", "powder_snow_bucket", "pumpkin_pie", "purple_banner", "quartz", "quartz_block", "rabbit",
+      "rail", "red_mushroom", "red_tulip", "redstone_block", "redstone_lamp", "redstone_ore",
+      "redstone_torch", "repeater", "rose_bush", "saddle", "scaffolding", "sculk", "short_dry_grass",
+      "shulker_box", "slime_ball", "smithing_table", "smoker", "snow", "snow_block", "soul_campfire",
+      "soul_lantern", "soul_sand", "soul_soil", "sponge", "spore_blossom", "spyglass", "sticky_piston",
+      "stone_bricks", "stone_button", "stone_slab", "stonecutter", "stripped_oak_log", "sugar", "sunflower",
+      "tall_grass", "target", "torchflower", "torchflower_seeds", "trapped_chest", "trident",
+      "tripwire_hook", "tuff_stairs", "tuff_wall", "vine", "wet_sponge", "white_banner", "white_carpet",
+      "white_concrete", "white_concrete_powder", "white_dye", "wildflowers", "wind_charge", "wither_rose",
+      "yellow_bed"
+    ]
+  },
+  {
+    "action": "STORE",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "TAKE_HOPPER",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "TAKE_HOPPER",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "TAKE_HOPPER",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "anvil", "bamboo", "bamboo_planks", "barrel", "beetroot", "beetroot_soup", "blaze_rod", "bone_block",
+      "bone_meal", "bookshelf", "brewing_stand", "brick", "brush", "cactus", "cake", "campfire",
+      "cartography_table", "cauldron", "clay_ball", "clock", "cobweb", "cocoa_beans", "cod", "compass",
+      "cooked_rabbit", "cookie", "copper_nugget", "copper_pickaxe", "copper_spear", "copper_sword",
+      "diamond_pickaxe", "diamond_spear", "diamond_sword", "dispenser", "dragon_egg", "dried_kelp",
+      "dropper", "elytra", "enchanting_table", "ender_chest", "filled_map", "fishing_rod",
+      "flint_and_steel", "flower_pot", "glass_bottle", "glass_pane", "gold_block", "gold_nugget",
+      "golden_apple", "golden_pickaxe", "golden_spear", "golden_sword", "grindstone", "hay_block",
+      "honey_bottle", "honeycomb", "hopper", "ink_sac", "iron_block", "iron_nugget", "iron_spear", "kelp",
+      "ladder", "lantern", "leaf_litter", "lectern", "lever", "loom", "mace", "magma_block", "map", "melon",
+      "melon_slice", "minecart", "moss_block", "mud", "name_tag", "nether_brick", "netherrack",
+      "oak_leaves", "oak_sign", "oak_wood", "observer", "obsidian", "packed_ice", "packed_mud", "piston",
+      "poppy", "potion", "pumpkin", "pumpkin_pie", "quartz_block", "rabbit", "rail", "red_sand",
+      "redstone_block", "redstone_lamp", "salmon", "scaffolding", "sculk", "shears", "shulker_box",
+      "slime_ball", "smithing_table", "snow_block", "snowball", "soul_sand", "soul_soil", "spider_eye",
+      "sponge", "spore_blossom", "spyglass", "stone_spear", "stonecutter", "sweet_berries", "target",
+      "terracotta", "torchflower", "trapped_chest", "trident", "tripwire_hook", "vine", "wet_sponge",
+      "wind_charge", "wooden_spear", "wooden_sword"
+    ]
+  },
+  {
+    "action": "TAKE_HOPPER",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "TAKE_OUT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "amethyst_shard", "ancient_debris", "anvil", "azalea_leaves", "bamboo_planks", "beetroot_soup",
+      "blaze_rod", "bone_block", "brewing_stand", "bricks", "brush", "cake", "cartography_table",
+      "cauldron", "chest_minecart", "chiseled_nether_bricks", "clock", "closed_eyeblossom", "coal_ore",
+      "cocoa_beans", "comparator", "compass", "cookie", "dispenser", "dragon_egg", "dropper", "elytra",
+      "enchanting_table", "ender_chest", "ender_eye", "fern", "firefly_bush", "flint_and_steel",
+      "flower_pot", "flowering_azalea", "flowering_azalea_leaves", "glow_berries", "gold_block",
+      "golden_carrot", "grindstone", "honeycomb", "hopper", "hopper_minecart", "iron_bars", "iron_block",
+      "iron_chain", "item_frame", "kelp", "lava_bucket", "lead", "leaf_litter", "lectern", "lever", "loom",
+      "mace", "magma_block", "mangrove_roots", "minecart", "moss_block", "moss_carpet", "mushroom_stew",
+      "name_tag", "netherite_pickaxe", "netherite_spear", "netherite_sword", "oak_button", "oak_chest_boat",
+      "oak_hanging_sign", "oak_leaves", "oak_pressure_plate", "oak_sign", "oak_wood", "observer",
+      "open_eyeblossom", "packed_ice", "packed_mud", "pink_petals", "piston", "pitcher_pod",
+      "poisonous_potato", "potion", "powder_snow_bucket", "pumpkin_pie", "quartz", "quartz_block", "rabbit",
+      "rail", "red_banner", "red_carpet", "red_concrete", "red_concrete_powder", "red_mushroom",
+      "redstone_block", "redstone_lamp", "redstone_torch", "repeater", "rose_bush", "saddle", "scaffolding",
+      "sculk", "shulker_box", "smithing_table", "snow", "snow_block", "soul_campfire", "soul_lantern",
+      "soul_sand", "soul_soil", "sponge", "spore_blossom", "spyglass", "sticky_piston", "stonecutter",
+      "stripped_oak_log", "sugar", "tall_dry_grass", "target", "torchflower", "trapped_chest", "trident",
+      "tripwire_hook", "tuff_wall", "vine", "wet_sponge", "wind_charge", "wither_rose", "writable_book"
+    ]
+  },
+  {
+    "action": "TAKE_OUT",
+    "level": "BEGINNER",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  },
+  {
+    "action": "TAKE_OUT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": false,
+    "objects": [
+      "allium", "amethyst_shard", "ancient_debris", "anvil", "azalea_leaves", "azure_bluet",
+      "bamboo_planks", "bamboo_slab", "beetroot_soup", "black_concrete_powder", "black_dye", "blackstone",
+      "blast_furnace", "blaze_rod", "blue_bed", "blue_orchid", "bone_block", "brewing_stand", "brick_slab",
+      "brick_stairs", "brown_mushroom", "brush", "cactus_flower", "cake", "cartography_table", "cauldron",
+      "chest_minecart", "clock", "closed_eyeblossom", "coal_ore", "cocoa_beans", "comparator", "compass",
+      "cookie", "copper_bars", "copper_ore", "cornflower", "cyan_terracotta", "diamond_ore", "dispenser",
+      "dragon_egg", "dripstone_block", "dropper", "elytra", "emerald_ore", "enchanting_table",
+      "ender_chest", "ender_eye", "fern", "firefly_bush", "flint_and_steel", "flower_pot",
+      "flowering_azalea", "glow_berries", "gold_block", "gold_ore", "golden_carrot", "gray_concrete_powder",
+      "grindstone", "honeycomb", "hopper", "hopper_minecart", "iron_block", "iron_chain", "iron_ore",
+      "item_frame", "kelp", "lapis_ore", "large_fern", "lava_bucket", "lead", "leaf_litter", "lectern",
+      "lever", "lily_of_the_valley", "loom", "mace", "magma_block", "mangrove_roots", "minecart",
+      "moss_block", "moss_carpet", "mushroom_stew", "name_tag", "nether_bricks", "nether_quartz_ore",
+      "netherite_axe", "netherite_boots", "netherite_chestplate", "netherite_helmet", "netherite_hoe",
+      "netherite_leggings", "netherite_pickaxe", "netherite_shovel", "netherite_spear", "netherite_sword",
+      "oak_chest_boat", "oak_hanging_sign", "oak_leaves", "oak_sign", "oak_wood", "observer",
+      "open_eyeblossom", "orange_terracotta", "oxeye_daisy", "packed_ice", "packed_mud", "peony",
+      "pink_petals", "piston", "pitcher_pod", "poisonous_potato", "polished_blackstone_pressure_plate",
+      "potion", "powder_snow_bucket", "pumpkin_pie", "purple_banner", "quartz", "quartz_block", "rabbit",
+      "rail", "red_mushroom", "red_tulip", "redstone_block", "redstone_lamp", "redstone_ore",
+      "redstone_torch", "repeater", "rose_bush", "saddle", "scaffolding", "sculk", "short_dry_grass",
+      "shulker_box", "smithing_table", "smoker", "snow", "snow_block", "soul_campfire", "soul_lantern",
+      "soul_sand", "soul_soil", "sponge", "spore_blossom", "spyglass", "sticky_piston", "stone_bricks",
+      "stone_button", "stone_slab", "stonecutter", "stripped_oak_log", "sugar", "sunflower", "tall_grass",
+      "target", "torchflower", "torchflower_seeds", "trapped_chest", "trident", "tripwire_hook",
+      "tuff_stairs", "tuff_wall", "vine", "wet_sponge", "white_banner", "white_carpet", "white_concrete",
+      "white_concrete_powder", "white_dye", "wildflowers", "wind_charge", "wither_rose", "yellow_bed"
+    ]
+  },
+  {
+    "action": "TAKE_OUT",
+    "level": "INTERMEDIATE",
+    "registry": "item",
+    "count": 1,
+    "water": true,
+    "objects": [
+      "potion"
+    ]
+  }
+]

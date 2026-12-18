@@ -46,7 +46,7 @@ def serena = providers.gradleProperty("serena").map { it.toBoolean() }.getOrElse
 def portable = serena || providers.gradleProperty("portable").map { it.toBoolean() }.getOrElse(false)
 def portableResources = serena ? "serena/resources" : "portable-resources"
 if (serena) {
-	version = "1.0.0-serena.7"
+	version = "1.0.0-serena.9"
 	test {
 		systemProperty "comprehensibleInput.testSerena", "true"
 	}

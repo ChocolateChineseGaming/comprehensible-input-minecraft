@@ -24,6 +24,62 @@ class LearnerNarrationTest {
 		return LINES.event(e, level, WORDS.render(e, 0));
 	}
 
+	@Test void flowersFollowTheVisibleShapeAndTheObservedAction() {
+		for (String id : List.of("blue_orchid", "azure_bluet", "lily_of_the_valley")) {
+			String item = "item/minecraft:" + id;
+			assertEquals("flowers", study(new Event(HOTBAR, item, 1), BEGINNER).english());
+			for (int n : List.of(1, 4)) {
+				var pickup = study(new Event(PICKUP, item, n), BEGINNER);
+				assertEquals("我捡到了花。", pickup.chinese());
+				assertEquals("I picked up some flowers.", pickup.english());
+				assertEquals("我把东西扔出去了。", study(new Event(DROP, item, n), BEGINNER).chinese());
+				for (Action a : List.of(HOLD, HAVE, LOOK)) {
+					var query = new Event(a, item, n);
+					for (int i = 0; i < WORDS.variantCount(query); i++) {
+						var answer = WORDS.render(query, i);
+						assertFalse(answer.chinese().contains("朵"));
+						if (a == HAVE) assertTrue(answer.detail().endsWith(" × " + n));
+					}
+				}
+			}
+		}
+		for (String id : List.of("pink_petals", "wildflowers")) {
+			var place = new Event(PLACE, "block/minecraft:" + id, 1);
+			assertEquals("我种了些小花。", study(place, BEGINNER).chinese());
+			assertEquals("I planted some small flowers.", study(place, BEGINNER).english());
+			assertEquals(id.equals("pink_petals") ? "我种了些粉色的花。" : "我种了些野花。", study(place, INTERMEDIATE).chinese());
+			assertEquals(WORDS.name(place), study(place, INTERMEDIATE).detail());
+		}
+		var hanging = new Event(PLACE, "block/minecraft:spore_blossom", 1);
+		assertEquals("我挂上了花。", study(hanging, BEGINNER).chinese());
+		assertEquals("我挂上了孢子花。", study(hanging, INTERMEDIATE).chinese());
+	}
+
+	@Test void seedIconsDoNotTellUsHowManyIndividualSeedsThereAre() {
+		for (String crop : List.of("melon", "pumpkin")) {
+			String key = "item/minecraft:" + crop + "_seeds";
+			String name = crop.equals("melon") ? "西瓜" : "南瓜";
+			String py = crop.equals("melon") ? "xī guā" : "nán guā";
+			for (int n : List.of(1, 2, 4, 64)) {
+				var event = new Event(CRAFT, key, n);
+				var basic = study(event, BEGINNER);
+				var full = study(event, INTERMEDIATE);
+				assertEquals("我拿出了种子。", basic.chinese());
+				assertEquals("Wǒ ná chū le zhǒng zi", String.join(" ", basic.pinyin()));
+				assertEquals("I took out some seeds.", basic.english());
+				assertEquals("我取出了" + name + "种子。", full.chinese());
+				assertEquals("Wǒ qǔ chū le " + py + " zhǒng zi", String.join(" ", full.pinyin()));
+				assertEquals("I took out some " + crop + " seeds.", full.english());
+				assertEquals(WORDS.name(event), basic.detail());
+				assertEquals(WORDS.name(event), full.detail());
+				assertNotEquals("study_craft_craft_item_melon_seeds_take_seed_one_1", full.id());
+				assertTrue(HskGuide.analyze(basic).available());
+				assertTrue(HskGuide.analyze(full).available());
+				assertEquals("我捡到了" + name + "种子。", study(new Event(PICKUP, key, n), INTERMEDIATE).chinese());
+			}
+		}
+	}
+
 	@Test void targetComesFirstAndAnkiKeepsTheExactItem() {
 		var cow = attack("iron_sword", "cow");
 		var zombie = attack("iron_sword", "zombie");
@@ -83,10 +139,12 @@ class LearnerNarrationTest {
 					var line = study(e, level);
 					check(line);
 					assertTrue(line.chinese().contains(name) || line.detail() != null && line.detail().contains(name));
-					assertFalse(line.chinese().matches(".*(击中|打中|打到|杀死|打死|击败|击杀|伤害).*"));
-					boolean sword = tool.object().endsWith("_sword");
-					assertEquals(sword, line.chinese().contains("砍"));
-					assertTrue(line.english().contains(sword ? "slashing at" : "attack"));
+					assertFalse(line.chinese().matches(".*(击中|打中|刺中|打到|杀死|打死|击败|击杀|伤害).*"));
+					String verb = tool.object().endsWith("_sword") || tool.object().endsWith("_axe") ? "砍"
+							: tool.object().endsWith(":mace") ? "砸" : "刺";
+					assertTrue(line.chinese().contains(verb), line.toString());
+					assertTrue(line.english().contains(" at "), line.toString());
+					assertTrue(HskGuide.analyze(line).available(), line.toString());
 					assertTrue(line.pinyin().size() <= (level == BEGINNER ? Math.max(6, name.length() + 3) : 9), line.toString());
 				}
 			}
@@ -103,7 +161,8 @@ class LearnerNarrationTest {
 			assertEquals(List.of("Wǒ", "zài", "wā", "shā", "zi"), line.pinyin());
 			assertEquals("I'm digging up sand.", line.english());
 			assertEquals("dig_sand", line.id());
-			assertEquals(original, LINES.describe(observation, INTERMEDIATE));
+			assertEquals(original.id().equals("dig_sand__alt") ? "我正在挖沙子。" : "我在挖沙子。",
+					LINES.describe(observation, INTERMEDIATE).chinese());
 			assertEquals(original, LINES.describe(observation, ORIGINAL));
 			assertEquals(line.chinese(), study(sand, BEGINNER).chinese());
 			assertEquals(line.chinese(), study(shovel, BEGINNER).chinese());
@@ -163,7 +222,7 @@ class LearnerNarrationTest {
 		assertTrue(new AnkiCard(digging, "", null, null).fields().get("English").contains(digging.detail()));
 		assertEquals("我正在挖土。", study(turf, INTERMEDIATE).chinese());
 		assertEquals(WORDS.render(turf, 0), study(turf, ORIGINAL));
-		assertEquals("我放了一块土。", study(new Event(PLACE, turf.object(), 1), BEGINNER).chinese());
+		assertEquals("我放了一个草方块。", study(new Event(PLACE, turf.object(), 1), BEGINNER).chinese());
 		assertEquals("I placed a block of stone.", study(new Event(PLACE, "block/minecraft:stone", 1), BEGINNER).english());
 		for (var id : List.of("oak_log", "spruce_log", "birch_wood", "stripped_oak_log")) {
 			var wood = new Event(BREAK_BLOCK, "block/minecraft:" + id, 1);
@@ -191,7 +250,7 @@ class LearnerNarrationTest {
 		assertThrows(IllegalArgumentException.class, () -> LINES.movement(CHOPPING, BEGINNER));
 		assertNull(Vocabulary.removedPlant("item/minecraft:poppy", false));
 		assertNull(Vocabulary.removedPlant("block/other:poppy", false));
-		for (String id : List.of("grass_block", "potted_poppy", "pink_petals", "wheat", "wither_rose")) {
+		for (String id : List.of("grass_block", "potted_poppy", "cherry_leaves", "wheat", "flowering_azalea")) {
 			assertNull(Vocabulary.removedPlant("block/minecraft:" + id, false));
 		}
 		int plants = 0;
@@ -204,13 +263,40 @@ class LearnerNarrationTest {
 			assertFalse(WORDS.supports(new Event(action, key, 2)));
 			assertFalse(WORDS.supports(new Event(action == CLEAR_GRASS ? PICK_FLOWER : CLEAR_GRASS, key, 1)));
 			var line = study(e, BEGINNER);
-			assertEquals(action == CLEAR_GRASS ? "我除掉了草。" : "我摘了一朵花。", line.chinese());
-			assertEquals(action == CLEAR_GRASS ? "I cleared the grass." : "I picked a flower.", line.english());
+			boolean tall = Vocabulary.tallFlower(key);
+			boolean cluster = key.endsWith(":pink_petals") || key.endsWith(":wildflowers");
+			if (action == CLEAR_GRASS) {
+				assertEquals("我除掉了草。", line.chinese());
+				assertEquals("I cleared the grass.", line.english());
+			} else if (tall) {
+				assertTrue(line.chinese().startsWith("我拔掉了"));
+				assertTrue(line.english().startsWith("I pulled up "));
+			} else if (cluster) {
+				assertEquals("我摘了些小花。", line.chinese());
+				assertEquals("I picked some small flowers.", line.english());
+			} else if (WORDS.singleBlossom(e)) {
+				assertEquals("我摘了一朵花。", line.chinese());
+				assertEquals("I picked a flower.", line.english());
+			} else {
+				assertTrue(List.of("我摘了花。", "我摘下了花。").contains(line.chinese()));
+				assertTrue(line.english().startsWith("I picked "));
+			}
 			assertEquals(WORDS.name(e), line.detail());
 			check(line);
-			check(study(e, INTERMEDIATE));
+			var intermediate = study(e, INTERMEDIATE);
+			check(intermediate);
+			if (action == PICK_FLOWER) {
+				assertTrue(tall ? intermediate.chinese().endsWith("拔掉了。") : intermediate.chinese().startsWith("我摘"));
+				boolean one = key.equals("block/minecraft:poppy") || key.equals("block/minecraft:red_tulip");
+				assertEquals(one, intermediate.chinese().contains("一朵"));
+				if (one) assertTrue(WORDS.singleBlossom(e));
+				var observation = new LearnerNarration.Observation(WORDS.render(e, 0), e);
+				assertEquals(line, LINES.describe(observation, BEGINNER));
+				assertEquals(intermediate, LINES.describe(observation, INTERMEDIATE));
+				assertTrue(HskGuide.analyze(intermediate).available());
+			}
 		}
-		assertEquals(14, plants);
+		assertEquals(28, plants); // 26 flower blocks and two kinds of grass
 	}
 
 	@Test void harvestRequiresAMatureCropAndNeverClaimsAPickup() {
@@ -220,11 +306,13 @@ class LearnerNarrationTest {
 			assertEquals(HARVEST, Vocabulary.removedPlant(block, true));
 			var e = new Event(HARVEST, block, 1);
 			var line = study(e, BEGINNER);
-			assertEquals("我收获了" + crop.getValue() + "。", line.chinese());
-			assertEquals(List.of("Wǒ", "shōu", "huò", "le"), line.pinyin().subList(0, 4));
+			boolean wheat = crop.getKey().equals("wheat");
+			assertEquals((wheat ? "我收了" : "我收获了") + crop.getValue() + "。", line.chinese());
+			var prefix = wheat ? List.of("Wǒ", "shōu", "le") : List.of("Wǒ", "shōu", "huò", "le");
+			assertEquals(prefix, line.pinyin().subList(0, prefix.size()));
 			assertTrue(line.english().startsWith("I harvested ") && !line.english().contains("growing"));
 			assertEquals(WORDS.name(e), line.detail());
-			assertEquals("我把" + crop.getValue() + "收了。", study(e, INTERMEDIATE).chinese());
+			assertEquals(wheat ? "我收获了小麦。" : "我把" + crop.getValue() + "收了。", study(e, INTERMEDIATE).chinese());
 			assertFalse(WORDS.supports(new Event(HARVEST, block, 2)));
 			assertNotEquals(line.id(), study(new Event(PLACE, block, 1), BEGINNER).id());
 			var item = switch (crop.getKey()) {
@@ -237,9 +325,10 @@ class LearnerNarrationTest {
 				var pickup = new Event(PICKUP, "item/minecraft:" + item, count);
 				var picked = study(pickup, BEGINNER);
 				String noun = item.equals("beetroot") ? "甜菜根" : crop.getValue();
-				assertEquals("我捡到了" + noun + "。", picked.chinese());
-				assertTrue(picked.english().startsWith("I picked up "));
-				assertEquals(List.of("Wǒ", "jiǎn", "dào", "le"), picked.pinyin().subList(0, 4));
+				boolean simple = wheat && count == 1;
+				assertEquals((simple ? "我拿到了" : "我捡到了") + noun + "。", picked.chinese());
+				assertTrue(picked.english().startsWith(simple ? "I got " : "I picked up "));
+				assertEquals(List.of("Wǒ", simple ? "ná" : "jiǎn", "dào", "le"), picked.pinyin().subList(0, 4));
 				assertNotEquals(line.id(), picked.id());
 				assertFalse(WORDS.supports(new Event(HARVEST, pickup.object(), 1)));
 				check(picked);
@@ -285,12 +374,12 @@ class LearnerNarrationTest {
 		assertEquals(WORDS.name(planted), wheat.detail());
 		assertEquals("我种了树苗。", study(new Event(PLACE, "block/minecraft:oak_sapling", 1), BEGINNER).chinese());
 		assertEquals("我装上了门。", study(new Event(PLACE, "block/minecraft:oak_door", 1), BEGINNER).chinese());
-		assertEquals("我把火把插上了。", study(new Event(PLACE, "block/minecraft:wall_torch", 1), INTERMEDIATE).chinese());
+		assertEquals("我把火把装在墙上了。", study(new Event(PLACE, "block/minecraft:wall_torch", 1), INTERMEDIATE).chinese());
 		assertEquals("我在挖土。", study(new Event(SHOVELING, "block/minecraft:grass_block", 1), BEGINNER).chinese());
 		assertEquals("我在喝甜菜汤。", study(new Event(EAT, "item/minecraft:beetroot_soup", 1), BEGINNER).chinese());
 		assertEquals("我把甜菜汤喝完了。", study(new Event(FINISH_EATING, "item/minecraft:beetroot_soup", 1), INTERMEDIATE).chinese());
 		assertEquals("我在吃炖蘑菇。", study(new Event(EAT, "item/minecraft:mushroom_stew", 1), BEGINNER).chinese());
-		assertEquals("我在爬梯子。", LINES.core(LIBRARY.actions().get(CLIMB_LADDER).getFirst(), null, BEGINNER).chinese());
+		assertEquals("我在往上爬。", LINES.core(LIBRARY.actions().get(CLIMB_LADDER).getFirst(), null, BEGINNER).chinese());
 		assertEquals("我在喝奶。", study(new Event(DRINK, "item/minecraft:milk_bucket", 1), BEGINNER).chinese());
 		assertEquals("我耕了一块地。", study(new Event(TILL, "item/minecraft:iron_hoe", 1), BEGINNER).chinese());
 		assertEquals("我铲出了一段土路。", study(new Event(MAKE_PATH, "item/minecraft:iron_shovel", 1), BEGINNER).chinese());
@@ -303,9 +392,9 @@ class LearnerNarrationTest {
 
 	@Test void beginnerRestoresSpokenClassifiersOnlyWhenTheCountAndNounSupportThem() {
 		var book = study(new Event(PICKUP, "item/minecraft:book", 1), BEGINNER);
-		assertEquals("我捡到了一本书。", book.chinese());
-		assertEquals("Wǒ jiǎn dào le yì běn shū", String.join(" ", book.pinyin()));
-		assertEquals("I picked up a book.", book.english());
+		assertEquals("我拿到了一本书。", book.chinese());
+		assertEquals("Wǒ ná dào le yì běn shū", String.join(" ", book.pinyin()));
+		assertEquals("I got a book.", book.english());
 		var books = study(new Event(PICKUP, "item/minecraft:book", 2), BEGINNER);
 		assertEquals("我捡到了一些书。", books.chinese());
 		assertEquals("I picked up some books.", books.english());
@@ -313,23 +402,25 @@ class LearnerNarrationTest {
 		var bed = new Event(CRAFT, "item/minecraft:red_bed", 1);
 		assertEquals("我做了一张床。", study(bed, BEGINNER).chinese());
 		assertEquals(WORDS.name(bed), study(bed, BEGINNER).detail());
-		assertEquals("我扔出了一根线。", study(new Event(DROP, "item/minecraft:string", 1), BEGINNER).chinese());
-		assertEquals("我做了一些纸。", study(new Event(CRAFT, "item/minecraft:paper", 3), BEGINNER).chinese());
-		assertEquals("我捡到了一朵花。", study(new Event(PICKUP, "item/minecraft:poppy", 1), BEGINNER).chinese());
+		assertEquals("我把东西扔出去了。", study(new Event(DROP, "item/minecraft:string", 1), BEGINNER).chinese());
+		assertEquals("我做了几张纸。", study(new Event(CRAFT, "item/minecraft:paper", 3), BEGINNER).chinese());
+		assertEquals("我拿到花了。", study(new Event(PICKUP, "item/minecraft:poppy", 1), BEGINNER).chinese());
 		assertEquals("我捡到了花。", study(new Event(PICKUP, "item/minecraft:lilac", 1), BEGINNER).chinese());
-		assertEquals("我捡到了木头。", study(new Event(PICKUP, "item/minecraft:oak_log", 1), BEGINNER).chinese());
+		assertEquals("我拿到了木头。", study(new Event(PICKUP, "item/minecraft:oak_log", 1), BEGINNER).chinese());
 	}
 
 	@Test void craftingAndStackedItemsKeepGradedNounsAndNumberAgreement() {
 		var planks = new Event(CRAFT, "item/minecraft:oak_planks", 4);
-		assertEquals("我做了木板。", study(planks, BEGINNER).chinese());
-		assertEquals("I made some wooden planks.", study(planks, BEGINNER).english());
+		assertEquals("我做了四块木板。", study(planks, BEGINNER).chinese());
+		assertEquals("I made four wooden planks.", study(planks, BEGINNER).english());
 		assertEquals("我把木板做好了。", study(planks, INTERMEDIATE).chinese());
 		assertEquals(WORDS.name(planks), study(planks, BEGINNER).detail());
 		var axes = new Event(CRAFT, "item/minecraft:iron_axe", 1);
 		assertEquals("I made an axe.", study(axes, BEGINNER).english());
 		assertEquals("I made an iron pickaxe.", study(new Event(CRAFT, "item/minecraft:iron_pickaxe", 1), BEGINNER).english());
-		assertEquals("I made some torches.", study(new Event(CRAFT, "item/minecraft:torch", 4), BEGINNER).english());
+		var torches = study(new Event(CRAFT, "item/minecraft:torch", 4), BEGINNER);
+		assertEquals("我做了一些火把。", torches.chinese());
+		assertEquals("I made some torches.", torches.english());
 		assertEquals("I made some bookshelves.", study(new Event(CRAFT, "item/minecraft:bookshelf", 2), BEGINNER).english());
 		assertEquals("I picked up some wooden doors.", study(new Event(PICKUP, "item/minecraft:oak_door", 3), INTERMEDIATE).english());
 		assertEquals("I picked up some wood.", study(new Event(PICKUP, "item/minecraft:oak_log", 3), BEGINNER).english());

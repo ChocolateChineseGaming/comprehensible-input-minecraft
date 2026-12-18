@@ -188,6 +188,8 @@ public final class NarrationScheduler {
 				yield "pickup";
 			}
 			case WEAR_HEAD, WEAR_ARMOR -> source == null ? action.key() : "wear:" + source.object();
+			case PLACE -> source == null || source.placement() == null ? action.key() : source.key();
+			case THROW_POTION -> source == null ? action.key() : source.water() ? "throw_water" : "throw_mixture";
 			case GUARD, SHIELD_BLOCK -> "shield";
 			case DRAW_BOW, SHOOT_BOW, LOAD_CROSSBOW, SHOOT_CROSSBOW -> "ranged";
 			case ATTACK -> source == null ? "attack" : "attack_" + source.object();

@@ -37,12 +37,13 @@ class VocabularyTest {
 					assertEquals(word.characters().size(), word.pinyin().size());
 				}
 				int variants = vocabulary.variantCount(event);
-				if (action == Action.HOTBAR) assertEquals(1, variants);
+				if (action == Action.HOTBAR || action == Action.DROP) assertEquals(1, variants);
 				else assertTrue(variants >= 2, event.toString());
 				for (int i = 0; i < variants; i++) {
 					var line = vocabulary.render(event, i);
 					assertEquals(line.characters().size(), line.pinyin().size());
-					assertTrue(ids.add(line.id()));
+					if (action == Action.DROP) assertEquals("study_drop_any_0", line.id());
+					else assertTrue(ids.add(line.id()));
 					assertFalse(line.english().contains("{"));
 					assertFalse(line.chinese().contains("{"));
 				}

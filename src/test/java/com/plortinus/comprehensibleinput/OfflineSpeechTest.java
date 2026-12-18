@@ -24,6 +24,8 @@ class OfflineSpeechTest {
 	@Test void slowReadingsUseTheSameWordsAsLiveBeginnerObservations() {
 		var learner = new LearnerNarration(LIBRARY, VOCABULARY);
 		var recordings = Set.copyOf(PACK.readings(true));
+		assertEquals(List.of("我把东西扔出去了。"), PACK.lines(false).stream()
+				.filter(line -> line.action() == DROP).map(line -> line.chinese()).toList());
 		assertEquals(PACK.size(), new HashSet<>(PACK.readings(false)).size());
 		assertEquals(PACK.size() - 122, recordings.size());
 		assertTrue(recordings.contains(new Reading("我在挖沙子。", BEGINNER.speechRate)));
@@ -133,12 +135,12 @@ class OfflineSpeechTest {
 				new Event(Action.PICKUP, "item/minecraft:oak_log", 3),
 				new Event(Action.PLACE, "block/minecraft:chest", 1),
 				new Event(Action.OPEN, "block/minecraft:chest", 1),
-				new Event(Action.FINISH_EATING, "item/minecraft:golden_apple", 1),
-				new Event(Action.LOOK, "entity/minecraft:cow", 1))) {
+				new Event(Action.FINISH_EATING, "item/minecraft:golden_apple", 1))) {
 			for (int i = 0; i < VOCABULARY.variantCount(event); i++) {
 				assertTrue(spoken.contains(VOCABULARY.render(event, i).chinese()), event.toString());
 			}
 		}
+		assertTrue(lines.stream().noneMatch(line -> line.action().onDemandSpeech()));
 	}
 
 	@Test void newSessionPlaysFromDiskWithoutCallingSynthesizer() throws Exception {

@@ -106,6 +106,8 @@ public final class ActionLog implements AutoCloseable {
 
 	public boolean failed() { return failed; }
 
+	public Entry entry(long id) { return entries.get(id); }
+
 	public long add(AnkiCard card, Observation observation, Status status) {
 		return add(card, observation, status, null);
 	}

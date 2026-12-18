@@ -61,6 +61,8 @@ public final class HskHistoryGameTest implements FabricClientGameTest {
 			var name = item(mod, Action.HOTBAR, "iron_pickaxe");
 			var apple = item(mod, Action.HOTBAR, "apple");
 			var bark = item(mod, Action.STRIP_LOG, "iron_axe");
+			var previousBark = new Sentence("earlier", "我剥掉了树皮。", List.of("Wǒ", "bō", "diào", "le", "shù", "pí"),
+					"I stripped the bark off.", Action.STRIP_LOG);
 			var clock = new Environment(11 * 60 + 58, null, null, null).clock();
 			var other = mod.narration.core(lines.get(Action.EAT_APPLE).getFirst(), null, INTERMEDIATE);
 			context.runOnClient(c -> {
@@ -119,11 +121,16 @@ public final class HskHistoryGameTest implements FabricClientGameTest {
 				prefs.togglePinyin();
 				prefs.toggleEnglish();
 				mod.remember(apple);
+				mod.remember(previousBark);
 				mod.remember(bark);
 			});
 			context.clickScreenButton("History");
 			context.waitForScreen(MandarinScreen.class);
-			open(context, bark.chinese(), "Grammar · HSK 2");
+			open(context, bark.chinese(), "Grammar · HSK 1");
+			if (!texts(context).containsAll(List.of("去掉", "qù diào", "Everyday word"))) throw new AssertionError(texts(context));
+			context.takeScreenshot("hsk-remove-bark");
+			back(context);
+			open(context, previousBark.chinese(), "Grammar · HSK 2");
 			if (!texts(context).containsAll(List.of("剥", "bō", "Unlisted"))) throw new AssertionError(texts(context));
 			context.takeScreenshot("hsk-bark");
 			back(context);

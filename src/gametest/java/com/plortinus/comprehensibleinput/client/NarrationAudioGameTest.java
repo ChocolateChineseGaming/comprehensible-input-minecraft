@@ -135,10 +135,14 @@ public final class NarrationAudioGameTest implements FabricClientGameTest {
 					mod.setVoiceVolume(37);
 					mod.selectLevel(LearningLevel.INTERMEDIATE);
 				});
-				// Exercise the automatic pickup path, including the actual packet and graded wording.
+				// The dynamic quantity above exercises local TTS. This pickup now has a
+				// Serena recording, which must win even with a system voice installed.
 				var pickup = new Event(Action.PICKUP, "item/minecraft:name_tag", 1);
 				var expected = context.computeOnClient(c -> mod.narration.event(pickup, LearningLevel.INTERMEDIATE,
 						mod.vocabulary.render(pickup, 0)));
+				var recording = PackagedSpeech.recording(PackagedSpeech.PUBLIC_NARRATOR, expected.chinese(),
+						LearningLevel.INTERMEDIATE.speechRate);
+				if (recording == null) throw new AssertionError("Missing pickup recording " + expected);
 				world.getServer().runCommand("gamemode survival @a");
 				var before = context.computeOnClient(c -> mod.history.find(ActionLog.Filter.ALL, expected.chinese()).size());
 				world.getServer().runCommand("execute at @p run summon item ~3 ~1 ~ "
@@ -159,14 +163,15 @@ public final class NarrationAudioGameTest implements FabricClientGameTest {
 					var entry = mod.history.find(ActionLog.Filter.ALL, expected.chinese()).getFirst();
 					if (!expected.chinese().contains("命名牌") || !expected.equals(mod.caption.current())
 							|| !current.equals(entry.card()) || entry.status() != ActionLog.Status.SHOWN
-							|| !pickup.equals(entry.observation().source()) || current.suffix() != null
-							|| !current.voice().equals(card.voice()) || current.rate() != LearningLevel.INTERMEDIATE.speechRate
-							|| !sound.getIdentifier().getPath().equals("system_voice")
+							|| !pickup.equals(entry.observation().source()) || !recording.equals(current.suffix())
+							|| !current.voice().equals(PackagedSpeech.PUBLIC_NARRATOR)
+							|| current.rate() != LearningLevel.INTERMEDIATE.speechRate
+							|| !sound.getIdentifier().getPath().equals(recording)
 							|| Math.abs(sound.getVolume() - .37f) > .001f)
-						throw new AssertionError("Automatic local pickup voice " + current);
-					System.out.println("Verified automatic Intermediate pickup with local TTS " + expected.chinese());
+						throw new AssertionError("Automatic Serena pickup " + current);
+					System.out.println("Verified automatic Intermediate pickup with Serena " + expected.chinese());
 				});
-				context.takeScreenshot("automatic-local-tts");
+				context.takeScreenshot("automatic-serena-pickup");
 			} finally {
 				context.runOnClient(c -> {
 					c.getSoundManager().removeListener(listener);

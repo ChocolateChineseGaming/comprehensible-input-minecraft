@@ -16,7 +16,13 @@ public final class MountTravelGameTest implements FabricClientGameTest {
 		var context = game.context;
 		long before = game.count(action);
 		game.run("tp @p 0.5 170 0.5 0 0");
-		game.run("summon " + kind + " 0.5 171 0.5 {Tags:['travel'],NoAI:1b,Invulnerable:1b,NoGravity:1b}");
+		// Once AI is restored an untamed equine can throw its rider before the
+		// required continuous movement. Keep the rider mounted for the whole test.
+		String tame = switch (action) {
+			case RIDE_DONKEY, RIDE_MULE, RIDE_ZOMBIE_HORSE, RIDE_SKELETON_HORSE -> "Tame:1b,";
+			default -> "";
+		};
+		game.run("summon " + kind + " 0.5 171 0.5 {" + tame + "Tags:['travel'],NoAI:1b,Invulnerable:1b,NoGravity:1b}");
 		game.run("ride @p mount @e[tag=travel,limit=1]");
 		context.waitFor(c -> c.player.isPassenger());
 		context.waitTicks(65);
@@ -25,7 +31,13 @@ public final class MountTravelGameTest implements FabricClientGameTest {
 		game.run("data merge entity @e[tag=travel,limit=1] {NoAI:0b,Motion:[0.0d,0.12d,0.6d]}");
 		context.waitFor(c -> c.player.isPassenger()
 				&& c.player.position().subtract(beforeMove).horizontalDistanceSqr() > .5, 50);
-		game.expect(action, line);
+		try {
+			game.expect(action, line);
+		} catch (AssertionError error) {
+			String state = context.computeOnClient(c -> "vehicle=" + c.player.getVehicle()
+					+ ", delta=" + c.player.position().subtract(beforeMove));
+			throw new AssertionError("Expected sustained " + action + ", " + state, error);
+		}
 		// Dismount immediately after the first few syllables. No stale card,
 		// and no reason to truncate the line when this mount has no exit prompt.
 		game.run("ride @p dismount");

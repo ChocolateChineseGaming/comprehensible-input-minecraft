@@ -5,10 +5,16 @@
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": [
+      "com.plortinus.comprehensibleinput.client.SemanticGameTest",
+      "com.plortinus.comprehensibleinput.client.WeaponGameTest",
+      "com.plortinus.comprehensibleinput.client.ItemResultsGameTest",
       "com.plortinus.comprehensibleinput.client.StorageGameTest",
       "com.plortinus.comprehensibleinput.client.FieldworkGameTest",
       "com.plortinus.comprehensibleinput.client.StationsGameTest",
       "com.plortinus.comprehensibleinput.client.EverydayGameTest",
+      "com.plortinus.comprehensibleinput.client.DropGameTest",
+      "com.plortinus.comprehensibleinput.client.CraftCountGameTest",
+      "com.plortinus.comprehensibleinput.client.BlockRemovalGameTest",
       "com.plortinus.comprehensibleinput.client.SurvivalTransitionsGameTest",
       "com.plortinus.comprehensibleinput.client.OutcomesGameTest",
       "com.plortinus.comprehensibleinput.client.FishingGameTest",

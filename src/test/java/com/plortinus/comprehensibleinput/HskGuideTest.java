@@ -49,12 +49,12 @@ class HskGuideTest {
 
 	@Test void onlyTheSpokenNounIsRatedAndNamesStayWhole() {
 		var wood = item(PICKUP, "oak_log");
-		assertEquals("我捡到了木头。", wood.chinese());
+		assertEquals("我拿到了木头。", wood.chinese());
 		assertTrue(wood.detail().contains("橡木原木"));
 		var lesson = analyze(wood);
 		assertEquals("3.57", lesson.focus());
 		assertEquals("Result after a verb · 到", lesson.cue());
-		assertEquals(List.of("我/1", "捡/5", "到/1", "了/1", "木头/5"), levels(lesson));
+		assertEquals(List.of("我/1", "拿/2", "到/1", "了/1", "木头/5"), levels(lesson));
 		assertEquals("羊毛/everyday", levels(analyze(item(PICKUP, "white_wool"))).getLast());
 		var pickaxe = analyze(item(HOTBAR, "iron_pickaxe"));
 		assertNull(pickaxe.grammarLevel());
@@ -68,7 +68,10 @@ class HskGuideTest {
 		var feed = analyze(study(new Event(FEED, "entity/minecraft:cow", 1)));
 		assertEquals(List.of("我/1", "喂/5", "了/1", "牛/3"), levels(feed));
 		var bark = analyze(item(STRIP_LOG, "iron_axe"));
-		assertEquals(new Word("剥", "bō", new Rank("unlisted", null)), bark.words().get(1));
+		assertEquals(new Word("去掉", "qù diào", new Rank("everyday", null)), bark.words().get(1));
+		var earlier = new Sentence("earlier", "我剥掉了树皮。", List.of("Wǒ", "bō", "diào", "le", "shù", "pí"),
+				"I stripped the bark off.", STRIP_LOG);
+		assertEquals(new Word("剥", "bō", new Rank("unlisted", null)), analyze(earlier).words().get(1));
 		var cow = analyze(study(new Event(ATTACK, "entity/minecraft:cow", 1)));
 		assertEquals(List.of("我/1", "在/1", "打/2", "这/1", "头/3", "牛/3"), levels(cow));
 		var sheep = analyze(study(new Event(ATTACK, "entity/minecraft:sheep", 1)));
@@ -123,7 +126,7 @@ class HskGuideTest {
 		for (var action : Action.values()) {
 			if (action.fixed() || action.learnerMovement()) verify(LearnerNarration.fact(action, BEGINNER));
 			if (action.playerState()) verify(LearnerNarration.playerState(action));
-			if (action.vehicleChange()) verify(LearnerNarration.vehicleChange(action));
+			if (action.vehicleChange()) verify(LearnerNarration.vehicleChange(action, BEGINNER));
 		}
 		for (int minute = 0; minute < 1440; minute++) verify(new Environment(minute, null, null, null).clock());
 	}
@@ -135,7 +138,10 @@ class HskGuideTest {
 			if (!VOCAB.supports(event)) continue;
 			verify(study(event));
 			if (action == LOOK) verify(VOCAB.lookup(event));
-			if (action == ATTACK) for (var tool : tools) verify(study(VOCAB.attack(tool, event)));
+			if (action == ATTACK) {
+				for (var tool : tools) verify(study(VOCAB.attack(tool, event)));
+				verify(LearnerNarration.fact(SPEAR_HIT, BEGINNER, new Event(SPEAR_HIT, key, 1)));
+			}
 			if (action == CRAFT && key.endsWith("_pickaxe")) verify(study(event.withCraftMaterial()));
 			for (int count : List.of(1, 2, 64, 100)) {
 				var counted = new Event(action, key, count);

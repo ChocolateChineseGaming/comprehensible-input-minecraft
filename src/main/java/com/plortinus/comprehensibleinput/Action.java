@@ -14,7 +14,7 @@ public enum Action {
 	SWIM(10), DIVE(10, true), SPRINT(20), CLIMB_LADDER(5), RIDE_HORSE(8), RIDE_CAMEL(8), RIDE_BOAT(8), RIDE_MINECART(8),
 	WALK(30, true), CROUCH(6, true), JUMP(1, true),
 	ROW_BOAT(8, true), BOARD_BOAT(true), LEAVE_BOAT(true), MOUNT_HORSE(true), DISMOUNT_HORSE(true),
-	MOUNT_CAMEL(true), DISMOUNT_CAMEL(true),
+	MOUNT_CAMEL(true), DISMOUNT_CAMEL(true), SIT_DOWN(true),
 	HURT(true), DEATH(true), RESPAWN(true), WAKE_UP(true),
 	TIME_EARLY, TIME_MORNING, TIME_FORENOON, TIME_NOON,
 	TIME_AFTERNOON, TIME_EVENING, TIME_NIGHT, WEATHER_DRY,
@@ -27,7 +27,8 @@ public enum Action {
 	CLEAR_GRASS(true), PICK_FLOWER(true), HARVEST(true),
 	PICKAXE_MINING(true), SHOVELING(true), CLIPPING(true), WEAR_HEAD(true), WEAR_ARMOR(true),
 	STRIKE(true), ATTACK(true), GUARD(true), SHIELD_BLOCK(true), DRAW_BOW(true),
-	LOAD_CROSSBOW(true), RAISE_TRIDENT(true), SPY(true), HORN(true), BRUSH(true),
+	LOAD_CROSSBOW(true), RAISE_TRIDENT(true), RAISE_SPEAR(true), SPY(true), HORN(true), BRUSH(true),
+	SPEAR_JAB(Kind.RESULT), SPEAR_HIT(Kind.RESULT), THROW_TRIDENT(Kind.RESULT), CROSSBOW_FIREWORK(Kind.RESULT),
 	TILL(true), MAKE_PATH(true), STRIP_LOG(true), SHEAR_SHEEP(true), SHOOT_BOW(true), SHOOT_CROSSBOW(true),
 	OPEN_INVENTORY(Kind.OPEN), CLOSE_INVENTORY(Kind.SOFT), OPEN_CRAFTING_TABLE(Kind.OPEN),
 	OPEN_FURNACE(Kind.OPEN), OPEN_BLAST_FURNACE(Kind.OPEN), OPEN_SMOKER(Kind.OPEN),
@@ -41,8 +42,9 @@ public enum Action {
 	FINISH_MILK(Kind.RESULT), FINISH_HONEY(Kind.RESULT), FINISH_POTION(Kind.RESULT), EAT_CAKE(Kind.RESULT),
 	FILL_WATER(Kind.RESULT), FILL_LAVA(Kind.RESULT), POUR_WATER(Kind.RESULT), POUR_LAVA(Kind.RESULT),
 	SCOOP_SNOW(Kind.RESULT), FERTILIZE(Kind.RESULT), MILK(Kind.RESULT), BREED(Kind.RESULT),
-	CAST_LINE(Kind.RESULT), REEL_IN(Kind.RESULT), CATCH_FISH(Kind.RESULT), POT_FLOWER(Kind.RESULT),
-	PLACE_BOAT(Kind.RESULT), PLACE_RAFT(Kind.RESULT), PLACE_MINECART(Kind.RESULT), TOOL_BROKE(Kind.RESULT),
+	CAST_LINE(Kind.RESULT), REEL_IN(Kind.RESULT), CATCH_FISH(Kind.RESULT), POT_FLOWER(Kind.RESULT), UNPOT_FLOWER(Kind.RESULT),
+	PLACE_BOAT(Kind.RESULT), PLACE_RAFT(Kind.RESULT), PLACE_MINECART(Kind.RESULT), HANG_PAINTING(Kind.RESULT),
+	TOOL_BROKE(Kind.RESULT),
 	HIT_TARGET(Kind.SOFT), ENCHANT(Kind.MENU), PLAY_NOTE(Kind.RESULT), START_RECORD(Kind.RESULT),
 	THROW_EGG(Kind.RESULT), THROW_SNOWBALL(Kind.RESULT), THROW_PEARL(Kind.RESULT), THROW_POTION(Kind.RESULT),
 	MAKE_MAP(Kind.RESULT), DOWN_LADDER(6, true), CLIMB_VINE(6, true), CLIMB_SCAFFOLD(6, true), WADE(16, true),
@@ -56,7 +58,7 @@ public enum Action {
 	RIDE_ZOMBIE_NAUTILUS(8, true), RIDE_SKELETON_HORSE(8, true), RIDE_ZOMBIE_HORSE(8, true),
 	RIDE_STRIDER(8, true), ENTER_NETHER(Kind.RESULT), ENTER_OVERWORLD(Kind.RESULT), ENTER_END(Kind.RESULT),
 	THROW_EXPERIENCE(Kind.RESULT), THROW_WIND(Kind.RESULT), LAUNCH_FIREWORK(Kind.RESULT), THROW_EYE(Kind.RESULT),
-	TAME(true);
+	TAME(true), PLACE_CUSHION(true), RELEASE_FISH(true);
 
 	private enum Kind { OPEN, MENU, RESULT, SOFT, REST }
 	private final Kind kind;
@@ -71,6 +73,10 @@ public enum Action {
 	Action(int travelTicks, boolean generated) { this.generated = generated; ticks = travelTicks; travel = true; kind = null; }
 
 	public boolean fixed() { return kind != null; }
+	/** Names, inventory queries and old exact times have no dedicated recordings. */
+	public boolean onDemandSpeech() {
+		return this == HOTBAR || this == LOOK || this == HOLD || this == HAVE || this == CLOCK;
+	}
 	public boolean sleeping() { return kind == Kind.REST; }
 	public boolean opening() { return kind == Kind.OPEN || this == OPEN; }
 	public boolean incidental() { return kind == Kind.SOFT || this == CLOSE_STORAGE || this == START_SMELTING; }
@@ -87,6 +93,8 @@ public enum Action {
 
 	public boolean finishedBlock() { return this == FINISH_DIG || this == FINISH_REMOVE; }
 
+	public boolean melee() { return this == ATTACK || this == STRIKE || this == SPEAR_JAB || this == SPEAR_HIT; }
+
 	public boolean finishedDrink() {
 		return this == FINISH_WATER || this == FINISH_MILK || this == FINISH_HONEY || this == FINISH_POTION;
 	}
@@ -95,7 +103,7 @@ public enum Action {
 
 	public boolean vehicleChange() {
 		return switch (this) {
-			case BOARD_BOAT, LEAVE_BOAT, MOUNT_HORSE, DISMOUNT_HORSE, MOUNT_CAMEL, DISMOUNT_CAMEL -> true;
+			case BOARD_BOAT, LEAVE_BOAT, MOUNT_HORSE, DISMOUNT_HORSE, MOUNT_CAMEL, DISMOUNT_CAMEL, SIT_DOWN -> true;
 			default -> false;
 		};
 	}

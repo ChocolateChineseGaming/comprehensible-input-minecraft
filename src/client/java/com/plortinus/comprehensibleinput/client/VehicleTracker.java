@@ -13,7 +13,8 @@ import static com.plortinus.comprehensibleinput.Action.*;
 final class VehicleTracker {
 	enum Kind {
 		NONE(null, null), OTHER(null, null), BOAT(BOARD_BOAT, LEAVE_BOAT),
-		HORSE(MOUNT_HORSE, DISMOUNT_HORSE), CAMEL(MOUNT_CAMEL, DISMOUNT_CAMEL);
+		HORSE(MOUNT_HORSE, DISMOUNT_HORSE), CAMEL(MOUNT_CAMEL, DISMOUNT_CAMEL),
+		CUSHION(SIT_DOWN, null);
 
 		final Action enter, exit;
 		Kind(Action enter, Action exit) { this.enter = enter; this.exit = exit; }
@@ -29,6 +30,7 @@ final class VehicleTracker {
 		if (vehicle instanceof Boat || vehicle instanceof ChestBoat) return Kind.BOAT;
 		if (vehicle.getType() == EntityTypes.HORSE) return Kind.HORSE;
 		if (vehicle.getType() == EntityTypes.CAMEL) return Kind.CAMEL;
+		if (vehicle.getType() == EntityTypes.CUSHION) return Kind.CUSHION;
 		return Kind.OTHER;
 	}
 

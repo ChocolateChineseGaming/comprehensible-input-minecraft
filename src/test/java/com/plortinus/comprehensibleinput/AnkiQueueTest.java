@@ -144,7 +144,7 @@ class AnkiQueueTest {
 		offline = false;
 		queue.retry(pending);
 		await("added");
-		assertEquals("我捡到了木头。", fields.get("Chinese").getAsString());
+		assertEquals("我拿到了木头。", fields.get("Chinese").getAsString());
 		assertTrue(fields.get("English").getAsString().contains("橡木原木 · Oak Log"));
 		var old = JSON.toJsonTree(card).getAsJsonObject();
 		old.remove("rate");
